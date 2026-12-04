@@ -1,0 +1,98 @@
+# Research programmes, in the order they appear on the Initiatives & Funding page.
+# Structural data only; prose comes from work/writer/copy.md (Gemini) after fact-check against work/facts.yml.
+# kind: initiative (current, technical lead) | programme (earlier / ongoing research programme)
+# from/to drive the timeline band on Home (to: null = ongoing). Patents are public Google Patents records (status granted = B1/B2, published = A1), checked 2026-12-04.
+
+- id: agent-security
+  kind: initiative
+  title: Agent Security & AI Reliability
+  from: 2024
+  to:
+  theme: govern
+  papers: [wang2027majority, liao2027audio, wang2026reliance]
+  marks: [{at: 2026.75, n: 3}]   # paper dots on the Home timeline: decimal year of acceptance/publication, n = papers
+  patents:
+    - {no: US12750216B2, status: granted, title: "Secure Searchable Encryption with Semi-Hidden Access Control"}
+    - {no: US12665900B2, status: granted, title: "Computing Systems and Methods for Multi-Modal Authentication and Learning"}
+    - {no: US20260170166A1, status: published, title: "Privacy-Preserving Predictive Modeling System and Method"}
+  outcomes: []
+
+- id: tokenomics
+  kind: initiative
+  title: Tokenomics
+  from: 2024
+  to:
+  theme: govern
+  papers: []
+  marks: []   # paper dots on the Home timeline: decimal year of acceptance/publication, n = papers
+  patents: []
+  outcomes: []
+
+- id: edge
+  kind: programme
+  title: Edge AI & AIOps
+  from: 2019
+  to: 2020
+  theme: ground
+  papers: []
+  marks: []   # paper dots on the Home timeline: decimal year of acceptance/publication, n = papers
+  patents:
+    - {no: US12265577B2, status: granted, title: "Knowledge Graph Management Based on Multi-Source Data"}
+    - {no: US12190238B2, status: granted, title: "Method, Device, and Program Product for Processing Sample Data in Internet of Things Environment"}
+    - {no: US12754815B2, status: granted, title: "Managing Operation of Data Processing Systems Using Time-Weighted Telemetry Data"}
+    - {no: US20260222282A1, status: published, title: "LogGenie: Transformer-Based AIOps Solution for Cross-Domain Log Anomaly Detection"}
+  outcomes: []
+
+- id: adas
+  kind: programme
+  title: Autonomous Driving & Data Efficiency
+  from: 2020
+  to: 2022
+  theme: ground
+  papers: [wang2022pemm, wang2022uast, wang2022gift, wang2023oilwater]
+  marks: [{at: 2022.9, n: 3}, {at: 2023.75, n: 1}]   # paper dots on the Home timeline: decimal year of acceptance/publication, n = papers
+  patents:
+    - {no: US12548309B2, status: granted, title: "Label Inheritance for Soft Label Generation in Information Processing System"}
+    - {no: US12699879B2, status: granted, title: "Defense against Adversarial Example Input to Machine Learning Models"}
+  outcomes: [Co-authored textbook on autonomous driving]
+
+- id: threed
+  kind: programme
+  title: 3D & Digital Humans
+  from: 2021
+  to: 2023
+  theme: ground
+  papers: [wang2022objectcentric, liu2023upsampling, liu2023softintrovae, yang2022tensor]
+  marks: [{at: 2022.82, n: 2}, {at: 2023.75, n: 2}]   # paper dots on the Home timeline: decimal year of acceptance/publication, n = papers
+  patents:
+    - {no: US12288480B2, status: granted, title: "Artificial Intelligence-Driven Avatar-Based Personalized Learning Techniques"}
+    - {no: US20260087730A1, status: published, title: "Generating Three-Dimensional Images Using Transformer-Based and Diffusion-Based Artificial Intelligence Techniques"}
+    - {no: US20260024236A1, status: published, title: "Machine Learning-Based Generation of Outputs in Augmented Reality Environments"}
+  outcomes: [Public demos at CIIE 2022/2023 and Dell Technologies Forum China]
+
+- id: genai
+  kind: programme
+  title: Enterprise GenAI & Multimodal
+  from: 2023
+  to: 2024
+  theme: model
+  papers: [wang2024stylemamba, yang2027influencefield]
+  marks: [{at: 2024.8, n: 1}, {at: 2026.88, n: 1}]   # paper dots on the Home timeline: decimal year of acceptance/publication, n = papers
+  patents:
+    - {no: US12475163B2, status: granted, title: "Method and System for a Text-Vision Retrieval Framework"}
+    - {no: US12436995B1, status: granted, title: "Interactive User Assistance System with Rich Multimodal Content Experience"}
+    - {no: US12650993B2, status: granted, title: "Data Asset Reutilization Engine for Enhancing LLM Agent-Based Data Systems"}
+    - {no: US20250363170A1, status: published, title: "Edge-Based Video Content Search with Multimodal Content Understanding"}
+  outcomes: [Multi-agent assistants adopted by Dell sales and service teams]
+
+- id: wearable
+  kind: programme
+  title: Wearable AI
+  from: 2024
+  to:
+  theme: model
+  papers: [wang2026aegis, wang2025hybridode]
+  marks: [{at: 2025.1, n: 1}, {at: 2026.4, n: 1}]   # paper dots on the Home timeline: decimal year of acceptance/publication, n = papers
+  patents:
+    - {no: US20260073642A1, status: published, title: "Physical and Virtual Object Attention Tracking for a User Device Comprising Multiple Sensors"}
+  outcomes: []

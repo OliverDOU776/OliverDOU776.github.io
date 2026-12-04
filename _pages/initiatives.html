@@ -1,0 +1,88 @@
+---
+layout: page
+title: Initiatives &amp; Funding
+permalink: /initiatives/
+nav: true
+nav_order: 2
+description: Dell research initiatives, 12 funded EU Horizon projects, and the programmes behind my papers and patents.
+---
+{%- assign ci = site.data.copy.initiatives -%}
+{%- assign cp = site.data.copy.programme -%}
+<div class="zw-wrap">
+  <p class="zw-intro">{{ ci.intro }}</p>
+  <nav class="zw-jump" aria-label="On this page">
+    <a href="#current">Research initiatives</a><a href="#eu">Funded EU projects</a><a href="#programmes">Research programmes</a>
+  </nav>
+
+  <section class="zw-sec" id="current" style="margin-top:40px;scroll-margin-top:80px" aria-labelledby="cur-h">
+    <h2 id="cur-h">Research initiatives</h2>
+    <p class="zw-lede">{{ ci['current.lede'] }}</p>
+    <div class="zw-grid">
+      {%- assign ids = "agent-security,tokenomics" | split: "," -%}
+      {%- assign keys = "agentsec,tokenomics" | split: "," -%}
+      {%- for id in ids -%}
+        {%- assign p = site.data.programmes | where: "id", id | first -%}
+        {%- assign kk = keys[forloop.index0] -%}
+        {%- assign t = ci[kk] -%}
+        <article class="zw-card" id="{{ id }}" style="scroll-margin-top:80px">
+          <p class="zw-meta" style="margin:0 0 4px"><span class="zw-lead-tag">Technical lead · small team</span> · since {{ p.from }}</p>
+          <h3>{{ p.title }}</h3>
+          <div class="zw-part"><span class="zw-label">What we are building</span>{{ t.what_we_are_building }}</div>
+          <div class="zw-part" style="margin-top:10px"><span class="zw-label">Outputs</span>{{ t.outputs | markdownify | remove: "<p>" | remove: "</p>" }}</div>
+          <div class="zw-part" style="margin-top:10px"><span class="zw-label">Why it matters</span>{{ t.why_it_matters }}</div>
+        </article>
+      {%- endfor -%}
+    </div>
+  </section>
+
+  <section class="zw-sec" id="eu" style="scroll-margin-top:80px" aria-labelledby="eu-h">
+    <h2 id="eu-h">Funded EU projects</h2>
+    <div class="zw-eu-sum">
+      <b>{{ site.data.eu_projects | size }}</b>
+      {%- assign eus = site.data.eu_projects | sort: "year" -%}<span>Horizon 2020 and Horizon Europe projects, {{ eus.first.year }}–{{ eus.last.year }}</span>
+    </div>
+    <p class="zw-lede">{{ ci.eu }}</p>
+    <div class="zw-scroll" tabindex="0" role="region" aria-label="Funded EU projects table">
+      <table class="zw-mx zw-stackable">
+        <thead><tr><th>Project</th><th>Programme</th><th>Aim</th></tr></thead>
+        <tbody>
+          {%- assign prev = 0 -%}
+          {%- for e in site.data.eu_projects -%}
+            {%- if e.year != prev -%}
+              <tr class="yr"><td colspan="3">{{ e.year }}</td></tr>
+              {%- assign prev = e.year -%}
+            {%- endif -%}
+            <tr><td><a href="{{ e.url }}">{{ e.name }}</a></td><td>{{ e.programme }}</td><td>{{ e.aim }}</td></tr>
+          {%- endfor -%}
+        </tbody>
+      </table>
+    </div>
+    <p class="zw-meta" style="margin-top:10px">{{ ci['eu.note'] }}</p>
+  </section>
+
+  <section class="zw-sec" id="programmes" style="scroll-margin-top:80px" aria-labelledby="prog-h">
+    <h2 id="prog-h">Research programmes</h2>
+    <p class="zw-lede">{{ ci['programmes.lede'] }}</p>
+    {%- assign order = "wearable,genai,threed,adas,edge" | split: "," -%}
+    {%- for pid in order -%}
+      {%- assign p = site.data.programmes | where: "id", pid | first -%}
+      {%- assign key = pid -%}{%- if pid == "threed" -%}{%- assign key = "3d" -%}{%- endif -%}
+      {%- assign t = cp[key] -%}
+      <article class="zw-prog" id="{{ p.id }}">
+        <div>
+          <span class="zw-meta">Active</span>
+          <div class="zw-prog-y">{{ p.from }}–{% if p.to %}{{ p.to }}{% endif %}</div>
+          <span class="zw-swatch zw-{{ p.theme }}" aria-hidden="true"></span>
+          <span class="zw-meta">{{ p.theme | capitalize }} layer · outputs may appear later</span>
+        </div>
+        <div>
+          <h3>{{ p.title }}</h3>
+          <div class="zw-part"><span class="zw-label">What we were building</span>{{ t.what_we_were_building }}</div>
+          <div class="zw-part"><span class="zw-label">Outputs</span>{{ t.outputs | markdownify | remove: "<p>" | remove: "</p>" }}</div>
+          <div class="zw-part"><span class="zw-label">Result</span>{{ t.result }}</div>
+          <div class="zw-part"><span class="zw-label">Led to</span>{{ t.led_to | slice: 0 | upcase }}{{ t.led_to | slice: 1, 2000 }}</div>
+        </div>
+      </article>
+    {%- endfor -%}
+  </section>
+</div>

@@ -1,0 +1,23 @@
+# Badge colours for publication venues (kept to the site palette: main venues ink, workshops muted).
+"AAAI":
+  url: https://aaai.org/conference/aaai/
+  color: "#1f2a44"
+"ACM TSC":
+  url: https://dl.acm.org/journal/tsc
+  color: "#1f2a44"
+"ECAI":
+  url: https://www.eurai.org/
+  color: "#1f2a44"
+"ISCAS":
+  url: https://www.ieee-cas.org/
+  color: "#1f2a44"
+"ICIP":
+  url: https://www.signalprocessingsociety.org/
+  color: "#1f2a44"
+"NeurIPS-W":
+  url: https://ml4ad.github.io/
+  color: "#6b7280"
+"ACCV-W":
+  color: "#6b7280"
+"Preprint":
+  color: "#6b7280"

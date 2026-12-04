@@ -1,0 +1,98 @@
+# CV data (al-folio CV format). Every line traces to work/facts.yml.
+cv:
+  name: Zijia Wang
+  label: AI researcher and inventor
+  email: zijia.wang@sbs.ox.ac.uk
+  image: ""
+  summary: Principal Engineering Technologist (AI Research) at the Office of the CTO, Dell Technologies, and PhD candidate at the University of Oxford and Imperial College London.
+
+  social_networks:
+    - network: GitHub
+      username: OliverDOU776
+
+  sections:
+    Education:
+      - institution: University of Oxford & Imperial College London
+        area: PhD candidate
+        studyType: PhD
+        start_date: 2024
+        end_date: present
+
+      - institution: Imperial College London
+        studyType: MSc
+        start_date: 2018
+        end_date: 2019
+
+    Experience:
+      - company: Dell Technologies, Office of the CTO
+        position: Principal Engineering Technologist (AI Research)
+        start_date: 2025
+        end_date: present
+        highlights:
+          - Agent Security and Tokenomics research initiatives (since 2024)
+          - Contributes to proposal writing, consortium organisation and execution of EU-funded projects
+
+      - company: Dell Technologies, Office of the CTO
+        position: Senior Engineering Technologist
+        start_date: 2022
+        end_date: 2024
+        highlights:
+          - 3D and digital humans; enterprise GenAI and multimodal retrieval
+          - Multi-agent assistants adopted by Dell sales and service teams
+          - From 2024, Agent Security and Tokenomics research initiatives
+
+      - company: Dell Technologies, Office of the CTO
+        position: Engineering Technologist
+        start_date: 2019
+        end_date: 2021
+        highlights:
+          - Edge AI and AIOps; autonomous driving and data-efficient learning
+
+    Awards:
+      - title: Dell ISG Hackathon — global winner in three categories (AI, Edge, Multi-cloud)
+        awarder: Dell Technologies
+
+    Publications:
+      - title: "When Majority Vote Hurts: LLM-Judge Panels Can Trail a Single Judge under Frozen Evaluation Protocols"
+        publisher: "AAAI 2027 (accepted) · first author"
+        releaseDate: 2027
+      - title: "Untrusted Audio Adapters: Supply-Chain Risks in Audio Language Models"
+        publisher: "AAAI 2027 (accepted) · co-first author"
+        releaseDate: 2027
+      - title: "InfluenceField: A Differentiable Field with Interventionally Identifiable Causal Structure for Multimodal World Modeling"
+        publisher: "AAAI 2027 (accepted) · co-first author"
+        releaseDate: 2027
+        url: https://arxiv.org/abs/2609.07874
+      - title: "From Calibrated Confidence to Calibrated Reliance: Human-Aware Confidence Communication for AI-Assisted Decision Making"
+        publisher: "ACM Transactions on Social Computing · first author"
+        releaseDate: 2026
+        url: https://doi.org/10.1145/3843742
+      - title: "Aegis-ES: Hazard-Adaptive Conformal Event-Sparse Inference for Glucose Monitoring"
+        publisher: "IEEE ISCAS 2026 · first author"
+        releaseDate: 2026
+        url: https://doi.org/10.1109/ISCAS66217.2026.11562454
+      - title: "StyleMamba: State Space Model for Efficient Text-Driven Image Style Transfer"
+        publisher: "ECAI 2024 · first author"
+        releaseDate: 2024
+        url: https://doi.org/10.3233/FAIA240554
+
+    Projects:
+      - name: US patent portfolio (Dell Technologies)
+        summary: 76 granted US patents and 141 further published US applications (Google Patents, 4 December 2026); 500+ inventions approved for filing inside Dell (Dell-internal count, December 2026). Selected public titles are listed on the Initiatives & Funding page.
+        start_date: 2019
+        end_date: present
+
+      - name: Funded EU projects (Horizon 2020 / Horizon Europe)
+        summary: Proposal writing, consortium organisation and execution for 11 projects starting 2021–2026 — SILVANUS, GLACIATION, SMARTEDGE, CLEVER, CloudSkin, NEARDATA, TERRAMETA, RESCALE, INTEND, SIXG, AEGIS. Also SERENA (Horizon 2020, 2017–2021), which began before I joined Dell.
+        start_date: 2021
+        end_date: 2026
+
+    Skills:
+      - name: Research areas
+        keywords: "Data-efficient learning, 3D perception, dynamical and causal modelling, LLM agent reliability and security, cost-aware LLM inference"
+
+    Interests:
+      - name: Teaching
+        keywords: "Enterprise lectures, University of Oxford (Human-AI workshop, Jul 2025; agentic systems, Nov 2025); guest lectures at Tsinghua, Fudan and SJTU; co-author of two books (one forthcoming)"
+      - name: Service
+        keywords: "Reviewer for AAAI, WWW, ICLR"

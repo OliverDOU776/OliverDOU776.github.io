@@ -1,0 +1,6 @@
+{%- if entry.project -%}
+  {%- assign zw_prog = site.data.programmes | where: "id", entry.project | first -%}
+  {%- if zw_prog -%}
+    <div class="zw-proj">Project: <a href="{{ '/initiatives/' | relative_url }}#{{ zw_prog.id }}">{{ zw_prog.title }}</a></div>
+  {%- endif -%}
+{%- endif -%}

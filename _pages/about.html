@@ -1,0 +1,154 @@
+---
+layout: default
+title: Home
+permalink: /
+nav: false
+description: Zijia Wang — AI researcher and inventor. Principal Engineering Technologist (AI Research), Office of the CTO, Dell Technologies; PhD candidate, University of Oxford & Imperial College London.
+---
+{%- assign c = site.data.copy.home -%}
+{%- assign y0 = 2019 -%}{%- assign span = 8.0 -%}
+<div class="zw-wrap">
+  <section class="zw-hero" aria-label="Introduction">
+    <div class="zw-hero-l">
+      <div class="zw-id">
+        <img class="zw-photo" src="{{ '/assets/img/zijia-wang.jpg' | relative_url }}" width="640" height="640" alt="Portrait of Zijia Wang" decoding="async" fetchpriority="high" />
+        <h1 class="zw-name">Zijia Wang</h1>
+      </div>
+      <p class="zw-role">
+        <span class="zw-k">Principal Engineering Technologist (AI Research)</span><br />
+        Office of the CTO, Dell Technologies<br />
+        PhD Candidate, University of Oxford &amp; Imperial College London
+      </p>
+      <p class="zw-tag">AI methods shaped by the constraints of real systems.</p>
+      <p class="zw-links">
+        <a href="{{ '/publications/' | relative_url }}">Publications</a>
+        <a href="{{ '/cv/' | relative_url }}">CV</a>
+        <a href="https://github.com/{{ site.data.socials.github_username }}">GitHub</a>
+        <a href="https://orcid.org/{{ site.data.socials.orcid_id }}">ORCID</a>
+        <a href="#contact">Contact</a>
+      </p>
+    </div>
+    <div class="zw-figs">
+      {%- assign links = "/publications/|/experience/#patents|/initiatives/#eu|/research/#teaching" | split: "|" -%}
+      {%- for t in c.tiles -%}
+        {%- assign num = t.head | split: " " | first -%}
+        {%- assign rest = t.head | remove_first: num | strip -%}
+        <div class="zw-fig{% if forloop.index == 3 %} fund{% endif %}">
+          <a href="{{ links[forloop.index0] | relative_url }}">
+            <div class="zw-fig-h">{{ t.label }}</div>
+            <div class="zw-fig-n">{{ num }}</div>
+            <div class="zw-fig-r">{{ rest }}</div>
+            <div class="zw-fig-s">{{ t.sub }}</div>
+          </a>
+        </div>
+      {%- endfor -%}
+    </div>
+  </section>
+
+  <div class="zw-flow">
+  <section class="zw-sec zw-two">
+    <div class="zw-bio zw-o1" id="contact">
+      <h2 class="zw-h2">About</h2>
+      {{ c.bio | markdownify }}
+      <p class="zw-contact">
+        <span>Oxford: {% include zw_email.liquid user="zijia.wang" host="sbs.ox.ac.uk" %}</span>
+        <span>Imperial: {% include zw_email.liquid user="zijia.wang18" host="ic.ac.uk" %}</span>
+        <span>Dell: {% include zw_email.liquid user="zijia.wang" host="dell.com" %}</span>
+      </p>
+    </div>
+    <div class="zw-o3">
+      <h2 class="zw-h2">News</h2>
+      <ul class="zw-news">
+        {%- assign news = site.news | sort: "date" | reverse -%}
+        {%- for n in news limit: 5 -%}
+          <li><time class="d" datetime="{{ n.date | date: '%Y-%m' }}">{{ n.label }}</time><span>{{ n.content | markdownify | remove: "<p>" | remove: "</p>" | strip }}</span></li>
+        {%- endfor -%}
+        <li><span class="d">Service</span><span>Reviewer for AAAI, WWW and ICLR.</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="zw-sec zw-o2" aria-labelledby="pubs-h">
+    <h2 id="pubs-h">Selected publications</h2>
+    <p class="zw-lede">{{ c['pubs.lede'] | replace: "Publications", "<a href='/publications/'>Publications</a>" }}</p>
+    <div class="publications">{% bibliography --group_by none --query @*[selected=true]* %}</div>
+  </section>
+
+  </div>
+
+  <section class="zw-sec" aria-labelledby="tl-h">
+    <div class="zw-tl-head">
+      <h2 class="zw-h2" id="tl-h">{{ c['timeline.title'] }}</h2>
+      <div class="zw-key" aria-hidden="true">
+        <span><i class="zw-ground"></i>Ground: data &amp; 3D</span>
+        <span><i class="zw-model"></i>Model: dynamics &amp; causality</span>
+        <span><i class="zw-govern"></i>Govern: agents &amp; inference</span>
+        <span><span class="k-dot"></span>papers</span>
+        <span><span class="k-eu"></span>EU project starts</span>
+      </div>
+    </div>
+    {%- assign order = "edge,adas,threed,genai,wearable,agent-security,tokenomics" | split: "," -%}
+    {%- for pid in order -%}
+      {%- assign p = site.data.programmes | where: "id", pid | first -%}
+      {%- assign to = p.to | default: 2026 -%}
+      {%- assign left = p.from | minus: y0 | divided_by: span | times: 100 -%}
+      {%- assign width = to | plus: 1 | minus: p.from | divided_by: span | times: 100 -%}
+      {%- if p.to == nil -%}{%- assign width = width | minus: 1.5 -%}{%- endif -%}
+      {%- assign np = 0 -%}{%- for m in p.marks -%}{%- assign np = np | plus: m.n -%}{%- endfor -%}
+      <div class="zw-row">
+        <div class="zw-row-l">
+          <a href="{{ '/initiatives/' | relative_url }}#{{ p.id }}">{{ p.title }}</a>
+          <span class="sr-only">: {{ p.from }} to {% if p.to %}{{ p.to }}{% else %}present{% endif %}, {{ p.theme }} layer, {{ np }} paper{% if np != 1 %}s{% endif %}.</span>
+        </div>
+        <div class="zw-track" aria-hidden="true">
+          <div class="zw-bar zw-{{ p.theme }}{% if p.to == nil %} open{% endif %}" style="left:{{ left }}%;width:{{ width }}%"></div>
+          {%- for m in p.marks -%}
+            {%- assign ml = m.at | minus: y0 | divided_by: span | times: 100 -%}
+            <span class="zw-dot" style="left:{{ ml }}%" title="{{ m.n }} paper{% if m.n > 1 %}s{% endif %}">{{ m.n }}</span>
+          {%- endfor -%}
+        </div>
+      </div>
+    {%- endfor -%}
+    <div class="zw-row">
+      <div class="zw-row-l">
+        <a href="{{ '/initiatives/' | relative_url }}#eu">Funded EU projects <span class="zw-sub">({{ site.data.eu_projects | size }})</span></a>
+      </div>
+      <div class="zw-track" aria-hidden="true">
+        {%- assign sorted = site.data.eu_projects | where_exp: "e", "e.year >= 2019" | sort: "year" -%}
+        {%- assign prev = 0 -%}{%- assign k = 0 -%}
+        {%- for e in sorted -%}
+          {%- if e.year == prev -%}{%- assign k = k | plus: 1 -%}{%- else -%}{%- assign k = 0 -%}{%- endif -%}
+          {%- assign prev = e.year -%}
+          {%- assign el = k | times: 0.14 | plus: e.year | minus: y0 | plus: 0.12 | divided_by: span | times: 100 -%}
+          <span class="zw-eu{% assign kk2 = k | modulo: 2 %}{% if kk2 == 1 %} lo{% endif %}" style="left:{{ el }}%" title="{{ e.name }} ({{ e.year }})"></span>
+        {%- endfor -%}
+      </div>
+    </div>
+    <div class="zw-axis" aria-hidden="true">
+      <div></div>
+      <div class="zw-years">
+        {%- for yr in (2019..2026) -%}
+          {%- assign yl = yr | minus: y0 | plus: 0.5 | divided_by: span | times: 100 -%}
+          <span style="left:{{ yl }}%">{{ yr }}</span>
+        {%- endfor -%}
+      </div>
+    </div>
+    <p class="zw-tl-note">{{ c['timeline.note'] }}</p>
+  </section>
+
+  <section class="zw-sec" aria-labelledby="feat-h">
+    <h2 id="feat-h">{{ c['featured.title'] }}</h2>
+    <p class="zw-lede">{{ c['featured.lede'] }}</p>
+    {%- assign flinks = "agent-security,threed,genai" | split: "," -%}
+    <div class="zw-grid">
+      {%- for f in c.featured -%}
+        <article class="zw-card zw-feat">
+          <h3><a href="{{ '/initiatives/' | relative_url }}#{{ flinks[forloop.index0] }}">{{ f.title }}</a></h3>
+          {{ f.body | markdownify }}
+          <div class="zw-ev"><span class="zw-label">Evidence</span>{{ f.evidence | markdownify | remove: "<p>" | remove: "</p>" }}</div>
+        </article>
+      {%- endfor -%}
+    </div>
+  </section>
+</div>
+<script src="{{ '/assets/js/zw.js' | relative_url }}" defer></script>

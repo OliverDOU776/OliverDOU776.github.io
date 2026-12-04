@@ -1,0 +1,147 @@
+# GENERATED from work/writer/copy.md by work/copy_to_yaml.py — edit the copy, not this file.
+{
+ "home": {
+  "bio": "I am a Principal Engineering Technologist (AI Research) in Dell's Office of the CTO and a PhD candidate at Oxford and Imperial. My research spans data-efficient learning, 3D perception, dynamical and causal modelling, and LLM agent reliability and security. It has produced papers at venues including AAAI 2027 and ACM Transactions on Social Computing, 76 granted US patents, and multi-agent assistants adopted by Dell sales and service teams; I have also contributed to 12 funded EU projects. I lead the technical work of a small team on Dell's Agent Security and Tokenomics research initiatives.",
+  "tiles": [
+   {
+    "label": "Research",
+    "head": "3 AAAI 2027 papers",
+    "sub": "Plus ACM TSC, ECAI, ISCAS, ICIP, NeurIPS 2022 workshop and ACCV 2022 workshop."
+   },
+   {
+    "label": "Invention",
+    "head": "76 granted US patents",
+    "sub": "141 further published applications, and 500+ inventions approved for filing inside Dell."
+   },
+   {
+    "label": "Funding & Initiatives",
+    "head": "12 funded EU projects",
+    "sub": "Contributed to Horizon 2020 and Horizon Europe grants alongside two Dell research initiatives."
+   },
+   {
+    "label": "Teaching",
+    "head": "2 Oxford lectures",
+    "sub": "Enterprise lectures in 2025; guest lectures at Tsinghua, Fudan and SJTU; two co-authored books (one forthcoming)."
+   }
+  ],
+  "featured": [
+   {
+    "title": "Agent Security and AI Reliability",
+    "body": "Agent pipelines can fail when evaluators, third-party adapters or confidence signals distort human decisions. I study evaluation auditing, adapter supply-chain risks and human-calibrated reliance, aiming to keep deployed systems verifiable under real operational constraints.",
+    "evidence": "*When Majority Vote Hurts* (AAAI 2027); *Untrusted Audio Adapters* (AAAI 2027); *From Calibrated Confidence to Calibrated Reliance* (ACM Transactions on Social Computing, 2026); granted US patents *Secure Searchable Encryption with Semi-Hidden Access Control* and *Computing Systems and Methods for Multi-Modal Authentication and Learning*."
+   },
+   {
+    "title": "3D and Multimodal Perception",
+    "body": "Real sensing systems face sparse geometry, shifting viewpoints and complex multimodal scenes. I combine compact latent representations and differentiable causal fields with multimodal architectures, aiming for robustness across 2D, 3D and visual-language tasks.",
+    "evidence": "*InfluenceField* (AAAI 2027); *StyleMamba* (ECAI 2024); ICIP 2023 (×2) and ICIP 2022; ACCV 2022 workshop; granted US patent *Artificial Intelligence-Driven Avatar-Based Personalized Learning Techniques* and published application *Generating Three-Dimensional Images Using Transformer-Based and Diffusion-Based Artificial Intelligence Techniques*; CIIE 2022/2023 demos."
+   },
+   {
+    "title": "Enterprise GenAI Systems",
+    "body": "Enterprise generative AI operates within strict data, latency and governance constraints. I translate those constraints into retrieval, workflow and multi-agent designs, including multi-agent assistants adopted by Dell sales and service teams.",
+    "evidence": "Multi-agent LLM assistants adopted by Dell sales and service teams; 10+ demos for product units; ~120 internal research studies and proofs of concept; granted US patents *Method and System for a Text-Vision Retrieval Framework* and *Data Asset Reutilization Engine for Enhancing LLM Agent-Based Data Systems*."
+   }
+  ],
+  "timeline.title": "One method, changing domains",
+  "timeline.note": "Bars show programme activity periods (shaded: Ground, Model, Govern); numbered circles mark papers placed at publication or acceptance date; small red dots mark funded EU project starts; SERENA (started 2017) begins before the axis and is listed on Initiatives & Funding.",
+  "featured.title": "Selected research threads",
+  "featured.lede": "Three threads carrying most of the current work, each linked to the programme and evidence behind it.",
+  "pubs.lede": "Recent papers below (* equal contribution); the full list on Publications shows the programme each paper came from."
+ },
+ "research": {
+  "intro": "My research follows one method across changing domains: turn the data, compute and trust constraints of real systems into testable AI questions. I organise this work into three connected layers (Ground, Model and Govern) spanning perception, dynamics and deployment. Results move both ways, returning to products, patents and funded European collaborations.",
+  "ground": {
+   "question": "How can perception models learn reliably from noisy, scarce or high-dimensional 3D and multimodal data?",
+   "body": "I use physics-inspired priors, including potential-energy minimisation and oil-and-water feature separation, for noisy-label learning, self-training and dataset distillation (NeurIPS 2022 workshop, ACCV 2022 workshop, ICIP 2023). The same emphasis on compact structure supports point-cloud representation and state-space visual synthesis (ICIP 2023, ECAI 2024)."
+  },
+  "model": {
+   "question": "How should AI systems represent causal interventions and continuous physical dynamics rather than static correlations?",
+   "body": "InfluenceField (AAAI 2027) inserts a differentiable spatial field with interventionally identifiable causal structure into multimodal LLMs for counterfactual rollouts. In glucose sensing, separate papers introduce a hybrid ODE–neural model for GLP-1 dynamics (preprint) and hazard-adaptive conformal inference for event-sparse monitoring (Aegis-ES, ISCAS 2026)."
+  },
+  "govern": {
+   "question": "How do we evaluate, secure and run LLM agents when labels, third-party adapters and compute budgets are constrained?",
+   "body": "Recent work audits LLM-judge panels under frozen protocols (AAAI 2027), examines supply-chain risks in audio adapters (AAAI 2027) and calibrates confidence communication for human reliance (ACM TSC 2026). In parallel, I study cost, latency and energy trade-offs in enterprise LLM inference."
+  },
+  "band": "Each layer starts from a real data, compute or trust constraint and turns it into a testable claim backed by targeted evidence.",
+  "next": [
+   "Designing low-budget labelled audits that keep LLM-judge panels reliable when agent evaluation protocols stay frozen.",
+   "Verifying third-party parameter-efficient adapters for both clean utility and trigger-conditioned risks before tool-enabled deployment.",
+   "Balancing token cost, latency and energy consumption across multi-step enterprise LLM inference pipelines."
+  ],
+  "description": "Ground, Model and Govern: turning real system constraints into testable AI research.",
+  "next.title": "Current open questions",
+  "papers.lede": "Papers grouped across Ground, Model and Govern, linking perception, causal and dynamical modelling, and agent governance."
+ },
+ "initiatives": {
+  "intro": "Inside Dell's Office of the CTO, I shape technical research initiatives that link foundational AI questions to product needs and patent portfolios. Alongside this internal work, I contribute to 12 funded EU Horizon collaborations across European academic and industry consortia.",
+  "agentsec": {
+   "what_we_are_building": "We investigate where LLM agents fail under adversarial inputs, untrusted third-party adapters and automated evaluation panels. Our work develops auditing protocols, supply-chain verification tests and human-aware confidence communication for agent workflows intended for deployment.",
+   "outputs": "Two AAAI 2027 papers (*When Majority Vote Hurts*; *Untrusted Audio Adapters*), one ACM Transactions on Social Computing paper (2026), granted US patents (*Secure Searchable Encryption with Semi-Hidden Access Control*; *Computing Systems and Methods for Multi-Modal Authentication and Learning*) and a published application (*Privacy-Preserving Predictive Modeling System and Method*).",
+   "why_it_matters": "Enterprise agents with tool access cannot be trusted on benchmark accuracy alone; they require verifiable evaluation and supply-chain safeguards before production rollout."
+  },
+  "tokenomics": {
+   "what_we_are_building": "We analyse the cost, latency and energy of LLM inference in enterprise settings. The work examines token budgets and inference trade-offs under real compute constraints.",
+   "outputs": "Patent filings (not yet public) and internal research studies.",
+   "why_it_matters": "As enterprise AI shifts from single prompts to multi-step agents, inference economics determines whether a system is viable at scale."
+  },
+  "eu": "Across 11 funded Horizon 2020 and Horizon Europe projects starting 2021–2026 (including KDT JU, SNS JU and an MSCA Doctoral Network), I contributed to proposal writing, consortium organisation and execution; the list also includes SERENA (Horizon 2020, 2017–2021), which began before I joined Dell. They span the edge–cloud continuum, data operations, 6G, secure supply chains and sustainable data centres.",
+  "description": "Dell research initiatives, 12 funded EU Horizon projects, and the programmes behind my papers and patents.",
+  "glance.title": "At a glance",
+  "current.lede": "Two current Office of the CTO initiatives: Agent Security and Tokenomics.",
+  "eu.note": "Dell (EMC Information Systems International Unlimited Company) is a listed participant in all 12 projects; links go to CORDIS.",
+  "programmes.lede": "Five earlier and ongoing programmes behind the papers and patents, showing how constraints in one domain informed the next."
+ },
+ "programme": {
+  "edge": {
+   "what_we_were_building": "We built AIOps and edge AI methods for storage and service operations, covering cross-domain log triage, multi-source knowledge graphs and edge model updates. The goal was to extract operational signals from noisy, distributed telemetry under tight device and latency budgets.",
+   "outputs": "Granted US patents (*Knowledge Graph Management Based on Multi-Source Data*; *Method, Device, and Program Product for Processing Sample Data in Internet of Things Environment*; *Managing Operation of Data Processing Systems Using Time-Weighted Telemetry Data*) and a published application (*LogGenie: Transformer-Based AIOps Solution for Cross-Domain Log Anomaly Detection*).",
+   "result": "Delivered AIOps and edge-AI proofs of concept for storage and service operations, anchored by three granted US patents.",
+   "led_to": "applying noisy-data and edge-efficiency methods to autonomous-driving perception."
+  },
+  "adas": {
+   "what_we_were_building": "We built autonomous-driving perception proofs of concept targeting noisy labels, scarce annotations and compact training sets. Using physics-inspired priors such as potential-energy minimisation and oil-and-water separation, we developed methods for noisy-label learning, uncertainty-aware self-training and dataset distillation.",
+   "outputs": "Two NeurIPS 2022 workshop papers (ML4AD), one ACCV 2022 workshop paper, one ICIP 2023 paper, a co-authored textbook on autonomous driving, and granted US patents (*Label Inheritance for Soft Label Generation in Information Processing System*; *Defense against Adversarial Example Input to Machine Learning Models*).",
+   "result": "Produced a connected line of data-efficiency papers, granted patents and a co-authored textbook on autonomous driving.",
+   "led_to": "extending feature-learning and perception techniques from 2D driving scenes into 3D point clouds and digital humans."
+  },
+  "3d": {
+   "what_we_were_building": "We built 3D perception and digital-human pipelines spanning point-cloud analysis, 2D-to-3D generation and avatar reconstruction. The work focused on maintaining geometric detail and multimodal coherence across sparse point sets, images and interactive environments.",
+   "outputs": "One ACCV 2022 workshop paper, two ICIP 2023 papers, one ICIP 2022 paper; a granted US patent (*Artificial Intelligence-Driven Avatar-Based Personalized Learning Techniques*) and published applications (*Generating Three-Dimensional Images Using Transformer-Based and Diffusion-Based Artificial Intelligence Techniques*; *Machine Learning-Based Generation of Outputs in Augmented Reality Environments*); public demos at CIIE 2022/2023 and Dell Technologies Forum China.",
+   "result": "The work moved from point-cloud papers into public demonstrations and 3D-generation patent filings.",
+   "led_to": "bringing multimodal retrieval and interactive synthesis into enterprise generative AI assistants."
+  },
+  "genai": {
+   "what_we_were_building": "We built enterprise generative AI systems for document processing, multimodal retrieval and an AR retail assistant, alongside foundational work on efficient visual generation and causal multimodal reasoning. The engineering focus was turning open-ended foundation models into grounded, controllable multi-agent workflows for internal operations.",
+   "outputs": "*StyleMamba* (ECAI 2024), *InfluenceField* (AAAI 2027), granted US patents (*Method and System for a Text-Vision Retrieval Framework*; *Interactive User Assistance System with Rich Multimodal Content Experience*; *Data Asset Reutilization Engine for Enhancing LLM Agent-Based Data Systems*) and a published application (*Edge-Based Video Content Search with Multimodal Content Understanding*).",
+   "result": "Multi-agent LLM assistants from this programme were adopted by Dell sales and service teams.",
+   "led_to": "bringing causal dynamics, privacy and constrained inference into wearable physiological sensing and agent governance."
+  },
+  "wearable": {
+   "what_we_were_building": "Conducted alongside my PhD at Oxford and Imperial, this programme covers wearable glucose sensing, camera-based vital signs and wearable-data privacy. We develop hybrid mechanistic–neural models and hazard-adaptive conformal methods for reliable, event-sparse physiological monitoring.",
+   "outputs": "*Aegis-ES* (ISCAS 2026), a hybrid ODE–neural model of GLP-1 glucose dynamics (preprint), and the published US application *Physical and Virtual Object Attention Tracking for a User Device Comprising Multiple Sensors*.",
+   "result": "Developed with Imperial College London, the work pairs sensing methods with open code, including the hybrid ODE implementation published on GitHub.",
+   "led_to": "shared questions around calibration and cost-aware inference that Dell's Agent Security and Tokenomics initiatives pursue."
+  }
+ },
+ "experience": {
+  "intro": "Since 2019, I have worked in Dell's Office of the CTO across China and Europe, becoming Principal Engineering Technologist in 2025. Alongside this role, I started a PhD at the University of Oxford and Imperial College London in 2024.",
+  "patents": "My US patent portfolio comprises 76 granted patents and 141 further published applications, with 500+ inventions approved for filing inside Dell. The portfolio reflects sustained invention across edge AI, perception, enterprise generative AI, wearable sensing and agent security.",
+  "collab": [
+   "Held patent-mining sessions with five Dell product units.",
+   "Built 10+ demos for Dell product units, plus public demos at CIIE 2022/2023.",
+   "Served as an AI consultant for Dell's technology radar.",
+   "Completed ~120 internal research studies and proofs of concept (2019–2025)."
+  ],
+  "awards": "Dell ISG Hackathon — global winner in three categories (AI, Edge, Multi-cloud).",
+  "description": "Roles at Dell, academic training, US patent portfolio, collaborations and teaching.",
+  "patents.note": "Granted and published counts are from Google Patents (4 December 2026; US documents, Dell and EMC assignees); 500+ is a Dell-internal count of inventions approved for filing (December 2026). Titles on Initiatives & Funding are selected public records, marked granted or published application."
+ },
+ "publications": {
+  "description": "Each paper links to its originating programme; * denotes equal contribution, and workshop papers are marked explicitly."
+ },
+ "cv": {
+  "description": "Career timeline, education, selected publications, patents, funded EU projects, teaching and service."
+ },
+ "site": {
+  "description": "Zijia Wang, Principal Engineering Technologist (AI Research) at Dell Technologies and PhD candidate at Oxford and Imperial, researching 3D perception, causal modelling and LLM agent security."
+ }
+}
