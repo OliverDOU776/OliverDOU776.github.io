@@ -1,6 +1,6 @@
 # Research programmes, in the order they appear on the Initiatives & Funding page.
-# Structural data only; prose comes from work/writer/copy.md (Gemini) after fact-check against work/facts.yml.
-# kind: initiative (current, technical lead) | programme (earlier / ongoing research programme)
+# Structural data only; page prose lives in _data/copy.yml.
+# kind: initiative (current) | programme (earlier / ongoing research programme)
 # from/to drive the timeline band on Home (to: null = ongoing). Patents are public Google Patents records (status granted = B1/B2, published = A1), checked 2026-12-04.
 
 - id: agent-security

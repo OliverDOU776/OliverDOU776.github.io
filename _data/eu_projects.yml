@@ -1,5 +1,5 @@
 # Funded EU projects with Dell (EMC Information Systems International Unlimited Company) as a CORDIS-listed participant.
-# Verified on CORDIS 2026-12-04 (see work/facts.yml). Role on the 2021+ projects: proposal writing, consortium organisation and execution. SERENA (2017–2021) started before the user joined Dell (Dec 2019): no role claim.
+# Participation and start years from CORDIS (checked 2026-12-04).
 - {name: AEGIS, year: 2026, programme: "Horizon Europe · MSCA Doctoral Network", aim: "Carbon-aware, grid-interactive edge datacentres", url: "https://cordis.europa.eu/project/id/101311399"}
 - {name: SIXG, year: 2026, programme: "Horizon Europe · SNS JU", aim: "Serverless computing for real-time 6G services", url: "https://cordis.europa.eu/project/id/101291424"}
 - {name: INTEND, year: 2024, programme: "Horizon Europe", aim: "Intent-based data operations across the cloud–edge continuum", url: "https://cordis.europa.eu/project/id/101135576"}

@@ -1,4 +1,4 @@
-# CV data (al-folio CV format). Every line traces to work/facts.yml.
+# CV data (al-folio CV format).
 cv:
   name: Zijia Wang
   label: AI researcher and inventor
