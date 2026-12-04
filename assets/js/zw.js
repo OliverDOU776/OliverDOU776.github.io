@@ -1,0 +1,1 @@
+document.querySelectorAll("a.zw-mail").forEach(function(t){var a=t.dataset.u+"@"+t.dataset.h;t.textContent=a,t.href="mailto:"+a});
