@@ -1,0 +1,72 @@
+{%- include zw/ctx.liquid -%}
+{%- assign r = C.research -%}
+<div class="zw-wrap">
+  <p class="zw-intro">{{ r.intro }}</p>
+
+  <h2 class="sr-only">{{ U.h_framework }}</h2>
+  <section class="zw-frame" aria-label="{{ U.aria_framework }}" style="margin-top:32px">
+    <div class="zw-pane g">
+      <span class="zw-meta">{{ U.meta_ground }}</span>
+      <h3>{{ U.layer_ground }}</h3>
+      <p class="q">{{ r.ground.question }}</p>
+      {{ r.ground.body | markdownify }}
+    </div>
+    <div class="zw-pane m">
+      <span class="zw-meta">{{ U.meta_model }}</span>
+      <h3>{{ U.layer_model }}</h3>
+      <p class="q">{{ r.model.question }}</p>
+      {{ r.model.body | markdownify }}
+    </div>
+    <div class="zw-pane v">
+      <span class="zw-meta">{{ U.meta_govern }}</span>
+      <h3>{{ U.layer_govern }}</h3>
+      <p class="q">{{ r.govern.question }}</p>
+      {{ r.govern.body | markdownify }}
+    </div>
+    <div class="zw-band">{{ r.band }}</div>
+  </section>
+
+  <section class="zw-sec zw-ai4s" id="ai4s" style="scroll-margin-top:80px" aria-labelledby="ai4s-h">
+    <div class="zw-pane s">
+      <span class="zw-meta">{{ r['ai4s.meta'] }}</span>
+      <h2 id="ai4s-h">{{ r['ai4s.title'] }}</h2>
+      <p class="q">{{ r.ai4s.question }}</p>
+      {{ r.ai4s.body | markdownify }}
+    </div>
+    <div class="publications">{% bibliography --group_by none --query @*[status=review] %}</div>
+  </section>
+
+  <section class="zw-sec">
+    <h2>{{ r['next.title'] }}</h2>
+    <ul class="zw-list">
+      {%- for q in r.next -%}<li>{{ q }}</li>{%- endfor -%}
+    </ul>
+  </section>
+
+  <section class="zw-sec" aria-labelledby="pt-h">
+    <h2 id="pt-h">{{ U.h_papers_by_theme }}</h2>
+    {%- capture plink -%}<a href="{{ B | append: '/publications/' | relative_url }}">{{ U.pubs_link_text }}</a>{%- endcapture -%}
+    <p class="zw-lede">{{ r['papers.lede'] }} {{ U.programme_on_pubs | replace: "%LINK%", plink }}</p>
+    <div class="zw-card"><h3>{{ U.layer_govern }}</h3><div class="publications">{% bibliography --group_by none --query @*[key=wang2027majority || key=wang2027etiology || key=liao2027audio || key=wang2026reliance] %}</div></div>
+    <div class="zw-card" style="margin-top:28px"><h3>{{ U.layer_model }}</h3><div class="publications">{% bibliography --group_by none --query @*[key=yang2027influencefield || key=wang2026aegis || key=wang2025hybridode] %}</div></div>
+    <div class="zw-card" style="margin-top:28px"><h3>{{ U.layer_ground }}</h3><div class="publications">{% bibliography --group_by none --query @*[key^=wang2022 || key^=wang2023 || key^=liu2023 || key^=yang2022 || key=wang2024stylemamba] %}</div></div>
+  </section>
+
+  <section class="zw-sec" id="teaching">
+    <h2>{{ U.h_teaching_service }}</h2>
+    <div class="zw-grid">
+      <div class="zw-card">
+        <h3>{{ U.h_teaching }}</h3>
+        <ul class="zw-list">
+          {%- for t in U.teaching -%}<li>{{ t }}</li>{%- endfor -%}
+        </ul>
+      </div>
+      <div class="zw-card">
+        <h3>{{ U.h_service }}</h3>
+        <ul class="zw-list">
+          <li>{{ U.service_reviewer }}</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</div>

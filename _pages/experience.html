@@ -5,45 +5,6 @@ permalink: /experience/
 nav: true
 nav_order: 3
 description: Roles at Dell, academic training, US patent portfolio, collaborations and teaching.
+alt: /zh/experience/
 ---
-{%- assign x = site.data.copy.experience -%}
-<div class="zw-wrap">
-  <p class="zw-intro">{{ x.intro }}</p>
-
-  <section class="zw-sec" style="margin-top:24px">
-    <h2>Roles</h2>
-    <ul class="zw-roles">
-      <li><span class="d">2025 – now</span><span><span class="zw-k">Principal Engineering Technologist (AI Research)</span>, Office of the CTO, Dell Technologies<br /><span class="zw-meta">Agent Security and Tokenomics research initiatives · <a href="{{ '/initiatives/' | relative_url }}">Initiatives &amp; Funding</a></span></span></li>
-      <li><span class="d">2024 – now</span><span><span class="zw-k">PhD candidate</span>, University of Oxford &amp; Imperial College London</span></li>
-      <li><span class="d">2022 – 2024</span><span><span class="zw-k">Senior Engineering Technologist</span>, Office of the CTO, Dell Technologies<br /><span class="zw-meta">From 2024, Agent Security and Tokenomics research initiatives</span></span></li>
-      <li><span class="d">2019 – 2021</span><span><span class="zw-k">Engineering Technologist</span>, Office of the CTO, Dell Technologies</span></li>
-      <li><span class="d">2018 – 2019</span><span><span class="zw-k">MSc</span>, Imperial College London</span></li>
-    </ul>
-  </section>
-
-  <section class="zw-sec" id="patents" style="scroll-margin-top:80px">
-    <h2>Patent portfolio</h2>
-    <p class="zw-lede">{{ x.patents }}</p>
-    <div class="zw-stack" aria-hidden="true">
-      <span class="s1" style="flex:76 1 0">76 granted</span>
-      <span class="s3" style="flex:141 1 0">141 published applications</span>
-    </div>
-    <p class="zw-meta">{{ x['patents.note'] }} <a href="https://patents.google.com/?inventor=Zijia+Wang">Search on Google Patents</a>.</p>
-  </section>
-
-  <section class="zw-sec" aria-labelledby="wk-h">
-    <h2 id="wk-h">Collaboration and recognition</h2>
-    <div class="zw-grid">
-      <div class="zw-card">
-        <h3>Work with product units</h3>
-        <ul class="zw-list">{%- for b in x.collab -%}<li>{{ b }}</li>{%- endfor -%}</ul>
-      </div>
-      <div class="zw-card">
-        <h3>Recognition</h3>
-        <ul class="zw-list"><li>{{ x.awards }}</li></ul>
-        <h3 style="margin-top:16px">Funding</h3>
-        <ul class="zw-list">{%- assign eu21 = site.data.eu_projects | where_exp: "e", "e.year >= 2021" -%}<li>Proposal writing, consortium organisation and execution for {{ eu21 | size }} funded EU projects (2021–2026) · <a href="{{ '/initiatives/' | relative_url }}#eu">all {{ site.data.eu_projects | size }} projects</a></li></ul>
-      </div>
-    </div>
-  </section>
-</div>
+{% include zw/experience.liquid %}

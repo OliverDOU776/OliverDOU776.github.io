@@ -381,6 +381,7 @@ filtered_bibtex_keywords:
   [
     abbr,
     abstract,
+    status,
     additional_info,
     altmetric,
     annotation,

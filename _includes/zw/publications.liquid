@@ -1,0 +1,13 @@
+{%- include zw/ctx.liquid -%}
+{%- assign pm = C.publications -%}
+{% include bib_search.liquid %}
+
+<div class="publications">
+{% bibliography --query @*[status!=review] %}
+</div>
+
+<section class="zw-sec" id="under-review" aria-labelledby="ur-h" style="scroll-margin-top:80px">
+  <h2 id="ur-h" class="zw-h2">{{ pm['review.title'] }}</h2>
+  <p class="zw-lede">{{ pm['review.lede'] }}</p>
+  <div class="publications">{% bibliography --group_by none --query @*[status=review] %}</div>
+</section>

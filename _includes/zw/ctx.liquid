@@ -1,0 +1,7 @@
+{%- comment -%} Language context for the zw page bodies: C = page copy, U = UI strings, B = path prefix. {%- endcomment -%}
+{%- assign zl = page.lang | default: site.lang -%}
+{%- if zl == "zh-CN" -%}
+  {%- assign C = site.data.copy_zh -%}{%- assign U = site.data.ui.zh -%}{%- assign B = "/zh" -%}
+{%- else -%}
+  {%- assign C = site.data.copy -%}{%- assign U = site.data.ui.en -%}{%- assign B = "" -%}
+{%- endif -%}

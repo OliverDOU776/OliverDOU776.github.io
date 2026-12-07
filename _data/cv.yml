@@ -56,6 +56,9 @@ cv:
       - title: "When Majority Vote Hurts: LLM-Judge Panels Can Trail a Single Judge under Frozen Evaluation Protocols"
         publisher: "AAAI 2027 (accepted) · first author"
         releaseDate: 2027
+      - title: "Local Epidemiology, Global Priors: Language Models Undercondition on Location in Disease Etiology"
+        publisher: "AAAI 2027 (accepted) · first author"
+        releaseDate: 2027
       - title: "Untrusted Audio Adapters: Supply-Chain Risks in Audio Language Models"
         publisher: "AAAI 2027 (accepted) · co-first author"
         releaseDate: 2027
@@ -75,6 +78,18 @@ cv:
         publisher: "ECAI 2024 · first author"
         releaseDate: 2024
         url: https://doi.org/10.3233/FAIA240554
+      - title: "Bounds on What Tabulated Isotherms Certify for Adsorptive Separation Screening"
+        publisher: "Under review at Nature Communications · first author"
+        releaseDate: 2026
+        url: https://oliverdou776.github.io/What-Do-Tabulated-Isotherms-Certify-/
+      - title: "Exact Window Top-k Queries over Implicit Equilibrium Rankings with Finite Support"
+        publisher: "Under review at IEEE Transactions on Knowledge and Data Engineering · first author"
+        releaseDate: 2026
+        url: https://oliverdou776.github.io/Transporting-Root-Evidence-for-Repeated-Adsorption-Ranking/
+      - title: "Exact Range-Count Envelopes Over Ordered Time Series Under Total-Variation Drift Budgets"
+        publisher: "Under review at IEEE Transactions on Knowledge and Data Engineering · first author"
+        releaseDate: 2026
+        url: https://oliverdou776.github.io/Exact-Temporal-Range-Queries-through-Local-State-Windows/
 
     Projects:
       - name: US patent portfolio (Dell Technologies)

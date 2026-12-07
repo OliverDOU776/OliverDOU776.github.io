@@ -1,0 +1,42 @@
+{%- include zw/ctx.liquid -%}
+{%- assign x = C.experience -%}
+<div class="zw-wrap">
+  <p class="zw-intro">{{ x.intro }}</p>
+
+  <section class="zw-sec" style="margin-top:24px">
+    <h2>{{ U.h_roles }}</h2>
+    <ul class="zw-roles">
+      {%- for r in U.roles -%}
+      <li><span class="d">{{ r.when }}</span><span><span class="zw-k">{{ r.title }}</span>{{ r.org }}{% if r.meta %}<br /><span class="zw-meta">{{ r.meta }}{% if r.link %} · <a href="{{ B | append: '/initiatives/' | relative_url }}">{{ U.h_initiatives_page }}</a>{% endif %}</span>{% endif %}</span></li>
+      {%- endfor -%}
+    </ul>
+  </section>
+
+  <section class="zw-sec" id="patents" style="scroll-margin-top:80px">
+    <h2>{{ U.h_patents }}</h2>
+    <p class="zw-lede">{{ x.patents }}</p>
+    <div class="zw-stack" aria-hidden="true">
+      <span class="s1" style="flex:76 1 0">{{ U.bar_granted }}</span>
+      <span class="s3" style="flex:141 1 0">{{ U.bar_published }}</span>
+    </div>
+    <p class="zw-meta">{{ x['patents.note'] }} <a href="https://patents.google.com/?inventor=Zijia+Wang">{{ U.search_gp }}</a>{{ U.full_stop }}</p>
+  </section>
+
+  <section class="zw-sec" aria-labelledby="wk-h">
+    <h2 id="wk-h">{{ U.h_collab }}</h2>
+    <div class="zw-grid">
+      <div class="zw-card">
+        <h3>{{ U.h_product_units }}</h3>
+        <ul class="zw-list">{%- for b in x.collab -%}<li>{{ b }}</li>{%- endfor -%}</ul>
+      </div>
+      <div class="zw-card">
+        <h3>{{ U.h_recognition }}</h3>
+        <ul class="zw-list"><li>{{ x.awards }}</li></ul>
+        <h3 style="margin-top:16px">{{ U.h_funding }}</h3>
+        {%- assign eu21 = site.data.eu_projects | where_exp: "e", "e.year >= 2021" -%}
+        {%- capture eulink -%}<a href="{{ B | append: '/initiatives/' | relative_url }}#eu">{{ U.funding_all | replace: "%N%", site.data.eu_projects.size }}</a>{%- endcapture -%}
+        <ul class="zw-list"><li>{{ U.funding_line | replace: "%N%", eu21.size | replace: "%LINK%", eulink }}</li></ul>
+      </div>
+    </div>
+  </section>
+</div>

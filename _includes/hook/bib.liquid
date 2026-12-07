@@ -1,6 +1,13 @@
 {%- if entry.project -%}
   {%- assign zw_prog = site.data.programmes | where: "id", entry.project | first -%}
   {%- if zw_prog -%}
-    <div class="zw-proj">Project: <a href="{{ '/initiatives/' | relative_url }}#{{ zw_prog.id }}">{{ zw_prog.title }}</a></div>
+    {%- assign zw_l = page.lang | default: site.lang -%}
+    {%- if zw_l == "zh-CN" -%}
+      {%- assign zw_b = "/zh" -%}{%- assign zw_t = zw_prog.title_zh | default: zw_prog.title -%}{%- assign zw_lab = site.data.ui.zh.project_label -%}
+    {%- else -%}
+      {%- assign zw_b = "" -%}{%- assign zw_t = zw_prog.title -%}{%- assign zw_lab = site.data.ui.en.project_label -%}
+    {%- endif -%}
+    {%- if zw_prog.link -%}{%- assign zw_u = zw_b | append: zw_prog.link -%}{%- else -%}{%- assign zw_u = zw_b | append: "/initiatives/#" | append: zw_prog.id -%}{%- endif -%}
+    <div class="zw-proj">{{ zw_lab }} <a href="{{ zw_u | relative_url }}">{{ zw_t }}</a></div>
   {%- endif -%}
 {%- endif -%}

@@ -1,0 +1,85 @@
+{%- include zw/ctx.liquid -%}
+{%- assign ci = C.initiatives -%}
+{%- assign cp = C.programme -%}
+<div class="zw-wrap">
+  <p class="zw-intro">{{ ci.intro }}</p>
+  <nav class="zw-jump" aria-label="{{ U.aria_on_this_page }}">
+    <a href="#current">{{ U.h_initiatives }}</a><a href="#eu">{{ U.h_eu }}</a><a href="#programmes">{{ U.h_programmes }}</a>
+  </nav>
+
+  <section class="zw-sec" id="current" style="margin-top:40px;scroll-margin-top:80px" aria-labelledby="cur-h">
+    <h2 id="cur-h">{{ U.h_initiatives }}</h2>
+    <p class="zw-lede">{{ ci['current.lede'] }}</p>
+    <div class="zw-grid">
+      {%- assign ids = "agent-security,tokenomics" | split: "," -%}
+      {%- assign keys = "agentsec,tokenomics" | split: "," -%}
+      {%- for id in ids -%}
+        {%- assign p = site.data.programmes | where: "id", id | first -%}
+        {%- if zl == "zh-CN" -%}{%- assign ptitle = p.title_zh | default: p.title -%}{%- else -%}{%- assign ptitle = p.title -%}{%- endif -%}
+        {%- assign kk = keys[forloop.index0] -%}
+        {%- assign t = ci[kk] -%}
+        <article class="zw-card" id="{{ id }}" style="scroll-margin-top:80px">
+          <p class="zw-meta" style="margin:0 0 4px"><span class="zw-lead-tag">{{ U.lead_badge }}</span> · {{ U.since | replace: "%Y%", p.from }}</p>
+          <h3>{{ ptitle }}</h3>
+          <div class="zw-part"><span class="zw-label">{{ U.lbl_building }}</span>{{ t.what_we_are_building }}</div>
+          <div class="zw-part" style="margin-top:10px"><span class="zw-label">{{ U.lbl_outputs }}</span>{{ t.outputs | markdownify | remove: "<p>" | remove: "</p>" }}</div>
+          <div class="zw-part" style="margin-top:10px"><span class="zw-label">{{ U.lbl_why }}</span>{{ t.why_it_matters }}</div>
+        </article>
+      {%- endfor -%}
+    </div>
+  </section>
+
+  <section class="zw-sec" id="eu" style="scroll-margin-top:80px" aria-labelledby="eu-h">
+    <h2 id="eu-h">{{ U.h_eu }}</h2>
+    <div class="zw-eu-sum">
+      <b>{{ site.data.eu_projects | size }}</b>
+      {%- assign eus = site.data.eu_projects | sort: "year" -%}<span>{{ U.eu_sum | replace: "%Y1%", eus.first.year | replace: "%Y2%", eus.last.year }}</span>
+    </div>
+    <p class="zw-lede">{{ ci.eu }}</p>
+    <div class="zw-scroll" tabindex="0" role="region" aria-label="{{ U.aria_eu_table }}">
+      <table class="zw-mx zw-stackable">
+        <thead><tr><th>{{ U.th_project }}</th><th>{{ U.th_programme }}</th><th>{{ U.th_aim }}</th></tr></thead>
+        <tbody>
+          {%- assign prev = 0 -%}
+          {%- for e in site.data.eu_projects -%}
+            {%- if e.year != prev -%}
+              <tr class="yr"><td colspan="3">{{ e.year }}</td></tr>
+              {%- assign prev = e.year -%}
+            {%- endif -%}
+            {%- if zl == "zh-CN" -%}{%- assign eaim = e.aim_zh | default: e.aim -%}{%- assign eprog = e.programme_zh | default: e.programme -%}{%- else -%}{%- assign eaim = e.aim -%}{%- assign eprog = e.programme -%}{%- endif -%}
+            <tr><td><a href="{{ e.url }}">{{ e.name }}</a></td><td>{{ eprog }}</td><td>{{ eaim }}</td></tr>
+          {%- endfor -%}
+        </tbody>
+      </table>
+    </div>
+    <p class="zw-meta" style="margin-top:10px">{{ ci['eu.note'] }}</p>
+  </section>
+
+  <section class="zw-sec" id="programmes" style="scroll-margin-top:80px" aria-labelledby="prog-h">
+    <h2 id="prog-h">{{ U.h_programmes }}</h2>
+    <p class="zw-lede">{{ ci['programmes.lede'] }}</p>
+    {%- assign order = "wearable,genai,threed,adas,edge" | split: "," -%}
+    {%- for pid in order -%}
+      {%- assign p = site.data.programmes | where: "id", pid | first -%}
+      {%- if zl == "zh-CN" -%}{%- assign ptitle = p.title_zh | default: p.title -%}{%- else -%}{%- assign ptitle = p.title -%}{%- endif -%}
+      {%- assign key = pid -%}{%- if pid == "threed" -%}{%- assign key = "3d" -%}{%- endif -%}
+      {%- assign t = cp[key] -%}
+      {%- assign tkey = "theme_" | append: p.theme -%}
+      <article class="zw-prog" id="{{ p.id }}">
+        <div>
+          <span class="zw-meta">{{ U.active }}</span>
+          <div class="zw-prog-y">{{ p.from }}–{% if p.to %}{{ p.to }}{% endif %}</div>
+          <span class="zw-swatch zw-{{ p.theme }}" aria-hidden="true"></span>
+          <span class="zw-meta">{{ U[tkey] }} · {{ U.outputs_later }}</span>
+        </div>
+        <div>
+          <h3>{{ ptitle }}</h3>
+          <div class="zw-part"><span class="zw-label">{{ U.lbl_built }}</span>{{ t.what_we_were_building }}</div>
+          <div class="zw-part"><span class="zw-label">{{ U.lbl_outputs }}</span>{{ t.outputs | markdownify | remove: "<p>" | remove: "</p>" }}</div>
+          <div class="zw-part"><span class="zw-label">{{ U.lbl_result }}</span>{{ t.result }}</div>
+          <div class="zw-part"><span class="zw-label">{{ U.lbl_led_to }}</span>{% if zl == "zh-CN" %}{{ t.led_to }}{% else %}{{ t.led_to | slice: 0 | upcase }}{{ t.led_to | slice: 1, 2000 }}{% endif %}</div>
+        </div>
+      </article>
+    {%- endfor -%}
+  </section>
+</div>

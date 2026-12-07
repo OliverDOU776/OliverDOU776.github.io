@@ -1,12 +1,12 @@
 # Page copy (generated file).
 {
  "home": {
-  "bio": "I am a Principal Engineering Technologist (AI Research) in Dell's Office of the CTO and a PhD candidate at Oxford and Imperial. My research spans data-efficient learning, 3D perception, dynamical and causal modelling, and LLM agent reliability and security. It has produced papers at venues including AAAI 2027 and ACM Transactions on Social Computing, 76 granted US patents, and multi-agent assistants adopted by Dell sales and service teams; I have also contributed to 12 funded EU projects. I lead the technical work of a small team on Dell's Agent Security and Tokenomics research initiatives.",
+  "bio": "I am a Principal Engineering Technologist (AI Research) in Dell's Office of the CTO and a PhD candidate at Oxford and Imperial. My research spans data-efficient learning, 3D perception, dynamical and causal modelling, LLM agent reliability and security, and AI for science in chemistry and biology. It has produced four AAAI 2027 papers, an ACM Transactions on Social Computing paper, 76 granted US patents, and multi-agent assistants adopted by Dell sales and service teams; I have also contributed to 12 funded EU projects. I lead the technical work of a small team on Dell's Agent Security and Tokenomics research initiatives.",
   "tiles": [
    {
     "label": "Research",
-    "head": "3 AAAI 2027 papers",
-    "sub": "Plus ACM TSC, ECAI, ISCAS, ICIP, NeurIPS 2022 workshop and ACCV 2022 workshop."
+    "head": "4 CCF-A papers",
+    "sub": "All four at AAAI 2027; plus 1 CCF-B paper (ECAI 2024), 1 ACM Transactions paper and 5 CCF-C papers (ICIP, ISCAS); 3 journal manuscripts under review."
    },
    {
     "label": "Invention",
@@ -28,7 +28,7 @@
    {
     "title": "Agent Security and AI Reliability",
     "body": "Agent pipelines can fail when evaluators, third-party adapters or confidence signals distort human decisions. I study evaluation auditing, adapter supply-chain risks and human-calibrated reliance, aiming to keep deployed systems verifiable under real operational constraints.",
-    "evidence": "*When Majority Vote Hurts* (AAAI 2027); *Untrusted Audio Adapters* (AAAI 2027); *From Calibrated Confidence to Calibrated Reliance* (ACM Transactions on Social Computing, 2026); granted US patents *Secure Searchable Encryption with Semi-Hidden Access Control* and *Computing Systems and Methods for Multi-Modal Authentication and Learning*."
+    "evidence": "*When Majority Vote Hurts* (AAAI 2027); *Local Epidemiology, Global Priors* (AAAI 2027); *Untrusted Audio Adapters* (AAAI 2027); *From Calibrated Confidence to Calibrated Reliance* (ACM Transactions on Social Computing, 2026); granted US patents *Secure Searchable Encryption with Semi-Hidden Access Control* and *Computing Systems and Methods for Multi-Modal Authentication and Learning*."
    },
    {
     "title": "3D and Multimodal Perception",
@@ -48,7 +48,7 @@
   "pubs.lede": "Recent papers below (* equal contribution); the full list on Publications shows the programme each paper came from."
  },
  "research": {
-  "intro": "My research follows one method across changing domains: turn the data, compute and trust constraints of real systems into testable AI questions. I organise this work into three connected layers (Ground, Model and Govern) spanning perception, dynamics and deployment. Results move both ways, returning to products, patents and funded European collaborations.",
+  "intro": "My research follows one method across changing domains: turn the data, compute and trust constraints of real systems into testable AI questions. I organise this work into three connected layers (Ground, Model and Govern) spanning perception, dynamics and deployment. Results move both ways, returning to products, patents and funded European collaborations. A fourth thread, AI for Science, carries the same approach into chemistry and biology data.",
   "ground": {
    "question": "How can perception models learn reliably from noisy, scarce or high-dimensional 3D and multimodal data?",
    "body": "I use physics-inspired priors, including potential-energy minimisation and oil-and-water feature separation, for noisy-label learning, self-training and dataset distillation (NeurIPS 2022 workshop, ACCV 2022 workshop, ICIP 2023). The same emphasis on compact structure supports point-cloud representation and state-space visual synthesis (ICIP 2023, ECAI 2024)."
@@ -59,7 +59,11 @@
   },
   "govern": {
    "question": "How do we evaluate, secure and run LLM agents when labels, third-party adapters and compute budgets are constrained?",
-   "body": "Recent work audits LLM-judge panels under frozen protocols (AAAI 2027), examines supply-chain risks in audio adapters (AAAI 2027) and calibrates confidence communication for human reliance (ACM TSC 2026). In parallel, I study cost, latency and energy trade-offs in enterprise LLM inference."
+   "body": "Recent work audits LLM-judge panels under frozen protocols (AAAI 2027), tests whether LLMs condition disease-etiology priors on location (AAAI 2027), examines supply-chain risks in audio adapters (AAAI 2027) and calibrates confidence communication for human reliance (ACM TSC 2026). In parallel, I study cost, latency and energy trade-offs in enterprise LLM inference."
+  },
+  "ai4s": {
+   "question": "What checkable, trustworthy answers can we certify from finite scientific measurement tables and drifting sensor streams?",
+   "body": "With colleagues at Oxford and Imperial, I study what tabulated adsorption isotherms can certify for separation screening and how to answer exact window top-k queries over adsorption screening databases. In clinical glucose monitoring, we compute exact range-count envelopes over ordered sensor streams subject to calibration drift. All three manuscripts are currently under review, and each has a public project page providing the preprint, code and data."
   },
   "band": "Each layer starts from a real data, compute or trust constraint and turns it into a testable claim backed by targeted evidence.",
   "next": [
@@ -69,13 +73,15 @@
   ],
   "description": "Ground, Model and Govern: turning real system constraints into testable AI research.",
   "next.title": "Current open questions",
-  "papers.lede": "Papers grouped across Ground, Model and Govern, linking perception, causal and dynamical modelling, and agent governance."
+  "papers.lede": "Papers grouped across Ground, Model and Govern, linking perception, causal and dynamical modelling, and agent governance; AI for Science manuscripts under review are listed separately.",
+  "ai4s.title": "AI for Science",
+  "ai4s.meta": "Chemistry & biology data"
  },
  "initiatives": {
   "intro": "Inside Dell's Office of the CTO, I shape technical research initiatives that link foundational AI questions to product needs and patent portfolios. Alongside this internal work, I contribute to 12 funded EU Horizon collaborations across European academic and industry consortia.",
   "agentsec": {
    "what_we_are_building": "We investigate where LLM agents fail under adversarial inputs, untrusted third-party adapters and automated evaluation panels. Our work develops auditing protocols, supply-chain verification tests and human-aware confidence communication for agent workflows intended for deployment.",
-   "outputs": "Two AAAI 2027 papers (*When Majority Vote Hurts*; *Untrusted Audio Adapters*), one ACM Transactions on Social Computing paper (2026), granted US patents (*Secure Searchable Encryption with Semi-Hidden Access Control*; *Computing Systems and Methods for Multi-Modal Authentication and Learning*) and a published application (*Privacy-Preserving Predictive Modeling System and Method*).",
+   "outputs": "Three AAAI 2027 papers (*When Majority Vote Hurts*; *Local Epidemiology, Global Priors*; *Untrusted Audio Adapters*), one ACM Transactions on Social Computing paper (2026), granted US patents (*Secure Searchable Encryption with Semi-Hidden Access Control*; *Computing Systems and Methods for Multi-Modal Authentication and Learning*) and a published application (*Privacy-Preserving Predictive Modeling System and Method*).",
    "why_it_matters": "Enterprise agents with tool access cannot be trusted on benchmark accuracy alone; they require verifiable evaluation and supply-chain safeguards before production rollout."
   },
   "tokenomics": {
@@ -136,7 +142,9 @@
   "patents.note": "Granted and published counts are from Google Patents (4 December 2026; US documents, Dell and EMC assignees); 500+ is a Dell-internal count of inventions approved for filing (December 2026). Titles on Initiatives & Funding are selected public records, marked granted or published application."
  },
  "publications": {
-  "description": "Each paper links to its originating programme; * denotes equal contribution, and workshop papers are marked explicitly."
+  "description": "Each paper links to its originating programme; * denotes equal contribution, and workshop papers are marked explicitly.",
+  "review.title": "Under review",
+  "review.lede": "Manuscripts currently under review; they are not included in the paper counts on this site, and each links to a project page with the preprint, code and data."
  },
  "cv": {
   "description": "Career timeline, education, selected publications, patents, funded EU projects, teaching and service."

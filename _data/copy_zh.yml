@@ -1,0 +1,155 @@
+# Page copy, Chinese version (generated file).
+{
+ "home": {
+  "bio": "我现任戴尔科技集团首席技术官办公室 Principal Engineering Technologist (AI Research)，同时在牛津大学与伦敦帝国理工学院攻读博士学位。我的研究涵盖数据高效学习、3D 感知、动力学与因果建模、大语言模型智能体（LLM Agent）可靠性与安全，以及面向化学与生物学的科学智能（AI for Science）。相关研究已产出 4 篇被 AAAI 2027 接收的论文、1 篇 ACM Transactions on Social Computing 论文、76 项已授权美国专利，以及获戴尔销售与服务团队采用的多智能体助手；此外，我也参与了 12 个获资助欧盟项目。我负责戴尔 Agent Security 与 Tokenomics 两项研究计划中小团队的技术工作。",
+  "tiles": [
+   {
+    "label": "研究",
+    "head": "4 篇 CCF-A 论文",
+    "sub": "全部被 AAAI 2027 接收；另有 1 篇 CCF-B 论文（ECAI 2024）、1 篇 ACM Transactions 论文及 5 篇 CCF-C 论文（ICIP、ISCAS）；3 篇期刊手稿审稿中。"
+   },
+   {
+    "label": "专利发明",
+    "head": "76 项已授权美国专利",
+    "sub": "另有 141 项已公开的美国专利申请，以及 500 余项发明获戴尔内部批准进入专利申请流程。"
+   },
+   {
+    "label": "基金与项目",
+    "head": "12 个获资助欧盟项目",
+    "sub": "参与 Horizon 2020 与 Horizon Europe 资助项目，同时开展戴尔内部两项研究计划。"
+   },
+   {
+    "label": "教学与著作",
+    "head": "2 场牛津讲座",
+    "sub": "2025 年于牛津大学开设企业专题讲座；曾在清华大学、复旦大学及上海交通大学作特邀讲座；合著 2 本书籍（其中 1 本即将出版）。"
+   }
+  ],
+  "featured": [
+   {
+    "title": "智能体安全与 AI 可靠性",
+    "body": "当评测器、第三方适配器或置信度信号干扰人类判断时，智能体流水线可能失效。我围绕评测审计、适配器供应链风险与面向人类依赖的置信度校准展开研究，旨在让实际运行约束下的部署系统保持可验证性。",
+    "evidence": "*When Majority Vote Hurts*（AAAI 2027）；*Local Epidemiology, Global Priors*（AAAI 2027）；*Untrusted Audio Adapters*（AAAI 2027）；*From Calibrated Confidence to Calibrated Reliance*（ACM Transactions on Social Computing，2026）；已授权美国专利 *Secure Searchable Encryption with Semi-Hidden Access Control* 与 *Computing Systems and Methods for Multi-Modal Authentication and Learning*。"
+   },
+   {
+    "title": "3D 与多模态感知",
+    "body": "真实感知系统常面临几何稀疏、视角变化与复杂多模态场景。我将紧凑潜空间表征、可微因果场与多模态架构相结合，旨在提升 2D、3D 及视觉—语言任务的鲁棒性。",
+    "evidence": "*InfluenceField*（AAAI 2027）；*StyleMamba*（ECAI 2024）；ICIP 2023（2 篇）与 ICIP 2022；ACCV 2022 研讨会论文；已授权美国专利 *Artificial Intelligence-Driven Avatar-Based Personalized Learning Techniques* 及已公开申请 *Generating Three-Dimensional Images Using Transformer-Based and Diffusion-Based Artificial Intelligence Techniques*；CIIE 2022/2023 公开演示。"
+   },
+   {
+    "title": "企业级生成式 AI 系统",
+    "body": "企业级生成式 AI 运行于严格的数据、延迟与治理约束之中。我将这些系统约束转化为检索、工作流与多智能体设计，其中包括获戴尔销售与服务团队采用的多智能体助手。",
+    "evidence": "获戴尔销售与服务团队采用的多智能体 LLM 助手；面向产品部门的 10 余项演示系统；约 120 项内部研究与概念验证；已授权美国专利 *Method and System for a Text-Vision Retrieval Framework* 与 *Data Asset Reutilization Engine for Enhancing LLM Agent-Based Data Systems*。"
+   }
+  ],
+  "timeline.title": "同一方法，跨越不同领域",
+  "timeline.note": "色条表示研究计划活跃周期（深浅区分 Ground、Model、Govern）；带编号圆点按发表或接收时间标注论文；红色小点标注获资助欧盟项目启动时间；SERENA（2017 年启动）早于时间轴起点，已列于“项目与基金”页面。",
+  "featured.title": "代表性研究主线",
+  "featured.lede": "承载当前主要工作的三条研究主线，每条均链接至对应的研究计划与成果证据。",
+  "pubs.lede": "以下为近期论文（* 表示共同第一作者）；论文页面提供完整列表，并标明每篇论文所属的研究计划。"
+ },
+ "research": {
+  "intro": "我的研究跨越不同应用领域，但始终遵循同一方法：将真实系统在数据、算力与信任方面的约束转化为可检验的 AI 研究问题。我将相关工作组织为三个衔接层次——Ground（数据与感知）、Model（动态与因果）与 Govern（智能体治理），覆盖感知、动力学建模与实际部署。研究成果双向回流，反哺产品、专利与欧盟资助合作项目。第四条主线科学智能（AI for Science）则将这一方法延伸至化学与生物学数据。",
+  "ground": {
+   "question": "面对含噪、稀缺或高维的 3D 与多模态数据，感知模型如何实现可靠学习？",
+   "body": "我借助受物理启发的先验（包括势能最小化与油水分离特征正则）开展含噪标签学习、自训练与数据集蒸馏研究（NeurIPS 2022 研讨会、ACCV 2022 研讨会、ICIP 2023）。对紧凑结构的同样重视也支撑了点云表征与基于状态空间模型的视觉生成研究（ICIP 2023、ECAI 2024）。"
+  },
+  "model": {
+   "question": "AI 系统应如何表征因果干预与连续物理动力学，而非停留在静态相关性？",
+   "body": "*InfluenceField*（AAAI 2027）在多模态大语言模型中引入具有干预可识别因果结构的可微空间场，以支持反事实推演。在血糖监测方向，两项独立研究分别提出了面向 GLP-1 血糖动力学的混合 ODE—神经网络模型（预印本），以及用于事件稀疏监测的风险自适应保形推理方法（*Aegis-ES*，ISCAS 2026）。"
+  },
+  "govern": {
+   "question": "在标注、第三方适配器与算力预算均受限的条件下，如何评测、防护并运行 LLM 智能体？",
+   "body": "近期工作涵盖冻结协议下的 LLM 裁判团审计（AAAI 2027）、检验大语言模型是否按地域条件化疾病病因先验（AAAI 2027）、剖析音频适配器的供应链风险（AAAI 2027），以及面向人类合理依赖的置信度传达校准（ACM TSC 2026）。与此同时，我也研究企业级 LLM 推理中的成本、延迟与能耗权衡。"
+  },
+  "ai4s": {
+   "question": "从有限的科学测量数据表与存在漂移的传感器数据流中，我们能够给出哪些可检验、可信赖的定量结论？",
+   "body": "我与牛津大学及帝国理工的同事合作，研究吸附等温线数据表能够为吸附分离筛选提供怎样的可认证边界，以及如何在吸附筛选数据库中求解精确窗口 Top-k 查询。在临床血糖监测场景中，我们针对受校准漂移影响的有序传感器数据流，计算精确区间计数包络。这 3 篇手稿目前均处于审稿中，每篇均配有公开项目页面，提供预印本、代码与数据。"
+  },
+  "band": "每个层次都从真实的数据、算力或信任约束出发，将其转化为有针对性证据支撑的可检验主张。",
+  "next": [
+   "设计低标注预算的审计机制，使 LLM 裁判团在智能体评测协议保持冻结时依然可靠。",
+   "在接入工具调用前，对第三方参数高效适配器同时开展常规效用与触发条件风险验证。",
+   "在多步企业级 LLM 推理流水线中权衡 Token 成本、延迟与能耗。"
+  ],
+  "description": "Ground、Model 与 Govern：将真实系统约束转化为可检验的 AI 研究。",
+  "next.title": "当前开放问题",
+  "papers.lede": "论文按 Ground、Model 与 Govern 三个层次归类，串联感知、因果与动力学建模及智能体治理；审稿中的科学智能（AI for Science）手稿单独列出。",
+  "ai4s.title": "科学智能（AI for Science）",
+  "ai4s.meta": "化学与生物学数据"
+ },
+ "initiatives": {
+  "intro": "在戴尔首席技术官办公室，我参与构建连接基础 AI 问题、产品需求与专利布局的技术研究计划。在内部工作之外，我也参与跨欧洲高校与产业联盟的 12 个获资助欧盟 Horizon 合作项目。",
+  "agentsec": {
+   "what_we_are_building": "我们研究 LLM 智能体在对抗输入、不可信第三方适配器与自动评测裁判团下的失效机制。相关工作面向拟部署的智能体工作流，开发审计协议、供应链验证测试以及面向人类认知的置信度传达方法。",
+   "outputs": "3 篇被 AAAI 2027 接收的论文（*When Majority Vote Hurts*；*Local Epidemiology, Global Priors*；*Untrusted Audio Adapters*），1 篇 ACM Transactions on Social Computing 论文（2026），已授权美国专利（*Secure Searchable Encryption with Semi-Hidden Access Control*；*Computing Systems and Methods for Multi-Modal Authentication and Learning*）及 1 项已公开的专利申请（*Privacy-Preserving Predictive Modeling System and Method*）。",
+   "why_it_matters": "具备工具调用权限的企业级智能体不能仅凭基准测试准确率获得信任，在正式上线前必须经过可验证的评测与供应链安全防护。"
+  },
+  "tokenomics": {
+   "what_we_are_building": "我们分析企业场景下 LLM 推理的成本、延迟与能耗特征。相关工作在真实算力约束下研究 Token 预算与推理权衡。",
+   "outputs": "尚未公开的专利申请与内部研究报告。",
+   "why_it_matters": "随着企业级 AI 从单次提示演进为多步智能体，推理经济学决定了系统在规模化运行时是否可行。"
+  },
+  "eu": "在 2021–2026 年启动的 11 个获资助 Horizon 2020 与 Horizon Europe 项目（涵盖 KDT JU、SNS JU 及 1 个 MSCA Doctoral Network）中，我参与了项目申请书撰写、联盟组织与执行；项目清单同时包含 SERENA（Horizon 2020，2017–2021），该项目于我加入戴尔前启动。这些项目共同覆盖边云协同连续体、数据运维、6G、安全供应链与可持续数据中心。",
+  "description": "戴尔内部研究计划、12 个获资助欧盟 Horizon 项目，以及论文与专利背后的研究脉络。",
+  "glance.title": "概览",
+  "current.lede": "戴尔首席技术官办公室当前两项研究计划：Agent Security 与 Tokenomics。",
+  "eu.note": "戴尔（以 EMC Information Systems International Unlimited Company 名义）列于全部 12 个项目的参与机构名单；链接均指向 CORDIS 官方记录。",
+  "programmes.lede": "支撑论文与专利的 5 项早期及在研研究计划，展示一个领域的约束如何启发下一阶段的工作。"
+ },
+ "programme": {
+  "edge": {
+   "what_we_were_building": "我们面向存储与服务运维构建 AIOps 与边缘 AI 方法，涵盖跨领域日志分诊、多源知识图谱与边缘模型更新。目标是在严苛的终端算力与延迟预算下，从含噪分布式遥测数据中提取运维信号。",
+   "outputs": "已授权美国专利（*Knowledge Graph Management Based on Multi-Source Data*；*Method, Device, and Program Product for Processing Sample Data in Internet of Things Environment*；*Managing Operation of Data Processing Systems Using Time-Weighted Telemetry Data*）及 1 项已公开的专利申请（*LogGenie: Transformer-Based AIOps Solution for Cross-Domain Log Anomaly Detection*）。",
+   "result": "交付了面向存储与服务运维的 AIOps 与边缘 AI 概念验证，并形成 3 项已授权美国专利。",
+   "led_to": "将含噪数据处理与边缘高效学习方法延伸至自动驾驶感知。"
+  },
+  "adas": {
+   "what_we_were_building": "我们围绕含噪标签、稀缺标注与紧凑训练集，构建自动驾驶感知概念验证。借助势能最小化与油水分离等物理启发先验，我们开发了含噪标签学习、不确定性感知自训练与数据集蒸馏方法。",
+   "outputs": "2 篇 NeurIPS 2022 研讨会论文（ML4AD）、1 篇 ACCV 2022 研讨会论文、1 篇 ICIP 2023 论文、1 本合著自动驾驶教材，以及已授权美国专利（*Label Inheritance for Soft Label Generation in Information Processing System*；*Defense against Adversarial Example Input to Machine Learning Models*）。",
+   "result": "形成了一系列衔接紧密的数据高效学习论文、已授权专利及 1 本合著自动驾驶教材。",
+   "led_to": "将特征学习与感知技术从 2D 驾驶场景拓展至 3D 点云与数字人。"
+  },
+  "3d": {
+   "what_we_were_building": "我们构建了涵盖点云分析、2D 到 3D 生成及虚拟形象重建的 3D 感知与数字人流水线。研究重点是在稀疏点集、图像与交互环境中保持几何细节与多模态一致性。",
+   "outputs": "1 篇 ACCV 2022 研讨会论文、2 篇 ICIP 2023 论文、1 篇 ICIP 2022 论文；1 项已授权美国专利（*Artificial Intelligence-Driven Avatar-Based Personalized Learning Techniques*）与 2 项已公开的专利申请（*Generating Three-Dimensional Images Using Transformer-Based and Diffusion-Based Artificial Intelligence Techniques*；*Machine Learning-Based Generation of Outputs in Augmented Reality Environments*）；在 CIIE 2022/2023 与戴尔科技峰会（中国）进行公开演示。",
+   "result": "相关研究从点云论文走向公开演示与 3D 生成方向专利申请。",
+   "led_to": "将多模态检索与交互式生成能力引入企业级生成式 AI 助手。"
+  },
+  "genai": {
+   "what_we_were_building": "我们构建了面向文档处理、多模态检索与 AR 零售助手的企业级生成式 AI 系统，同时开展高效视觉生成与因果多模态推理的基础研究。工程重点是将开放式基础模型转化为面向内部运营的、有据可依且可控的多智能体工作流。",
+   "outputs": "*StyleMamba*（ECAI 2024）、*InfluenceField*（AAAI 2027）、已授权美国专利（*Method and System for a Text-Vision Retrieval Framework*；*Interactive User Assistance System with Rich Multimodal Content Experience*；*Data Asset Reutilization Engine for Enhancing LLM Agent-Based Data Systems*）及 1 项已公开的专利申请（*Edge-Based Video Content Search with Multimodal Content Understanding*）。",
+   "result": "该研究计划产出的多智能体 LLM 助手已获戴尔销售与服务团队采用。",
+   "led_to": "将因果动力学、隐私保护与受限条件下的推理引入可穿戴生理感知与智能体治理。"
+  },
+  "wearable": {
+   "what_we_were_building": "该研究计划与我在牛津大学及帝国理工的博士研究同步推进，涵盖可穿戴血糖感知、基于摄像头的生命体征监测以及可穿戴数据隐私保护。我们开发融合机理与神经网络的混合模型以及风险自适应保形方法，以实现可靠的事件稀疏生理监测。",
+   "outputs": "*Aegis-ES*（ISCAS 2026）、面向 GLP-1 血糖动力学的混合 ODE—神经网络模型（预印本），以及已公开的美国专利申请 *Physical and Virtual Object Attention Tracking for a User Device Comprising Multiple Sensors*。",
+   "result": "与伦敦帝国理工学院合作完成，相关感知方法配套开放代码，其中混合 ODE 实现已发布于 GitHub。",
+   "led_to": "与戴尔 Agent Security 及 Tokenomics 研究计划共同关注的校准与成本感知推理问题。"
+  }
+ },
+ "experience": {
+  "intro": "自 2019 年起，我先后在中国与欧洲的戴尔首席技术官办公室工作，并于 2025 年晋升为 Principal Engineering Technologist。在戴尔任职的同时，我于 2024 年起在牛津大学与伦敦帝国理工学院攻读博士学位。",
+  "patents": "我的美国专利组合包含 76 项已授权专利与 141 项已公开申请，另有 500 余项发明获戴尔内部批准进入专利申请流程。该专利组合体现了在边缘 AI、感知、企业级生成式 AI、可穿戴感知与智能体安全方向的持续发明积累。",
+  "collab": [
+   "与戴尔 5 个产品部门开展专利挖掘研讨。",
+   "为戴尔产品部门构建 10 余项演示系统，并在 CIIE 2022/2023 进行公开演示。",
+   "担任戴尔技术雷达（Technology Radar）的 AI 顾问。",
+   "完成约 120 项内部研究与概念验证（2019–2025）。"
+  ],
+  "awards": "戴尔 ISG 黑客松（Dell ISG Hackathon）——AI、Edge 与 Multi-cloud 三个赛道全球优胜者。",
+  "description": "戴尔任职经历、学术训练、美国专利组合、内部协作与教学。",
+  "patents.note": "已授权与已公开申请数量来自 Google Patents（2026 年 12 月 4 日；美国文献，权属人为 Dell 与 EMC）；500+ 为获戴尔内部批准进入专利申请流程的发明数量（Dell 内部统计，2026 年 12 月）。“项目与基金”页面所列标题为部分公开记录，均标明已授权或已公开申请。"
+ },
+ "publications": {
+  "description": "每篇论文均链接至所属研究计划；* 表示共同第一作者，研讨会论文均明确标注。",
+  "review.title": "审稿中",
+  "review.lede": "以下手稿目前处于审稿中，不计入本站论文统计，每篇均链接至包含预印本、代码与数据的项目页面。"
+ },
+ "cv": {
+  "description": "职业时间线、教育背景、代表性论文、专利、获资助欧盟项目、教学与学术服务。"
+ },
+ "site": {
+  "description": "王子嘉，戴尔科技集团 Principal Engineering Technologist (AI Research)，牛津大学与伦敦帝国理工学院博士生，研究 3D 感知、因果建模与 LLM 智能体安全。"
+ }
+}

@@ -1,16 +1,17 @@
 # Research programmes, in the order they appear on the Initiatives & Funding page.
 # Structural data only; page prose lives in _data/copy.yml.
-# kind: initiative (current) | programme (earlier / ongoing research programme)
+# kind: initiative (current) | programme (earlier / ongoing research programme) | research (academic thread; link: page anchor)
 # from/to drive the timeline band on Home (to: null = ongoing). Patents are public Google Patents records (status granted = B1/B2, published = A1), checked 2026-12-04.
 
 - id: agent-security
   kind: initiative
   title: Agent Security & AI Reliability
+  title_zh: "Agent Security 与 AI 可靠性"
   from: 2024
   to:
   theme: govern
-  papers: [wang2027majority, liao2027audio, wang2026reliance]
-  marks: [{at: 2026.75, n: 3}]   # paper dots on the Home timeline: decimal year of acceptance/publication, n = papers
+  papers: [wang2027majority, wang2027etiology, liao2027audio, wang2026reliance]
+  marks: [{at: 2026.75, n: 4}]   # paper dots on the Home timeline: decimal year of acceptance/publication, n = papers
   patents:
     - {no: US12750216B2, status: granted, title: "Secure Searchable Encryption with Semi-Hidden Access Control"}
     - {no: US12665900B2, status: granted, title: "Computing Systems and Methods for Multi-Modal Authentication and Learning"}
@@ -20,6 +21,7 @@
 - id: tokenomics
   kind: initiative
   title: Tokenomics
+  title_zh: "Tokenomics"
   from: 2024
   to:
   theme: govern
@@ -31,6 +33,7 @@
 - id: edge
   kind: programme
   title: Edge AI & AIOps
+  title_zh: "边缘 AI 与 AIOps"
   from: 2019
   to: 2020
   theme: ground
@@ -46,6 +49,7 @@
 - id: adas
   kind: programme
   title: Autonomous Driving & Data Efficiency
+  title_zh: "自动驾驶与数据高效学习"
   from: 2020
   to: 2022
   theme: ground
@@ -59,6 +63,7 @@
 - id: threed
   kind: programme
   title: 3D & Digital Humans
+  title_zh: "3D 感知与数字人"
   from: 2021
   to: 2023
   theme: ground
@@ -73,6 +78,7 @@
 - id: genai
   kind: programme
   title: Enterprise GenAI & Multimodal
+  title_zh: "企业级生成式 AI 与多模态"
   from: 2023
   to: 2024
   theme: model
@@ -88,6 +94,7 @@
 - id: wearable
   kind: programme
   title: Wearable AI
+  title_zh: "可穿戴 AI"
   from: 2024
   to:
   theme: model
@@ -95,4 +102,17 @@
   marks: [{at: 2025.1, n: 1}, {at: 2026.4, n: 1}]   # paper dots on the Home timeline: decimal year of acceptance/publication, n = papers
   patents:
     - {no: US20260073642A1, status: published, title: "Physical and Virtual Object Attention Tracking for a User Device Comprising Multiple Sensors"}
+  outcomes: []
+
+- id: ai4s
+  kind: research
+  title: AI for Science
+  title_zh: "科学智能（AI for Science）"
+  link: /research/#ai4s
+  from: 2025
+  to:
+  theme: model
+  papers: [wang2026isocert, wang2026windowtopk, wang2026localwindows]
+  marks: []   # under review: no timeline dots
+  patents: []
   outcomes: []

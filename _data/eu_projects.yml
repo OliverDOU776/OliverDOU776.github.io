@@ -1,14 +1,14 @@
 # Funded EU projects with Dell (EMC Information Systems International Unlimited Company) as a CORDIS-listed participant.
 # Participation and start years from CORDIS (checked 2026-12-04).
-- {name: AEGIS, year: 2026, programme: "Horizon Europe · MSCA Doctoral Network", aim: "Carbon-aware, grid-interactive edge datacentres", url: "https://cordis.europa.eu/project/id/101311399"}
-- {name: SIXG, year: 2026, programme: "Horizon Europe · SNS JU", aim: "Serverless computing for real-time 6G services", url: "https://cordis.europa.eu/project/id/101291424"}
-- {name: INTEND, year: 2024, programme: "Horizon Europe", aim: "Intent-based data operations across the cloud–edge continuum", url: "https://cordis.europa.eu/project/id/101135576"}
-- {name: RESCALE, year: 2023, programme: "Horizon Europe · Civil Security", aim: "Automated security evaluation for hardware and software supply chains", url: "https://cordis.europa.eu/project/id/101120962"}
-- {name: CLEVER, year: 2023, programme: "Horizon Europe · KDT JU", aim: "Federated, AI-enabled edge–cloud computing", url: "https://cordis.europa.eu/project/id/101097560"}
-- {name: CloudSkin, year: 2023, programme: "Horizon Europe", aim: "AI-enabled cloud–edge platform with lightweight virtualisation", url: "https://cordis.europa.eu/project/id/101092646"}
-- {name: NEARDATA, year: 2023, programme: "Horizon Europe", aim: "Near-data processing across the compute continuum", url: "https://cordis.europa.eu/project/id/101092644"}
-- {name: SMARTEDGE, year: 2023, programme: "Horizon Europe", aim: "Low-code semantic tools for edge intelligence", url: "https://cordis.europa.eu/project/id/101092908"}
-- {name: TERRAMETA, year: 2023, programme: "Horizon Europe · SNS JU", aim: "Terahertz reconfigurable surfaces for 6G", url: "https://cordis.europa.eu/project/id/101097101"}
-- {name: GLACIATION, year: 2022, programme: "Horizon Europe", aim: "Energy-efficient, privacy-preserving data operations", url: "https://cordis.europa.eu/project/id/101070141"}
-- {name: SILVANUS, year: 2021, programme: "Horizon 2020", aim: "Climate-resilient forest management and wildfire response", url: "https://cordis.europa.eu/project/id/101037247"}
-- {name: SERENA, year: 2017, programme: "Horizon 2020 · Factories of the Future", aim: "Plug-and-play platform for remote predictive maintenance", url: "https://cordis.europa.eu/project/id/767561"}
+- {name: AEGIS, year: 2026, programme: "Horizon Europe · MSCA Doctoral Network", aim: "Carbon-aware, grid-interactive edge datacentres", url: "https://cordis.europa.eu/project/id/101311399", programme_zh: "Horizon Europe · MSCA Doctoral Network", aim_zh: "碳感知、电网交互式边缘数据中心"}
+- {name: SIXG, year: 2026, programme: "Horizon Europe · SNS JU", aim: "Serverless computing for real-time 6G services", url: "https://cordis.europa.eu/project/id/101291424", programme_zh: "Horizon Europe · SNS JU", aim_zh: "面向实时 6G 服务的无服务器计算"}
+- {name: INTEND, year: 2024, programme: "Horizon Europe", aim: "Intent-based data operations across the cloud–edge continuum", url: "https://cordis.europa.eu/project/id/101135576", programme_zh: "Horizon Europe", aim_zh: "面向云边连续体的意图驱动数据运维"}
+- {name: RESCALE, year: 2023, programme: "Horizon Europe · Civil Security", aim: "Automated security evaluation for hardware and software supply chains", url: "https://cordis.europa.eu/project/id/101120962", programme_zh: "Horizon Europe · Civil Security", aim_zh: "面向软硬件供应链的自动化安全评估"}
+- {name: CLEVER, year: 2023, programme: "Horizon Europe · KDT JU", aim: "Federated, AI-enabled edge–cloud computing", url: "https://cordis.europa.eu/project/id/101097560", programme_zh: "Horizon Europe · KDT JU", aim_zh: "联邦式 AI 赋能边云协同计算"}
+- {name: CloudSkin, year: 2023, programme: "Horizon Europe", aim: "AI-enabled cloud–edge platform with lightweight virtualisation", url: "https://cordis.europa.eu/project/id/101092646", programme_zh: "Horizon Europe", aim_zh: "支持轻量级虚拟化的 AI 赋能云边平台"}
+- {name: NEARDATA, year: 2023, programme: "Horizon Europe", aim: "Near-data processing across the compute continuum", url: "https://cordis.europa.eu/project/id/101092644", programme_zh: "Horizon Europe", aim_zh: "跨计算连续体的近数据处理"}
+- {name: SMARTEDGE, year: 2023, programme: "Horizon Europe", aim: "Low-code semantic tools for edge intelligence", url: "https://cordis.europa.eu/project/id/101092908", programme_zh: "Horizon Europe", aim_zh: "面向边缘智能的低代码语义工具"}
+- {name: TERRAMETA, year: 2023, programme: "Horizon Europe · SNS JU", aim: "Terahertz reconfigurable surfaces for 6G", url: "https://cordis.europa.eu/project/id/101097101", programme_zh: "Horizon Europe · SNS JU", aim_zh: "面向 6G 的太赫兹可重构超表面"}
+- {name: GLACIATION, year: 2022, programme: "Horizon Europe", aim: "Energy-efficient, privacy-preserving data operations", url: "https://cordis.europa.eu/project/id/101070141", programme_zh: "Horizon Europe", aim_zh: "高能效、隐私保护的数据运维"}
+- {name: SILVANUS, year: 2021, programme: "Horizon 2020", aim: "Climate-resilient forest management and wildfire response", url: "https://cordis.europa.eu/project/id/101037247", programme_zh: "Horizon 2020", aim_zh: "气候韧性森林管理与野火应对"}
+- {name: SERENA, year: 2017, programme: "Horizon 2020 · Factories of the Future", aim: "Plug-and-play platform for remote predictive maintenance", url: "https://cordis.europa.eu/project/id/767561", programme_zh: "Horizon 2020 · Factories of the Future", aim_zh: "面向远程预测性维护的即插即用平台"}
