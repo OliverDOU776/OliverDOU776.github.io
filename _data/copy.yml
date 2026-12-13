@@ -6,7 +6,7 @@
    {
     "label": "Research",
     "head": "4 CCF-A papers",
-    "sub": "All four at AAAI 2027; plus 1 CCF-B paper (ECAI 2024), 1 ACM Transactions paper and 5 CCF-C papers (ICIP, ISCAS); 3 journal manuscripts under review."
+    "sub": "All four at AAAI 2027; plus 1 CCF-B paper (ECAI 2024), 1 ACM Transactions paper and 5 CCF-C papers (ICIP, ISCAS); 4 journal manuscripts under review or in revision."
    },
    {
     "label": "Invention",
@@ -144,7 +144,7 @@
  "publications": {
   "description": "Each paper links to its originating programme; * denotes equal contribution, and workshop papers are marked explicitly.",
   "review.title": "Under review",
-  "review.lede": "Manuscripts currently under review; they are not included in the paper counts on this site, and each links to a project page with the preprint, code and data."
+  "review.lede": "Manuscripts under review or in revision, not included in the paper counts on this site; project pages with preprints, code and data are linked where available."
  },
  "cv": {
   "description": "Career timeline, education, selected publications, patents, funded EU projects, teaching and service."

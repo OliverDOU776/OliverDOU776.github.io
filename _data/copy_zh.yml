@@ -6,7 +6,7 @@
    {
     "label": "研究",
     "head": "4 篇 CCF-A 论文",
-    "sub": "全部被 AAAI 2027 接收；另有 1 篇 CCF-B 论文（ECAI 2024）、1 篇 ACM Transactions 论文及 5 篇 CCF-C 论文（ICIP、ISCAS）；3 篇期刊手稿审稿中。"
+    "sub": "全部被 AAAI 2027 接收；另有 1 篇 CCF-B 论文（ECAI 2024）、1 篇 ACM Transactions 论文及 5 篇 CCF-C 论文（ICIP、ISCAS）；4 篇期刊手稿处于审稿或修改阶段。"
    },
    {
     "label": "专利发明",
@@ -144,7 +144,7 @@
  "publications": {
   "description": "每篇论文均链接至所属研究计划；* 表示共同第一作者，研讨会论文均明确标注。",
   "review.title": "审稿中",
-  "review.lede": "以下手稿目前处于审稿中，不计入本站论文统计，每篇均链接至包含预印本、代码与数据的项目页面。"
+  "review.lede": "以下手稿处于审稿中或修改中，不计入本站论文统计；如有提供预印本、代码与数据的项目页面，均已附上链接。"
  },
  "cv": {
   "description": "职业时间线、教育背景、代表性论文、专利、获资助欧盟项目、教学与学术服务。"

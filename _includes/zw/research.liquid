@@ -33,7 +33,7 @@
       <p class="q">{{ r.ai4s.question }}</p>
       {{ r.ai4s.body | markdownify }}
     </div>
-    <div class="publications">{% bibliography --group_by none --query @*[status=review] %}</div>
+    <div class="publications">{% bibliography --group_by none --query @*[project=ai4s] %}</div>
   </section>
 
   <section class="zw-sec">
