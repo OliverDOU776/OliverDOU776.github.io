@@ -16,7 +16,7 @@
       <p class="zw-tag">{{ U.tagline }}</p>
       <p class="zw-links">
         <a href="{{ B | append: '/publications/' | relative_url }}">{{ U.link_publications }}</a>
-        <a href="{{ '/cv/' | relative_url }}">{{ U.link_cv }}</a>
+        <a href="{{ B | append: '/cv/' | relative_url }}">{{ U.link_cv }}</a>
         <a href="https://github.com/{{ site.data.socials.github_username }}">GitHub</a>
         <a href="https://orcid.org/{{ site.data.socials.orcid_id }}">ORCID</a>
         <a href="#contact">{{ U.link_contact }}</a>

@@ -2,6 +2,9 @@
 "AAAI":
   url: https://aaai.org/conference/aaai/
   color: "#1f2a44"
+"ICLR":
+  url: https://iclr.cc/
+  color: "#1f2a44"
 "ACM TSC":
   url: https://dl.acm.org/journal/tsc
   color: "#1f2a44"

@@ -1,12 +1,12 @@
 # Page copy (generated file).
 {
  "home": {
-  "bio": "I am a Principal Engineering Technologist (AI Research) in Dell's Office of the CTO and a PhD candidate at Oxford and Imperial. My research spans data-efficient learning, 3D perception, dynamical and causal modelling, LLM agent reliability and security, and AI for science in chemistry and biology. It has produced four AAAI 2027 papers, an ACM Transactions on Social Computing paper, 76 granted US patents, and multi-agent assistants adopted by Dell sales and service teams; I have also contributed to 12 funded EU projects. I lead the technical work of a small team on Dell's Agent Security and Tokenomics research initiatives.",
+  "bio": "I am a Principal Engineering Technologist (AI Research) in Dell's Office of the CTO and a PhD candidate at Oxford and Imperial. My research spans data-efficient learning, 3D perception, dynamical and causal modelling, LLM reasoning, LLM agent reliability and security, and AI for science in chemistry and biology. It has produced four AAAI 2027 papers and two co-authored ICLR 2027 papers, an ACM Transactions on Social Computing paper, 76 granted US patents, and multi-agent assistants adopted by Dell sales and service teams; I have also contributed to 12 funded EU projects. I lead the technical work of a small team on Dell's Agent Security and Tokenomics research initiatives.",
   "tiles": [
    {
     "label": "Research",
-    "head": "4 CCF-A papers",
-    "sub": "All four at AAAI 2027; plus 1 CCF-B paper (ECAI 2024), 1 ACM Transactions paper and 5 CCF-C papers (ICIP, ISCAS); 4 journal manuscripts under review or in revision."
+    "head": "6 CCF-A papers",
+    "sub": "Four at AAAI 2027 and two co-authored at ICLR 2027; plus ECAI 2024 (CCF-B), ISCAS 2026, four ICIP papers and an ACM Transactions article; 4 journal manuscripts under review or in revision."
    },
    {
     "label": "Invention",
@@ -42,13 +42,13 @@
    }
   ],
   "timeline.title": "One method, changing domains",
-  "timeline.note": "Bars show programme activity periods (shaded: Ground, Model, Govern); numbered circles mark papers placed at publication or acceptance date; small red dots mark funded EU project starts; SERENA (started 2017) begins before the axis and is listed on Initiatives & Funding.",
+  "timeline.note": "Bars show programme activity periods (shaded: Ground, Model, Govern); numbered circles mark papers from these programmes placed at publication or acceptance date; small red dots mark funded EU project starts; SERENA (started 2017) begins before the axis and is listed on Initiatives & Funding.",
   "featured.title": "Selected research threads",
   "featured.lede": "Three threads carrying most of the current work, each linked to the programme and evidence behind it.",
-  "pubs.lede": "Recent papers below (* equal contribution); the full list on Publications shows the programme each paper came from."
+  "pubs.lede": "Recent papers below (* equal contribution); the full list on Publications shows the programme behind each paper where there is one."
  },
  "research": {
-  "intro": "My research follows one method across changing domains: turn the data, compute and trust constraints of real systems into testable AI questions. I organise this work into three connected layers (Ground, Model and Govern) spanning perception, dynamics and deployment. Results move both ways, returning to products, patents and funded European collaborations. A fourth thread, AI for Science, carries the same approach into chemistry and biology data.",
+  "intro": "My research follows one method across changing domains: turn the data, compute and trust constraints of real systems into testable AI questions. I organise this work into three connected layers (Ground, Model and Govern) spanning perception, dynamics and deployment. Results move both ways, returning to products, patents and funded European collaborations. A fourth thread, AI for Science, carries the same approach into chemistry and biology data. Collaborations on LLM reasoning and agent orchestration (two co-authored ICLR 2027 papers) sit alongside these layers.",
   "ground": {
    "question": "How can perception models learn reliably from noisy, scarce or high-dimensional 3D and multimodal data?",
    "body": "I use physics-inspired priors, including potential-energy minimisation and oil-and-water feature separation, for noisy-label learning, self-training and dataset distillation (NeurIPS 2022 workshop, ACCV 2022 workshop, ICIP 2023). The same emphasis on compact structure supports point-cloud representation and state-space visual synthesis (ICIP 2023, ECAI 2024)."
@@ -73,7 +73,7 @@
   ],
   "description": "Ground, Model and Govern: turning real system constraints into testable AI research.",
   "next.title": "Current open questions",
-  "papers.lede": "Papers grouped across Ground, Model and Govern, linking perception, causal and dynamical modelling, and agent governance; AI for Science manuscripts under review are listed separately.",
+  "papers.lede": "Papers grouped across Ground, Model and Govern, linking perception, causal and dynamical modelling, and agent governance. Two collaborative ICLR 2027 papers on LLM reasoning and agent orchestration appear as their own group; AI for Science manuscripts under review are listed separately.",
   "ai4s.title": "AI for Science",
   "ai4s.meta": "Chemistry & biology data"
  },
@@ -141,13 +141,51 @@
   "description": "Roles at Dell, academic training, US patent portfolio, collaborations and teaching.",
   "patents.note": "Granted and published counts are from Google Patents (4 December 2026; US documents, Dell and EMC assignees); 500+ is a Dell-internal count of inventions approved for filing (December 2026). Titles on Initiatives & Funding are selected public records, marked granted or published application."
  },
+ "cv": {
+  "summary": "I am a Principal Engineering Technologist (AI Research) in Dell's Office of the CTO and a PhD candidate at Oxford and Imperial. I turn data, compute and trust constraints of real systems into testable AI research across perception, causal modelling, LLM reasoning, agent security and AI for science. Outputs include 6 CCF-A papers (two co-authored), 76 granted US patents, contributions to 12 funded EU projects, and assistants adopted by Dell sales and service teams.",
+  "role.principal": [
+   "Agent Security initiative: work on auditing LLM-judge panels, adapter supply-chain risk and calibrated human reliance (three AAAI 2027 papers; one ACM Transactions on Social Computing paper).",
+   "Tokenomics initiative: work on cost, latency and energy of enterprise LLM inference, with internal studies and patent filings not yet public.",
+   "Contribute to proposal writing, consortium organisation and execution of funded EU projects, including SIXG and AEGIS (the two starting in 2026).",
+   "Hold patent-mining sessions with five Dell product units.",
+   "Serve as an AI consultant for Dell's technology radar."
+  ],
+  "role.senior": [
+   "Built enterprise GenAI and multimodal retrieval systems, including multi-agent LLM assistants adopted by Dell sales and service teams.",
+   "Worked on 3D perception and digital humans covering point clouds, 2D-to-3D generation and avatars, producing three ICIP papers and one ACCV 2022 workshop paper.",
+   "Developed *StyleMamba*, a state-space model for efficient text-driven image style transfer (ECAI 2024).",
+   "Delivered public demonstrations at CIIE 2022/2023 and Dell Technologies Forum China 2022/2023.",
+   "From 2024, worked on Dell's Agent Security and Tokenomics research initiatives."
+  ],
+  "role.engineer": [
+   "Built edge AI and AIOps proofs of concept for storage and service operations (log triage, knowledge graphs, edge model updates); three granted US patents.",
+   "Worked on autonomous-driving perception with noisy labels and scarce annotations (programme 2020–2022), later published at NeurIPS 2022 and ACCV 2022 workshops and ICIP 2023.",
+   "Co-authored a textbook on autonomous driving."
+  ],
+  "role.phd": [
+   "Work on wearable glucose sensing, including *Aegis-ES* (ISCAS 2026) and a hybrid ODE–neural model of GLP-1 glucose dynamics (preprint).",
+   "AI for Science with Oxford and Imperial colleagues: three journal manuscripts under review on adsorption screening data and clinical glucose streams, each with a public project page."
+  ],
+  "areas": [
+   "LLM agent reliability and security: LLM-judge auditing, adapter supply-chain risks, location-conditioned priors and human-calibrated confidence communication.",
+   "LLM reasoning and agent orchestration: prior-corrected RLVR for broader reasoning coverage and self-evolving graph orchestration of tool-using LLM agents.",
+   "Data-efficient learning and 3D perception: noisy-label learning, self-training, dataset distillation, point-cloud representation, 2D-to-3D generation and state-space style transfer.",
+   "Causal and dynamical modelling: differentiable causal fields for multimodal rollouts, hybrid ODE–neural glucose models and conformal event-sparse monitoring.",
+   "Cost-aware LLM inference and edge AI: enterprise LLM cost, latency and energy trade-offs, AIOps log triage, knowledge graphs and edge updates."
+  ],
+  "demos": [
+   "Public demonstrations at CIIE 2022/2023, Dell Technologies Forum China 2022/2023 and Dell Technologies World.",
+   "Built 10+ demos for Dell product units and completed ~120 internal research studies and proofs of concept (2019–2025)."
+  ],
+  "description": "Experience, education, complete publication list, selected patents, funded EU projects, teaching and service.",
+  "pubs.lede": "Complete publication list with full author lists (my name in bold; * denotes equal contribution); workshop papers and manuscripts under review are listed separately.",
+  "patents.lede": "76 granted US patents and 141 further published applications (Google Patents, 4 December 2026), with 500+ inventions approved for filing inside Dell (Dell-internal count). Selected granted patents are listed below.",
+  "eu.lede": "Contributed to proposal writing, consortium organisation and execution across 11 funded EU projects starting 2021–2026; the list also includes SERENA (Horizon 2020, 2017–2021), which began before I joined Dell."
+ },
  "publications": {
-  "description": "Each paper links to its originating programme; * denotes equal contribution, and workshop papers are marked explicitly.",
+  "description": "Papers link to the programme they came from where there is one; full author lists are given, * denotes equal contribution, and workshop papers are marked.",
   "review.title": "Under review",
   "review.lede": "Manuscripts under review or in revision, not included in the paper counts on this site; project pages with preprints, code and data are linked where available."
- },
- "cv": {
-  "description": "Career timeline, education, selected publications, patents, funded EU projects, teaching and service."
  },
  "site": {
   "description": "Zijia Wang, Principal Engineering Technologist (AI Research) at Dell Technologies and PhD candidate at Oxford and Imperial, researching 3D perception, causal modelling and LLM agent security."

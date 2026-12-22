@@ -48,6 +48,7 @@
     {%- capture plink -%}<a href="{{ B | append: '/publications/' | relative_url }}">{{ U.pubs_link_text }}</a>{%- endcapture -%}
     <p class="zw-lede">{{ r['papers.lede'] }} {{ U.programme_on_pubs | replace: "%LINK%", plink }}</p>
     <div class="zw-card"><h3>{{ U.layer_govern }}</h3><div class="publications">{% bibliography --group_by none --query @*[key=wang2027majority || key=wang2027etiology || key=liao2027audio || key=wang2026reliance] %}</div></div>
+    <div class="zw-card" style="margin-top:28px"><h3>{{ U.layer_reasoning }}</h3><div class="publications">{% bibliography --group_by none --query @*[abbr=ICLR] %}</div></div>
     <div class="zw-card" style="margin-top:28px"><h3>{{ U.layer_model }}</h3><div class="publications">{% bibliography --group_by none --query @*[key=yang2027influencefield || key=wang2026aegis || key=wang2025hybridode] %}</div></div>
     <div class="zw-card" style="margin-top:28px"><h3>{{ U.layer_ground }}</h3><div class="publications">{% bibliography --group_by none --query @*[key^=wang2022 || key^=wang2023 || key^=liu2023 || key^=yang2022 || key=wang2024stylemamba] %}</div></div>
   </section>

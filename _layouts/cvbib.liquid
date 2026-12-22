@@ -1,0 +1,27 @@
+---
+---
+{%- comment -%} Compact citation for the CV page (_includes/zw/cv.liquid): every author, own name in bold, * = equal contribution. {%- endcomment -%}
+<div class="zw-cite">
+  <div class="t">{{ entry.title }}</div>
+  {%- if entry.author_array.size > 0 %}
+  <div class="a">
+    {%- for author in entry.author_array -%}
+      {%- assign last_plain = author.last | regex_replace: '[*∗†‡§¶‖&^]', '' -%}
+      {%- assign last_html = author.last | regex_replace: '([*∗†‡§¶‖&^]+)', '<sup>\1</sup>' -%}
+      {%- assign is_self = false -%}
+      {%- if site.scholar.last_name contains last_plain and site.scholar.first_name contains author.first -%}{%- assign is_self = true -%}{%- endif -%}
+      {%- unless forloop.first -%}, {% endunless -%}
+      {%- if is_self -%}<b>{{ author.first }} {{ last_html }}</b>{%- else -%}{{ author.first }} {{ last_html }}{%- endif -%}
+    {%- endfor -%}
+  </div>
+  {%- endif %}
+  <div class="v">
+    {%- assign venue = entry.journal | default: entry.booktitle | default: entry.howpublished -%}
+    {%- if venue -%}<i>{{ venue }}</i>{% if entry.pages %}, pp. {{ entry.pages | replace: '--', '–' }}{% endif %}, {{ entry.year }}.{% if entry.note %} {{ entry.note }}.{% endif %}
+    {%- else -%}{{ entry.note }}, {{ entry.year }}.{%- endif -%}
+    {%- if entry.doi %} <a href="https://doi.org/{{ entry.doi }}">DOI</a>{% endif -%}
+    {%- if entry.arxiv %} <a href="https://arxiv.org/abs/{{ entry.arxiv }}">arXiv</a>{% endif -%}
+    {%- if entry.website %} <a href="{{ entry.website }}">Project page</a>{% endif -%}
+    {%- if entry.code %} <a href="{{ entry.code }}">Code</a>{% endif -%}
+  </div>
+</div>

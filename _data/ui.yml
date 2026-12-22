@@ -43,7 +43,7 @@
   "layer_model": "Model",
   "layer_govern": "Govern",
   "h_papers_by_theme": "Papers by theme",
-  "programme_on_pubs": "The programme behind each paper is on %LINK%.",
+  "programme_on_pubs": "Links from papers to programmes are on %LINK%.",
   "h_teaching_service": "Teaching &amp; service",
   "h_teaching": "Teaching",
   "teaching": [
@@ -80,28 +80,38 @@
     "title": "Principal Engineering Technologist (AI Research)",
     "org": ", Office of the CTO, Dell Technologies",
     "meta": "Agent Security and Tokenomics research initiatives",
-    "link": true
+    "link": true,
+    "id": "principal",
+    "kind": "job"
    },
    {
     "when": "2024 – now",
     "title": "PhD candidate",
-    "org": ", University of Oxford &amp; Imperial College London"
+    "org": ", University of Oxford &amp; Imperial College London",
+    "id": "phd",
+    "kind": "study"
    },
    {
     "when": "2022 – 2024",
     "title": "Senior Engineering Technologist",
     "org": ", Office of the CTO, Dell Technologies",
-    "meta": "From 2024, Agent Security and Tokenomics research initiatives"
+    "meta": "From 2024, Agent Security and Tokenomics research initiatives",
+    "id": "senior",
+    "kind": "job"
    },
    {
     "when": "2019 – 2021",
     "title": "Engineering Technologist",
-    "org": ", Office of the CTO, Dell Technologies"
+    "org": ", Office of the CTO, Dell Technologies",
+    "id": "engineer",
+    "kind": "job"
    },
    {
     "when": "2018 – 2019",
     "title": "MSc",
-    "org": ", Imperial College London"
+    "org": ", Imperial College London",
+    "id": "msc",
+    "kind": "study"
    }
   ],
   "h_patents": "Patent portfolio",
@@ -115,7 +125,24 @@
   "h_funding": "Funding",
   "funding_line": "Proposal writing, consortium organisation and execution for %N% funded EU projects (2021–2026) · %LINK%",
   "funding_all": "all %N% projects",
-  "project_label": "Project:"
+  "project_label": "Project:",
+  "cv_profile": "Profile",
+  "cv_experience": "Experience",
+  "cv_education": "Education",
+  "cv_publications": "Publications",
+  "cv_conference": "Conference papers",
+  "cv_journal": "Journal articles",
+  "cv_review": "Under review or in revision",
+  "cv_workshop": "Workshop papers",
+  "cv_preprint": "Preprints",
+  "cv_patents_sel": "Selected granted US patents",
+  "cv_granted": "granted",
+  "cv_teaching": "Teaching &amp; books",
+  "cv_awards": "Awards &amp; demonstrations",
+  "cv_areas": "Research areas",
+  "cv_pdf": "Download PDF",
+  "th_period": "Period",
+  "layer_reasoning": "LLM reasoning &amp; agent orchestration"
  },
  "zh": {
   "aria_intro": "个人简介",
@@ -160,7 +187,7 @@
   "layer_model": "Model",
   "layer_govern": "Govern",
   "h_papers_by_theme": "按主题浏览论文",
-  "programme_on_pubs": "每篇论文所属的研究计划详见 %LINK%。",
+  "programme_on_pubs": "论文与对应研究计划的链接见%LINK%。",
   "h_teaching_service": "教学与学术服务",
   "h_teaching": "教学",
   "teaching": [
@@ -197,28 +224,38 @@
     "title": "Principal Engineering Technologist (AI Research)",
     "org": "，戴尔科技集团首席技术官办公室",
     "meta": "Agent Security 与 Tokenomics 研究计划",
-    "link": true
+    "link": true,
+    "id": "principal",
+    "kind": "job"
    },
    {
     "when": "2024 – 至今",
     "title": "博士生",
-    "org": "，牛津大学与伦敦帝国理工学院"
+    "org": "，牛津大学与伦敦帝国理工学院",
+    "id": "phd",
+    "kind": "study"
    },
    {
     "when": "2022 – 2024",
     "title": "Senior Engineering Technologist",
     "org": "，戴尔科技集团首席技术官办公室",
-    "meta": "2024 年起，Agent Security 与 Tokenomics 研究计划"
+    "meta": "2024 年起，Agent Security 与 Tokenomics 研究计划",
+    "id": "senior",
+    "kind": "job"
    },
    {
     "when": "2019 – 2021",
     "title": "Engineering Technologist",
-    "org": "，戴尔科技集团首席技术官办公室"
+    "org": "，戴尔科技集团首席技术官办公室",
+    "id": "engineer",
+    "kind": "job"
    },
    {
     "when": "2018 – 2019",
     "title": "理学硕士（MSc）",
-    "org": "，伦敦帝国理工学院"
+    "org": "，伦敦帝国理工学院",
+    "id": "msc",
+    "kind": "study"
    }
   ],
   "h_patents": "专利组合",
@@ -232,6 +269,23 @@
   "h_funding": "科研基金",
   "funding_line": "参与 %N% 个获资助欧盟项目的项目申请书撰写、联盟组织与执行（2021–2026） · %LINK%",
   "funding_all": "全部 %N% 个项目",
-  "project_label": "项目："
+  "project_label": "项目：",
+  "cv_profile": "个人简介",
+  "cv_experience": "工作经历",
+  "cv_education": "教育背景",
+  "cv_publications": "论文发表",
+  "cv_conference": "会议论文",
+  "cv_journal": "期刊论文",
+  "cv_review": "审稿或修改中",
+  "cv_workshop": "研讨会论文",
+  "cv_preprint": "预印本",
+  "cv_patents_sel": "代表性已授权美国专利",
+  "cv_granted": "已授权",
+  "cv_teaching": "教学与著作",
+  "cv_awards": "奖项与演示",
+  "cv_areas": "研究方向",
+  "cv_pdf": "下载英文版 PDF",
+  "th_period": "起止时间",
+  "layer_reasoning": "LLM 推理与智能体编排"
  }
 }

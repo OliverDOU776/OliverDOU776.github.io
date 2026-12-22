@@ -1,0 +1,124 @@
+{%- include zw/ctx.liquid -%}
+{%- assign c = C.cv -%}
+<div class="zw-wrap zw-cv">
+  <div class="zw-cv-top">
+    <div>
+      <p class="zw-cv-name">{{ U.name }}{% if U.name_alt %} <span lang="en">{{ U.name_alt }}</span>{% endif %}</p>
+      <p class="zw-role"><span class="zw-k">{{ U.role_title }}</span><br />{{ U.role_org }}<br />{{ U.role_phd }}</p>
+    </div>
+    <ul class="zw-cv-contact">
+      <li>{% include zw_email.liquid user="zijia.wang" host="sbs.ox.ac.uk" %}</li>
+      <li><a href="{{ site.url }}{{ B }}/">{{ site.url | remove: "https://" }}</a></li>
+      <li><a href="https://github.com/{{ site.data.socials.github_username }}">github.com/{{ site.data.socials.github_username }}</a></li>
+      <li><a href="https://orcid.org/{{ site.data.socials.orcid_id }}">ORCID {{ site.data.socials.orcid_id }}</a></li>
+      <li class="zw-noprint"><a class="zw-cv-pdf" href="{{ '/assets/pdf/zijia-wang-cv.pdf' | relative_url }}">{{ U.cv_pdf }}</a></li>
+    </ul>
+  </div>
+
+  <nav class="zw-jump zw-noprint" aria-label="{{ U.aria_on_this_page }}">
+    <a href="#experience">{{ U.cv_experience }}</a><a href="#education">{{ U.cv_education }}</a><a href="#publications">{{ U.cv_publications }}</a><a href="#patents">{{ U.h_patents }}</a><a href="#eu">{{ U.h_eu }}</a><a href="#teaching">{{ U.cv_teaching }}</a>
+  </nav>
+
+  <section class="zw-cv-s" id="profile">
+    <h2>{{ U.cv_profile }}</h2>
+    <div>
+      {{ c.summary | markdownify }}
+      <h3>{{ U.cv_areas }}</h3>
+      <ul class="zw-list">
+        {%- for a in c.areas -%}
+          {%- assign p = a | replace: "：", ": " | split: ": " -%}
+          <li><span class="zw-k">{{ p[0] }}</span>{% if zl == "zh-CN" %}：{% else %}: {% endif %}{{ p[1] | markdownify | remove: "<p>" | remove: "</p>" | strip }}</li>
+        {%- endfor -%}
+      </ul>
+    </div>
+  </section>
+
+  {%- assign kinds = "job,study" | split: "," -%}
+  {%- for k in kinds -%}
+  <section class="zw-cv-s" id="{% if k == 'job' %}experience{% else %}education{% endif %}">
+    <h2>{% if k == "job" %}{{ U.cv_experience }}{% else %}{{ U.cv_education }}{% endif %}</h2>
+    <div>
+      {%- assign rs = U.roles | where: "kind", k -%}
+      {%- for r in rs -%}
+        {%- assign rk = "role." | append: r.id -%}
+        <div class="zw-cv-e">
+          <span class="d">{{ r.when }}</span>
+          <div>
+            <p class="h"><span class="zw-k">{{ r.title }}</span>{{ r.org }}</p>
+            {%- if c[rk] -%}
+            <ul class="zw-list">{%- for b in c[rk] -%}<li>{{ b | markdownify | remove: "<p>" | remove: "</p>" | strip }}</li>{%- endfor -%}</ul>
+            {%- endif -%}
+          </div>
+        </div>
+      {%- endfor -%}
+    </div>
+  </section>
+  {%- endfor -%}
+
+  <section class="zw-cv-s" id="publications">
+    <h2>{{ U.cv_publications }}</h2>
+    <div>
+      <p class="zw-meta">{{ c['pubs.lede'] }}</p>
+      <h3>{{ U.cv_conference }}</h3>
+      <div class="zw-refs c">{% bibliography --group_by none --template cvbib --query @*[pubtype=conference] %}</div>
+      <h3>{{ U.cv_journal }}</h3>
+      <div class="zw-refs j">{% bibliography --group_by none --template cvbib --query @*[pubtype=journal] %}</div>
+      <h3>{{ U.cv_review }}</h3>
+      <div class="zw-refs r">{% bibliography --group_by none --template cvbib --query @*[pubtype=review] %}</div>
+      <h3>{{ U.cv_workshop }}</h3>
+      <div class="zw-refs w">{% bibliography --group_by none --template cvbib --query @*[pubtype=workshop] %}</div>
+      <h3>{{ U.cv_preprint }}</h3>
+      <div class="zw-refs p">{% bibliography --group_by none --template cvbib --query @*[pubtype=preprint] %}</div>
+    </div>
+  </section>
+
+  <section class="zw-cv-s" id="patents">
+    <h2>{{ U.h_patents }}</h2>
+    <div>
+      <p>{{ c['patents.lede'] }} <a href="https://patents.google.com/?inventor=Zijia+Wang">{{ U.search_gp }}</a>{{ U.full_stop }}</p>
+      <h3>{{ U.cv_patents_sel }}</h3>
+      <ol class="zw-cv-pat">
+        {%- for p in site.data.cv.patents -%}
+        <li class="zw-cite">
+          <div class="t">{{ p.title }}</div>
+          <div class="a">{%- for i in p.inventors -%}{%- unless forloop.first -%}, {% endunless -%}{%- if i == "Zijia Wang" -%}<b>{{ i }}</b>{%- else -%}{{ i }}{%- endif -%}{%- endfor -%}</div>
+          <div class="v"><a href="https://patents.google.com/patent/{{ p.number }}/en">{{ p.number }}</a>, {{ U.cv_granted }} {% if zl == "zh-CN" %}{{ p.granted | date: "%Y.%m" }}{% else %}{{ p.granted | date: "%b %Y" }}{% endif %}</div>
+        </li>
+        {%- endfor -%}
+      </ol>
+    </div>
+  </section>
+
+  <section class="zw-cv-s" id="eu">
+    <h2>{{ U.h_eu }}</h2>
+    <div>
+      <p>{{ c['eu.lede'] }}</p>
+      <table class="zw-mx zw-stackable">
+        <thead><tr><th>{{ U.th_project }}</th><th>{{ U.th_period }}</th><th>{{ U.th_programme }}</th><th>{{ U.th_aim }}</th></tr></thead>
+        <tbody>
+          {%- for e in site.data.eu_projects -%}
+            {%- assign s = e.start | append: "-01" -%}{%- assign t = e.end | append: "-01" -%}
+            {%- if zl == "zh-CN" -%}{%- assign eaim = e.aim_zh | default: e.aim -%}{%- assign eprog = e.programme_zh | default: e.programme -%}{%- assign df = "%Y.%m" -%}{%- else -%}{%- assign eaim = e.aim -%}{%- assign eprog = e.programme -%}{%- assign df = "%b %Y" -%}{%- endif -%}
+            <tr><td><a href="{{ e.url }}">{{ e.name }}</a></td><td class="n">{{ s | date: df }} – {{ t | date: df }}</td><td>{{ eprog }}</td><td>{{ eaim }}</td></tr>
+          {%- endfor -%}
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="zw-cv-s" id="teaching">
+    <h2>{{ U.cv_teaching }}</h2>
+    <div><ul class="zw-list">{%- for t in U.teaching -%}<li>{{ t }}</li>{%- endfor -%}</ul></div>
+  </section>
+
+  <section class="zw-cv-s" id="awards">
+    <h2>{{ U.cv_awards }}</h2>
+    <div><ul class="zw-list"><li>{{ C.experience.awards }}</li>{%- for d in c.demos -%}<li>{{ d }}</li>{%- endfor -%}</ul></div>
+  </section>
+
+  <section class="zw-cv-s" id="service">
+    <h2>{{ U.h_service }}</h2>
+    <div><ul class="zw-list"><li>{{ U.service_reviewer }}</li></ul></div>
+  </section>
+</div>
+<script src="{{ '/assets/js/zw.js' | relative_url }}" defer></script>

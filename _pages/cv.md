@@ -1,12 +1,10 @@
 ---
-layout: cv
+layout: page
 permalink: /cv/
 title: CV
 nav: true
 nav_order: 5
-alt: /zh/
-cv_format: rendercv # options: rendercv, jsonresume
-description: "Career timeline, education, selected publications, patents, funded EU projects, teaching and service."
-toc:
-  sidebar: left
+alt: /zh/cv/
+description: "Experience, education, complete publication list, selected patents, funded EU projects, teaching and service."
 ---
+{% include zw/cv.liquid %}
