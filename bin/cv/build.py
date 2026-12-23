@@ -5,6 +5,7 @@ import argparse
 import json
 import os
 import re
+from collections import Counter
 from io import BytesIO
 from pathlib import Path
 from tempfile import TemporaryDirectory
@@ -38,6 +39,7 @@ def bibliography(document):
         citation = " ".join(venue.xpath("./text() | ./i/text()"))
         papers[key] = {
             "key": key,
+            "accepted": "Accepted, to appear" in citation,
             "kind": ref.get("data-kind"),
             "venue": ref.get("data-venue"),
             "year": ref.get("data-year"),
@@ -108,7 +110,6 @@ def context(build):
         "host": site["url"].removeprefix("https://"),
         "url": site["url"],
         "files": files,
-        "css": (HERE / "print.css").read_text(encoding="utf-8"),
     }
 
 
@@ -139,11 +140,27 @@ def check_document(pdf, data, edition, phone):
     )
     if found != wanted:
         raise ValueError(f"Check the {edition} bibliography: {sorted(wanted ^ found)}.")
+    if edition != "full":
+        publications = text.rpartition("Selected Publications")[2]
+        decisions = Counter(
+            f"({p['venue']} {p['year']}, accepted)" for p in data["selected"] if p["accepted"]
+        )
+        for label, count in decisions.items():
+            if publications.count(label) != count:
+                raise ValueError(f"{edition} needs {count} citations marked {label}.")
+        manuscript = publications.partition("Manuscript under Minor Revision")[2]
+        if (
+            "Minor revision" not in manuscript
+            or "Production and Operations Management" not in manuscript
+        ):
+            raise ValueError(f"Check the revision status in {edition}.")
     return len(reader.pages)
 
 
 def render(page, tpl, data, edition, phone, debug):
-    doc = tpl.render(**data, edition=edition, phone=phone)
+    style = "print.css" if edition == "full" else "short.css"
+    css = (HERE / style).read_text(encoding="utf-8")
+    doc = tpl.render(**data, edition=edition, phone=phone, css=css)
     if debug:
         (debug / f"{edition}.html").write_text(doc, encoding="utf-8")
     page.set_content(doc, wait_until="load")
@@ -183,6 +200,11 @@ def main():
         action="store_true",
         help="Use CV_PHONE on short CVs in a separate, private output directory",
     )
+    cli.add_argument(
+        "--short",
+        action="store_true",
+        help="Rebuild the two short editions and leave the full CV untouched",
+    )
     args = cli.parse_args()
     phone = os.getenv("CV_PHONE", "").strip() if args.application else ""
     for dest in [args.debug, args.output if args.application else None]:
@@ -204,15 +226,15 @@ def main():
         trim_blocks=True,
         lstrip_blocks=True,
     )
-    template = env.get_template("cv.html.j2")
     result, errors = {}, []
     with sync_playwright() as pw:
         browser = pw.chromium.launch(executable_path=os.getenv("ZW_CHROME") or None)
         page = browser.new_page(offline=True)
         page.emulate_media(media="print")
         for edition, name in data["files"].items():
-            if edition == "full" and args.application:
+            if edition == "full" and (args.application or args.short):
                 continue
+            template = env.get_template("cv.html.j2" if edition == "full" else "short.html.j2")
             try:
                 result[name] = render(page, template, data, edition, phone, args.debug)
             except ValueError as exc:

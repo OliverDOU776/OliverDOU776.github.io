@@ -1,0 +1,327 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>{{ ui.name }} | {{ 'Résumé' if edition == 'industry' else 'Academic CV' }}</title>
+  <style>{{ css | safe }}</style>
+</head>
+<body class="{{ edition }}">
+{% set industry = edition == 'industry' %}
+{% set pom = papers.pom2026empirical %}
+{% set demos = 'https://www.2021.ieeeicip.org/www.2021.ieeeicip.org/IndustryDemoProgram.html' %}
+{% set tensor = 'https://github.com/tensorlayer/TensorLayer' %}
+{% macro sheet(number) %}
+<article class="sheet">
+  {% if number == 1 %}
+  <header>
+    <h1>{{ ui.name }}</h1>
+    <address>
+      {% if phone %}<a href="tel:{{ phone | replace(' ', '') }}">{{ phone }}</a><span>|</span>{% endif %}
+      <a href="mailto:{{ email }}">{{ email }}</a><span>|</span><a href="{{ url }}/">{{ host }}</a>
+    </address>
+  </header>
+  {% endif %}
+  <main>{{ caller() }}</main>
+  <footer>{{ number }} / {{ pages[edition] }}</footer>
+</article>
+{% endmacro %}
+
+{% macro entry(title, side='', detail='', kind='') %}
+<div class="entry">
+  <h3><span>{{ title | safe }}{% if detail %} <em>{{ detail }}</em>{% endif %}</span><span class="{{ kind }}">{{ side }}</span></h3>
+  {{ caller() }}
+</div>
+{% endmacro %}
+
+{% macro venue(p, long_name=false) -%}
+({{ 'ACM Transactions on Social Computing' if long_name and p.kind == 'journal' else p.venue }} {{ p.year }}{% if p.accepted %}, accepted{% endif %})
+{%- endmacro %}
+
+{% macro research(key, title, role) %}
+  {% set p = papers[key] %}
+  <div class="entry study" data-paper="{{ key }}">
+    <h3>
+      <span>{{ title }} <span class="status">{{ venue(p) }}</span></span>
+      <span class="by">{{ role }}</span>
+    </h3>
+    <ul>{{ caller() }}</ul>
+  </div>
+{% endmacro %}
+
+{% macro education() %}
+<section>
+  <h2>Education</h2>
+  {% call entry('University of Oxford &amp; Imperial College London', '2024–Present', '— PhD candidate') %}
+    <ul>
+      <li><b>Doctoral research.</b> Combine differential equations with neural networks to model glucose responses to meals. Use conformal inference to quantify uncertainty in sparse readings and decide when a wearable device needs to run a larger model.</li>
+      {% if not industry %}
+      <li>Developed an algorithm to bound the number of glucose readings in a target range when sensor drift has a fixed total variation budget. Across <b>211 glucose traces</b>, the bounds matched three reference algorithms in all 6,804 test cases. On one 96-reading trace, accounting for drift over time narrowed the possible count from 33–96 to 63–92.</li>
+      {% endif %}
+    </ul>
+  {% endcall %}
+  {% call entry('Imperial College London', '2018–2019', '— MSc in Artificial Intelligence, Distinction (77/100)') %}
+    <ul>
+      <li><b>ROAD2H project.</b> Developed a probabilistic argumentation framework that combines clinical data with expert knowledge. Used Bayesian networks to estimate probabilities and logical inference to reason about conflicting evidence.</li>
+    </ul>
+  {% endcall %}
+  {% call entry('Hunan University', '2014–2018', '— BSc in Electronic Information Engineering') %}
+    <ul>
+      <li>Ranked <b>2nd overall</b> (89.7/100) and <b>1st in major coursework</b> (94.2/100). Awarded the Principal Scholarship and a first-class scholarship. Participated in two national undergraduate innovation projects.</li>
+    </ul>
+  {% endcall %}
+</section>
+{% endmacro %}
+
+{% macro employment() %}
+<section>
+  <h2>Professional Experience</h2>
+  {% call entry('Dell Technologies, Office of the CTO', '2019–Present', '— China and Europe') %}
+    <p><i>Current role — Principal Engineering Technologist (AI Research)</i></p>
+    <ul>
+      <li>Built multi-agent assistants adopted by Dell sales and service teams. Connected document and image search to function calls, then tested whether each agent could use the evidence and tool results passed to it by earlier agents.</li>
+      <li>Lead technical work on agent security and inference costs for a small team. Check agents’ claims against execution logs and measure how extra context and tool calls affect task completion rates, latency and cost.</li>
+      <li>Named inventor on <b>76 granted US patents</b> and 141 additional published US applications. Contributed to EU Horizon research. Global winner in three Dell ISG Hackathon categories (AI, edge computing and multi-cloud systems).</li>
+    </ul>
+  {% endcall %}
+  {% call entry('Synced', '2019–2020', '— AI analyst, part-time') %}
+    <p>Wrote technical reviews of reinforcement learning, game theory and representation learning for engineers and researchers.</p>
+  {% endcall %}
+</section>
+{% endmacro %}
+
+{% macro funding() %}
+<section>
+  <h2>Research Appointment and Funding</h2>
+  {% call entry('Dell Technologies, Office of the CTO', '2019–Present', '— China and Europe') %}
+    <p><i>Current role — Principal Engineering Technologist (AI Research)</i></p>
+    <ul>
+      <li>Lead technical work on agent security and inference costs for a small team. Built text and image search systems and multi-agent assistants adopted by Dell sales and service teams. Named inventor on <b>76 granted US patents</b>.</li>
+    </ul>
+  {% endcall %}
+  {% call entry('Horizon 2020 and Horizon Europe', '2021–2026', '— Collaborative research') %}
+    <ul>
+      <li>Served as a <b>co-investigator (Co-I)</b> for Dell on most of the <a href="{{ url }}/initiatives/#eu"><b>11 funded projects</b></a> that began in this period. Worked with academic and industry partners to form consortia, write proposals and carry out research.</li>
+      <li><a href="{{ eu.CLEVER }}"><b>CLEVER</b></a> (Horizon Europe, grant 101097560, 2023–2025). Developed 3D reconstruction and multimodal animation methods for remote collaboration. Built avatars that could reproduce facial movements from speech, video or text.</li>
+      <li><a href="{{ eu.NEARDATA }}"><b>NEARDATA</b></a> (Horizon Europe, grant 101092644, 2023–2025). Combined camera and sensor data for autonomous driving on a small vehicle. Implemented object detection and semantic segmentation for indoor and road navigation.</li>
+      <li><a href="{{ eu.AEGIS }}"><b>AEGIS</b></a> (MSCA Doctoral Network, grant 101311399, 2026–2030). The network brings computer science, power systems and control engineering together to study how edge data centres can adapt their energy use to electricity grid conditions.</li>
+      <li>Other funded collaborations cover supply-chain security (<a href="{{ eu.RESCALE }}">RESCALE</a>), data management (<a href="{{ eu.INTEND }}">INTEND</a> and <a href="{{ eu.GLACIATION }}">GLACIATION</a>), edge computing (<a href="{{ eu.CloudSkin }}">CloudSkin</a> and <a href="{{ eu.SMARTEDGE }}">SMARTEDGE</a>), 6G systems (<a href="{{ eu.SIXG }}">SIXG</a> and <a href="{{ eu.TERRAMETA }}">TERRAMETA</a>) and wildfire response (<a href="{{ eu.SILVANUS }}">SILVANUS</a>).</li>
+    </ul>
+  {% endcall %}
+</section>
+{% endmacro %}
+
+{% macro majority() %}
+{% call research('wang2027majority', 'When Majority Vote Hurts', 'First author') %}
+  <li>On 1,131 held-out agent runs scored by all five LLM judges, a judge chosen in advance achieved <b>74.0% balanced accuracy</b> versus <b>64.1%</b> for the majority. The gap was 0.7 percentage points with an open-weight panel.</li>
+  {% if industry %}
+  <li>Proved that votes alone cannot tell us when to trust the majority. Selecting a judge with a small labelled sample improved accuracy on average, though the choice was sensitive to which examples were labelled.</li>
+  {% else %}
+  <li>Proved that two settings with identical vote distributions can favour opposite choices between a single judge and a majority. With three judges, any fixed selection rule based only on votes can lose at least five percentage points in the worst case.</li>
+  {% endif %}
+{% endcall %}
+{% endmacro %}
+
+{% macro orchestration() %}
+{% call research('zhang2027evosteer', 'EvoSteer for multi-agent orchestration', 'Co-author') %}
+  <li>Fine-tuned Qwen3.5-9B with <b>LoRA</b> to coordinate tool-using agents. Used a fixed reference policy to assign credit to each decision, allowing the controller to add, rerun or remove agents as it observed the results of earlier steps.</li>
+  <li>Tested on <b>12 datasets</b> spanning reasoning, coding and interactive tasks. On a subset of 128 SWE-bench Verified problems, EvoSteer resolved 42.5% of issues on average over five runs. The best baseline resolved 41.6%.</li>
+{% endcall %}
+{% endmacro %}
+
+{% macro prior() %}
+{% call research('wang2027priorlocking', 'Prior Locking in RLVR', 'Co-author') %}
+  <li>Showed why reinforcement learning with verifiable rewards can raise overall accuracy during post-training while preserving a model’s initial preference for familiar reasoning paths over other correct solutions.</li>
+  <li>Developed <b>PC-RLVR</b> to reweight responses using the model’s training history. On mathematics benchmarks, the method improved Pass@64 and produced more distinct correct solutions at comparable Avg@64.</li>
+{% endcall %}
+{% endmacro %}
+
+{% macro influence() %}
+{% call research('yang2027influencefield', 'InfluenceField for causal video reasoning', 'Co-first author') %}
+  <li>Inserted a spatial model between the vision encoder and language decoder to predict how a local change propagates through a scene. CausalVQA accuracy rose from <b>54.3% to 67.4%</b> on Qwen3-VL-8B. On NExT-QA, accuracy rose by 4.4 percentage points on causal questions without additional training.</li>
+{% endcall %}
+{% endmacro %}
+
+{% macro audio() %}
+{% call research('liao2027audio', 'Untrusted Audio Adapters', 'Co-first author') %}
+  <li>Tested audio adapters on Qwen2.5-Omni, Phi-4-MM and MiniCPM. A blinded study of 300 examples and separate tool-use tests showed that adapters could preserve routine answer quality yet alter an agent’s actions under specific spoken cues.</li>
+{% endcall %}
+{% endmacro %}
+
+{% macro glucose() %}
+{% call research('wang2026aegis', 'Aegis-ES for wearable glucose monitoring', 'First author') %}
+  <li>Developed a policy that uses meal, activity and skin conductance signals to decide when to run a larger prediction model. Used conformal risk control to limit errors when the device skipped a computation.</li>
+  <li>Tested on BIG-IDEAs, CGMacros and OhioT1DM. The system used <b>66% less energy per day</b> than continuous inference with comparable 30-minute mean absolute error (15.2 vs. 15.4 mg/dL). On a microcontroller, latency per window fell by <b>29%</b>.</li>
+{% endcall %}
+{% endmacro %}
+
+{% macro reliance() %}
+{% call research('wang2026reliance', 'Calibrated reliance in human–AI decisions', 'First author') %}
+  <li>Developed <b>Reliance Calibration Error</b> to test whether displayed confidence predicts the accuracy of people’s final decisions after AI advice. Analysed 28,168 decisions from 881 participants in the HAIID dataset.</li>
+  {% if not industry %}
+  <li>Measured a calibration error of 0.018 for the model itself and a reliance calibration error of 0.114 when its confidence was shown directly to users. Compared four ways of displaying confidence, separating observed outcomes from simulated policy effects.</li>
+  {% endif %}
+{% endcall %}
+{% endmacro %}
+
+{% macro style_mamba() %}
+{% call research('wang2024stylemamba', 'StyleMamba for text-guided image stylisation', 'First author') %}
+  <li>Designed a conditional state space model that aligns image features with a text prompt. The 17M-parameter model took two seconds per inference in our comparison, versus four seconds for the 28M-parameter CLIPstyler baseline.</li>
+{% endcall %}
+{% endmacro %}
+
+{% macro industry_page() %}
+  {{ employment() }}
+  <section>
+    <h2>Selected Research</h2>
+    {{ majority() }}
+    {{ orchestration() }}
+    {{ prior() }}
+    {{ influence() }}
+    {{ audio() }}
+    {{ reliance() }}
+    {{ glucose() }}
+    {{ style_mamba() }}
+  </section>
+{% endmacro %}
+
+{% macro academic_page() %}
+  {{ funding() }}
+  <section>
+    <h2>Selected Research</h2>
+    {{ majority() }}
+    {{ reliance() }}
+    {{ glucose() }}
+    {% call research('wang2027etiology', 'Local Epidemiology, Global Priors', 'First author') %}
+      <li>Studied how language models explain the likely causes of disease across locations. Found that their explanations gave too little weight to local disease patterns, even when the location was available in the question.</li>
+    {% endcall %}
+    {{ influence() }}
+    {{ audio() }}
+  </section>
+{% endmacro %}
+
+{% macro industrial_projects() %}
+<section>
+  <h2>Selected Industry Projects at Dell</h2>
+  {% call entry('Multimodal retrieval for enterprise assistants') %}
+    <ul>
+      <li>Designed a system that infers search intent from a text query and retrieves matching images using vector similarity. Linked answers to specific clips in instructional videos so users could see the exact procedure described in a response.</li>
+      <li>Co-invented a method that lets LLM agents reuse work from earlier requests. The system searches a vector database for data matching the context of a new query and uses the retrieved results to compose the response.</li>
+    </ul>
+  {% endcall %}
+  {% call entry('Knowledge graphs and operational telemetry') %}
+    <ul>
+      <li>Built knowledge graphs from structured records and unstructured text. Extracted a graph for each source, merged related entities across sources and prototyped methods for detecting unusual patterns in service logs.</li>
+      <li>Co-invented a time-weighted telemetry cache for distributed systems. When a machine’s behaviour changes, the system updates its set of comparable machines and refreshes the telemetry used to detect further changes.</li>
+    </ul>
+  {% endcall %}
+  {% call entry('3D reconstruction and speech-driven avatars') %}
+    <ul>
+      <li>Reconstructed 3D scenes from sparse point clouds. Built avatars that reproduced facial movements from speech, video or text. Demonstrated prototypes at the China International Import Expo and Dell Technologies Forum China in 2022 and 2023.</li>
+    </ul>
+  {% endcall %}
+  {% call entry('Sensor fusion and perception for autonomous driving') %}
+    <ul>
+      <li>Combined camera and other sensor streams for object detection and semantic segmentation on a small autonomous vehicle. Tested self-training with noisy annotations. Adapted the vehicle for hands-on teaching in autonomous driving courses.</li>
+    </ul>
+  {% endcall %}
+  {% call entry('Edge model adaptation and dataset distillation','IEEE ICIP 2021 industry demos', '', 'by') %}
+    <ul>
+      <li>Co-organised <a href="{{ demos }}">two demonstrations at ICIP</a>. One showed how to adapt lightweight models on edge devices as local data changed while updating larger models in the cloud.</li>
+      <li>The other kept distilled driving images in fast storage for frequent model updates and archived the originals in a separate tier.</li>
+    </ul>
+  {% endcall %}
+</section>
+{% endmacro %}
+
+{% macro publications() %}
+<section>
+  <h2>Selected Publications</h2>
+  <p class="note">6 CCF-A conference papers, 2 CCF-B conference papers and 1 ACM Transactions article. An asterisk (*) denotes equal contribution.</p>
+  <ol class="publications">
+    {% for p in (industry_papers if industry else selected) %}
+      <li data-key="{{ p.key }}">
+        {{ p.authors | safe }}.
+        <span class="title">{% for word in p.title.split() %}{{ ' ' if not loop.first }}{% if '-' in word %}<span class="compound">{{ word }}</span>{% else %}{{ word }}{% endif %}{% endfor %}.</span>
+        <span class="venue">{{ venue(p, long_name=true) }}</span>
+        {%- for label, href in p.links.items() %}
+          {%- if label != 'arXiv' or 'DOI' not in p.links %} <a class="ref link" href="{{ href }}">{{ label }}</a>{% endif -%}
+        {%- endfor %}
+      </li>
+    {% endfor %}
+  </ol>
+</section>
+<section>
+  <h2>Manuscript under Minor Revision</h2>
+  <h3><span>Production and Operations Management (POM)</span><span>{{ pom.venue }}, {{ pom.year }}</span></h3>
+  <p class="manuscript"><i>{{ pom.title }}.</i></p>
+</section>
+{% endmacro %}
+
+{% macro patents_section() %}
+<section class="patents">
+  <h2>Selected Granted US Patents</h2>
+  {% set ids = ['US12754815B2','US12650993B2','US12548309B2','US12475163B2','US12436995B1','US12288480B2','US12265577B2'] %}
+  {% for number in ids %}
+    {% set patent = patents | selectattr('number','equalto',number) | first %}
+    <p>
+      <a class="id" href="https://patents.google.com/patent/{{ patent.number }}/en">{{ patent.number }}</a>
+      <span>{{ patent.title }}</span><span class="granted">{{ patent.granted[:7] }}</span>
+    </p>
+  {% endfor %}
+</section>
+{% endmacro %}
+
+{% macro technical() %}
+<section>
+  <h2>Technical Skills and Contributions</h2>
+  <p><b>Languages and tools.</b> Python, C++, C, MATLAB, Prolog, PyTorch, TensorFlow, Linux and Docker.</p>
+  <p><a href="{{ tensor }}"><b>TensorLayer 2.0.</b></a> Updated kernel functions, added unit tests and wrote tutorials for the migration from TensorLayer 1.x.</p>
+  <p><b>Teaching.</b> Taught at Oxford’s Human–AI workshop and gave a lecture on agentic systems in 2025. Wrote the section on computer vision and reinforcement learning in an autonomous driving textbook with colleagues at Fudan University.</p>
+</section>
+{% endmacro %}
+
+{% macro academic_projects() %}
+<section>
+  <h2>Collaborative Research and Industry Projects</h2>
+  {{ orchestration() }}
+  {{ prior() }}
+  {{ style_mamba() }}
+  {% call entry('Learning with noisy and incomplete labels', 'Dell Technologies', '', 'by') %}
+    <ul>
+      <li>Studied self-training for visual perception when image annotations are unreliable. Co-invented a method for generating soft labels by tracing training examples back to their predecessors and combining the labels they inherit.</li>
+    </ul>
+  {% endcall %}
+  {% call entry('Knowledge graphs, multimodal search and tool use', 'Dell Technologies', '', 'by') %}
+    <ul>
+      <li>Built knowledge graphs from multiple data sources and connected image and text retrieval to tool calls. Tested how agents used evidence across successive steps and measured how extra context affected completion, latency and inference cost.</li>
+    </ul>
+  {% endcall %}
+</section>
+{% endmacro %}
+
+{% macro service() %}
+<section>
+  <h2>Teaching, Academic Service and Knowledge Transfer</h2>
+  <ul>
+    <li><b>University of Oxford.</b> Taught at the Human–AI workshop in July 2025 and gave an industry lecture on agentic systems in November 2025.</li>
+    <li><b>Guest teaching.</b> Designed hands-on AI coursework around a small autonomous vehicle. Gave guest lectures at Tsinghua University, Fudan University and Shanghai Jiao Tong University.</li>
+    <li><b>Textbooks.</b> Wrote the section on computer vision and reinforcement learning in an autonomous driving textbook with Fudan colleagues. Co-authored a forthcoming book on large language models in agile product development.</li>
+    <li><b>Peer review.</b> AAAI Conference on Artificial Intelligence, International Conference on Learning Representations and The Web Conference (WWW).</li>
+    <li><b>Industry demonstrations.</b> Co-organised two <a href="{{ demos }}">IEEE ICIP 2021 demonstrations</a> on adapting models to changing data at the edge and using dataset distillation to support model updates in tiered storage systems.</li>
+    <li><b>Technology transfer.</b> Co-invented systems for <a href="https://patents.google.com/patent/US12650993B2/en">reusing data in LLM applications</a>, <a href="https://patents.google.com/patent/US12475163B2/en">text–vision retrieval</a> and <a href="https://patents.google.com/patent/US12548309B2/en">generating soft labels from prior examples</a>. Demonstrated research prototypes at Dell Technologies World and the China International Import Expo.</li>
+    <li><b>Open source.</b> Contributed to <a href="{{ tensor }}">TensorLayer 2.0</a> by updating kernel functions, implementing unit tests and writing technical tutorials.</li>
+  </ul>
+</section>
+{% endmacro %}
+
+{% call sheet(1) %}
+  {{ education() }}
+  {% if industry %}{{ industry_page() }}{% else %}{{ academic_page() }}{% endif %}
+{% endcall %}
+{% call sheet(2) %}
+  {% if industry %}{{ industrial_projects() }}{% else %}{{ academic_projects() }}{% endif %}
+  {{ publications() }}
+  {% if industry %}{{ patents_section() }}{{ technical() }}{% else %}{{ service() }}{% endif %}
+{% endcall %}
+</body>
+</html>
