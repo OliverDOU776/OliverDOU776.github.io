@@ -47,6 +47,9 @@ main {
   min-height: 0;
   min-width: 0;
 }
+body:not(.extended) .sheet:first-of-type main {
+  line-height: 1.22;
+}
 header {
   text-align: center;
   margin-bottom: 6pt;

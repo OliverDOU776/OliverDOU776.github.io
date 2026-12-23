@@ -5,7 +5,7 @@
   <title>{{ ui.name }} | {{ 'Résumé' if edition == 'industry' else 'Academic CV' }}</title>
   <style>{{ css | safe }}</style>
 </head>
-<body class="{{ edition }}">
+<body class="{{ edition }}{% if extra_education %} extended{% endif %}">
 {% set industry = edition == 'industry' %}
 {% set pom = papers.pom2026empirical %}
 {% set demos = 'https://www.2021.ieeeicip.org/www.2021.ieeeicip.org/IndustryDemoProgram.html' %}
@@ -77,11 +77,14 @@
       {% endif %}
     </ul>
   {% endcall %}
-  {% call entry('Hunan University', '2014–2018', '— BSc in Electronic Information Engineering') %}
-    <ul>
-      <li>Ranked <b>2nd overall</b> (89.7/100) and <b>1st in major coursework</b> (94.2/100). Awarded the Principal Scholarship and a first-class scholarship. Participated in two national undergraduate innovation projects.</li>
-    </ul>
-  {% endcall %}
+  {% if extra_education %}
+    {% set extra = extra_education %}
+    {% call entry(extra.school | e, extra.dates, '— ' ~ extra.degree) %}
+      <ul>
+        <li>{% for part in extra.details.split('**') %}{% if loop.index is even %}<b>{{ part }}</b>{% else %}{{ part }}{% endif %}{% endfor %}</li>
+      </ul>
+    {% endcall %}
+  {% endif %}
 </section>
 {% endmacro %}
 
@@ -96,8 +99,8 @@
       <li>Named inventor on <b>76 granted US patents</b> and 141 additional published US applications. Contributed to EU Horizon research. Global winner in three Dell ISG Hackathon categories (AI, edge computing and multi-cloud systems).</li>
     </ul>
   {% endcall %}
-  {% call entry('Synced', '2019–2020', '— AI analyst, part-time') %}
-    <p>Wrote technical reviews of reinforcement learning, game theory and representation learning for engineers and researchers.</p>
+  {% call entry('Synced', roles.synced.when, '— AI analyst, part-time') %}
+    <p>{{ synced | safe }}</p>
   {% endcall %}
 </section>
 {% endmacro %}
@@ -328,6 +331,7 @@
     <li><b>University of Oxford, guest speaker.</b> Presented at the Human–AI (HAI) workshop in July 2025 and gave a guest lecture on agentic systems in November 2025.</li>
     <li><b>Guest lectures and course materials.</b> Spoke at Tsinghua University, Fudan University and Shanghai Jiao Tong University. Designed practical AI exercises using a small autonomous vehicle.</li>
     <li><b>Textbooks.</b> Wrote the section on computer vision and reinforcement learning in an autonomous driving textbook with Fudan colleagues. Co-authored a forthcoming book on large language models in agile product development.</li>
+    <li><b>Synced, part-time AI analyst ({{ roles.synced.when }}).</b> {{ synced | safe }}</li>
     <li><b>Peer review.</b> AAAI Conference on Artificial Intelligence, International Conference on Learning Representations and The Web Conference (WWW).</li>
     <li><b>Industry demonstrations.</b> Co-organised two <a href="{{ demos }}">IEEE ICIP 2021 demonstrations</a> on adapting models to changing data at the edge and using dataset distillation to support model updates in tiered storage systems.</li>
     <li><b>Technology transfer.</b> Co-invented systems for <a href="https://patents.google.com/patent/US12650993B2/en">reusing data in LLM applications</a>, <a href="https://patents.google.com/patent/US12475163B2/en">text–vision retrieval</a> and <a href="https://patents.google.com/patent/US12548309B2/en">generating soft labels from prior examples</a>. Demonstrated research prototypes at Dell Technologies World and the China International Import Expo.</li>

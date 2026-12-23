@@ -45,10 +45,14 @@
 {% macro education() %}
 <section class="education">
   {{ heading('Education') }}
-  {% for k in ['phd','msc','bsc'] %}
+  {% for k in ['phd','msc'] %}
     {% set role = roles[k] %}
     {{ entry(role.title ~ role.org, role.when | replace(' – ', '–') | replace('present','Present'), c['role.' ~ k][0]) }}
   {% endfor %}
+  {% if extra_education %}
+    {% set extra = extra_education %}
+    {{ entry((extra.degree ~ ', ' ~ extra.school) | e, extra.dates, extra.summary | e) }}
+  {% endif %}
 </section>
 {% endmacro %}
 
@@ -86,7 +90,13 @@
     {% for k in ['principal','senior','engineer','synced'] %}
       {% set r = roles[k] %}
       {% call entry(r.title ~ r.org, r.when | replace(' – ', '–') | replace('present','Present')) %}
-        <ul>{% for line in c['role.' ~ k] %}<li>{{ line | replace('*','') }}</li>{% endfor %}</ul>
+        <ul>
+          {% if k == 'synced' %}
+            <li>{{ synced | safe }}</li>
+          {% else %}
+            {% for line in c['role.' ~ k] %}<li>{{ line | replace('*','') }}</li>{% endfor %}
+          {% endif %}
+        </ul>
       {% endcall %}
     {% endfor %}
   </section>

@@ -60,6 +60,12 @@ def context(build):
     cv = read_data("cv")
     page = html.fromstring((build / "cv/index.html").read_text(encoding="utf-8"))
     papers = bibliography(page)
+    # Reuse the English CV's linked description in every edition.
+    (synced,) = page.xpath('//*[@data-role="synced"]//li')
+    synced.tag = "span"
+    article_urls = set(synced.xpath(".//a/@href"))
+    if not article_urls:
+        raise ValueError("Rebuild the site with the linked Synced articles before rendering PDFs.")
     ui = read_data("ui")["en"]
     site = yaml.safe_load((ROOT / "_config.yml").read_text(encoding="utf-8"))
     people = read_data("socials")
@@ -89,6 +95,8 @@ def context(build):
         raise ValueError("Use plain PDF filenames for downloads.")
     return {
         "copy": read_data("copy"),
+        "synced": html.tostring(synced, encoding="unicode", with_tail=False),
+        "article_urls": article_urls,
         "code_items": [
             html.tostring(el, encoding="unicode", with_tail=False)
             for el in page.xpath('//*[@id="code"]//li')
@@ -127,6 +135,11 @@ def check_document(pdf, data, edition, phone):
     expected = {"tel:" + phone.replace(" ", "")} if phone else set()
     if {u for u in uris if u.startswith("tel:")} != expected or (phone and phone not in text):
         raise ValueError(f"{edition} has an unexpected telephone contact.")
+    if not data["article_urls"].issubset(uris):
+        raise ValueError(f"{edition} is missing a Synced article link.")
+    extra = data["extra_education"]
+    if extra and text.count(extra["school"]) != 1:
+        raise ValueError(f"Check the additional education entry in {edition}.")
 
     def normalized(s):
         return re.sub(r"[^a-z0-9]", "", s.lower())
@@ -201,16 +214,23 @@ def main():
         help="Use CV_PHONE on short CVs in a separate, private output directory",
     )
     cli.add_argument(
+        "--extra-education",
+        type=Path,
+        help="Include a local education record in private copies, including the full CV",
+    )
+    cli.add_argument(
         "--short",
         action="store_true",
         help="Rebuild the two short editions and leave the full CV untouched",
     )
     args = cli.parse_args()
     phone = os.getenv("CV_PHONE", "").strip() if args.application else ""
-    for dest in [args.debug, args.output if args.application else None]:
+    if args.extra_education and not args.application:
+        cli.error("--extra-education is only available with --application.")
+    for dest in [args.debug, args.output if args.application else None, args.extra_education]:
         if dest and any(dest.resolve().is_relative_to(p.resolve()) for p in (ROOT, args.build)):
             cli.error(
-                "Choose a directory outside the site source and built website for private files."
+                "Choose a location outside the site source and built website for private files."
             )
     if args.application:
         if not re.fullmatch(r"\+?[0-9]+(?: [0-9]+)*", phone):
@@ -219,6 +239,15 @@ def main():
     if args.debug:
         args.debug.mkdir(parents=True, exist_ok=True)
     data = context(args.build)
+    data["extra_education"] = None
+    if args.extra_education:
+        record = yaml.safe_load(args.extra_education.read_text(encoding="utf-8"))
+        required = ("school", "degree", "dates", "summary", "details")
+        if not isinstance(record, dict) or not all(
+            isinstance(record.get(k), str) and record[k].strip() for k in required
+        ):
+            cli.error("The education file requires " + ", ".join(required) + ".")
+        data["extra_education"] = record
     env = Environment(
         loader=FileSystemLoader(HERE),
         autoescape=True,
@@ -227,16 +256,18 @@ def main():
         lstrip_blocks=True,
     )
     result, errors = {}, []
+    shorts_only = args.short or (args.application and not args.extra_education)
     with sync_playwright() as pw:
         browser = pw.chromium.launch(executable_path=os.getenv("ZW_CHROME") or None)
         page = browser.new_page(offline=True)
         page.emulate_media(media="print")
         for edition, name in data["files"].items():
-            if edition == "full" and (args.application or args.short):
+            if edition == "full" and shorts_only:
                 continue
             template = env.get_template("cv.html.j2" if edition == "full" else "short.html.j2")
             try:
-                result[name] = render(page, template, data, edition, phone, args.debug)
+                contact = "" if edition == "full" else phone
+                result[name] = render(page, template, data, edition, contact, args.debug)
             except ValueError as exc:
                 errors.append(str(exc))
         browser.close()

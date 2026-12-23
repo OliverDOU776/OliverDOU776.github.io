@@ -183,13 +183,10 @@
   "patents.lede": "作为发明人，参与已授权美国专利 76 项，另有 141 项美国专利申请已公开。权属人为戴尔或 EMC，统计依据为 2026 年 12 月 4 日的 Google Patents 记录。",
   "eu.lede": "我担任戴尔团队的共同研究者（Co-I），与高校和企业伙伴共同组建联盟、撰写申请书并开展研究。我参与的 11 个 Horizon 项目于 2021 至 2026 年间启动。另列的 SERENA 项目在我加入戴尔前已启动。",
   "role.synced": [
-   "撰写强化学习、博弈论和表征学习的技术综述。"
+   "撰写技术综述，介绍[博弈论与多智能体强化学习](https://cloud.tencent.com/developer/article/1530214)、[主题模型评估](https://cloud.tencent.com/developer/article/1590453)、[蛋白质折叠预测](https://cloud.tencent.com/developer/article/1558623)和 [word2vec 的跨领域应用](https://cloud.tencent.com/developer/article/1665924)。"
   ],
   "role.msc": [
    "均分 77%。系统学习机器学习、强化学习和概率推理。在 ROAD2H 项目中，结合贝叶斯网络与逻辑推理，整合临床数据和专家知识。"
-  ],
-  "role.bsc": [
-   "综合成绩第二，专业课成绩第一，获校长奖学金。"
   ],
   "opensource": [
    "参与 [TensorLayer 2.0](https://github.com/tensorlayer/TensorLayer) 迁移，更新内核函数，补充单元测试并编写教程。",

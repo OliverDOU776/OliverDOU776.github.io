@@ -7,7 +7,17 @@
     <h2>{{ U.h_roles }}</h2>
     <ul class="zw-roles">
       {%- for r in U.roles -%}
-      <li><span class="d">{{ r.when }}</span><span><span class="zw-k">{{ r.title }}</span>{{ r.org }}{% if r.meta %}<br /><span class="zw-meta">{{ r.meta }}{% if r.link %} · <a href="{{ B | append: '/initiatives/' | relative_url }}">{{ U.h_initiatives_page }}</a>{% endif %}</span>{% endif %}</span></li>
+      <li>
+        <span class="d">{{ r.when }}</span>
+        <span>
+          <span class="zw-k">{{ r.title }}</span>{{ r.org }}
+          {%- if r.meta -%}
+            <br /><span class="zw-meta">{{ r.meta }}{% if r.link %} · <a href="{{ B | append: '/initiatives/' | relative_url }}">{{ U.h_initiatives_page }}</a>{% endif %}</span>
+          {%- elsif r.id == 'synced' -%}
+            <br /><span class="zw-meta">{{ C.cv['role.synced'] | first | markdownify | remove: "<p>" | remove: "</p>" | strip }}</span>
+          {%- endif -%}
+        </span>
+      </li>
       {%- endfor -%}
     </ul>
   </section>
