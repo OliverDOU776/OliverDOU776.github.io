@@ -1,24 +1,14 @@
 {%- include zw/ctx.liquid -%}
 {%- assign c = C.cv -%}
 <div class="zw-wrap zw-cv">
-  <nav class="zw-downloads zw-noprint" aria-label="{{ U.cv_downloads }}">
-    {%- for variant in site.data.cv.downloads -%}
-      {%- assign label = 'cv_' | append: variant.id -%}
-      {%- assign description = label | append: '_detail' -%}
-      <a href="{{ '/assets/pdf/' | append: variant.file | relative_url }}" type="application/pdf" hreflang="en">
-        <strong>{{ U[label] }}</strong>
-        <span>{{ U[description] }}</span>
-        <small>{{ U.cv_pdf }} · {{ variant.pages }} {{ U.cv_pages }} <span aria-hidden="true">↓</span></small>
-      </a>
-    {%- endfor -%}
-  </nav>
+  {% include zw/cv-links.liquid %}
   <div class="zw-cv-top">
     <div>
       <p class="zw-cv-name">{{ U.name }}{% if U.name_alt != "" %} <span lang="en">{{ U.name_alt }}</span>{% endif %}</p>
       <p class="zw-role"><span class="zw-k">{{ U.role_title }}</span><br />{{ U.role_org }}<br />{{ U.role_phd }}</p>
     </div>
     <ul class="zw-cv-contact">
-      <li>{% include zw_email.liquid user="zijia.wang" host="sbs.ox.ac.uk" %}</li>
+      <li>{% include zw_email.liquid %}</li>
       <li><a href="{{ site.url }}{{ B }}/">{{ site.url | remove: "https://" }}</a></li>
     </ul>
   </div>

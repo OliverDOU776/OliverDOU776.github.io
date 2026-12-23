@@ -1,7 +1,7 @@
 # Site copy. Keep the English and Chinese versions in sync.
 {
  "home": {
-  "bio": "I joined Dell in 2019 to work on noisy operational data and imperfect image labels. I went on to build search tools for text and images, then multi-agent assistants for Dell’s sales and service teams. When an agent says it has completed a task, how can we check?\n\nI now lead the technical work of a small team studying agent security and the cost of inference. In my PhD at Oxford and Imperial, I study what we can reliably infer from glucose readings when measurements are sparse and sensors drift.",
+  "bio": "When I joined Dell in 2019, I searched service logs for signs of failure. These days I’m just as interested in tasks marked “successful”. An AI assistant can finish the job you gave it and still take an action you never authorised.\n\nAfter working on perception for autonomous driving and on multimodal search, I helped build the AI assistants that Dell’s sales and service teams use. I now lead the technical work of a small team studying agent security and inference costs. With collaborators, I study [how agents revise their plans](#zhang2027evosteer) and [how to judge their work](#wang2027majority). In one test of whether judges could spot unauthorised actions, a single model chosen in advance beat a five-model majority by 9.9 percentage points in balanced accuracy.\n\nMy PhD at Oxford and Imperial asks when a wearable device should stimulate the vagus nerve through the ear. I use glucose forecasts and cardiac signals to guide that decision. Blood glucose can fall on its own after a meal. If it falls just after stimulation, how can we tell whether the device helped?",
   "tiles": [
    {
     "label": "Research",
@@ -16,12 +16,12 @@
    {
     "label": "Funding & Initiatives",
     "head": "12 EU projects with Dell",
-    "sub": "Co-investigator on most of the 11 funded Horizon projects that started after I joined."
+    "sub": "Served as Co-I for Dell. Worked with universities and industry partners on Horizon 2020 and Horizon Europe."
    },
    {
-    "label": "Teaching",
-    "head": "2 Oxford lectures",
-    "sub": "Agentic systems and human–AI interaction. Guest teaching at Tsinghua, Fudan and Shanghai Jiao Tong."
+    "label": "Guest lectures",
+    "head": "2 talks at Oxford",
+    "sub": "Guest speaker at the Human–AI workshop and guest lecturer on agentic systems."
    }
   ],
   "featured": [
@@ -88,7 +88,7 @@
    "outputs": "Evaluations of token use across multi-step tasks, including how much extra context a model needs to answer a question.",
    "why_it_matters": "A short answer can require many intermediate calls. Measuring the whole task helps identify where an extra step is worth the cost."
   },
-  "eu": "I contributed to proposal writing, consortium organisation and research across 11 funded Horizon projects that began in 2021–2026. I served as a co-investigator (Co-I) for Dell on most of them. SERENA began before I joined Dell.",
+  "eu": "I served as a co-investigator (Co-I) for Dell. I worked with academic and industry partners on proposals, consortia and research across 11 funded Horizon projects that began in 2021–2026. SERENA began before I joined Dell.",
   "description": "Dell research initiatives, 12 funded EU Horizon projects, and the programmes behind my papers and patents.",
   "glance.title": "At a glance",
   "current.lede": "At Dell’s Office of the CTO, I work on Agent Security and Tokenomics.",
@@ -156,7 +156,7 @@
    "Combined camera and sensor data for autonomous driving. Studied how to train perception models with noisy labels and how to distil large image datasets into compact training sets."
   ],
   "role.phd": [
-   "I use conformal inference to quantify uncertainty in sparse glucose readings and combine neural networks with differential equations to model glucose dynamics."
+   "I use glucose forecasts and cardiac signals to decide when a wearable device should stimulate the vagus nerve through the ear after meals. I evaluate this GLP-1-inspired controller by replaying recorded signals."
   ],
   "areas": [
    [
@@ -179,15 +179,14 @@
   "demos": [
    "Presented research prototypes at the China International Import Expo and Dell Technologies Forum China in 2022 and 2023, and at Dell Technologies World."
   ],
-  "description": "Full career and research record, with two-page versions for industry and academia.",
   "pubs.lede": "The selection includes 6 CCF-A and 2 CCF-B conference papers and 1 ACM Transactions article. AAAI 2027 accepted four papers (two first-author and two co-first-author), and ICLR 2027 accepted two collaborations. An asterisk marks equal contributions. Manuscripts under review or in revision appear separately.",
   "patents.lede": "Named inventor on 76 granted US patents and 141 additional published US applications assigned to Dell or EMC (Google Patents, 4 December 2026).",
-  "eu.lede": "I contributed to proposal writing, consortium organisation and research across 11 funded Horizon projects that began in 2021–2026. I served as a co-investigator (Co-I) for Dell on most of them. SERENA began before I joined Dell.",
+  "eu.lede": "I served as a co-investigator (Co-I) for Dell. I worked with academic and industry partners on proposals, consortia and research across 11 funded Horizon projects that began in 2021–2026. SERENA began before I joined Dell.",
   "role.synced": [
    "Wrote technical reviews of reinforcement learning, game theory and representation learning."
   ],
   "role.msc": [
-   "Graduated with a mark of 77%. Combined Bayesian networks and logical reasoning to integrate clinical data with expert knowledge."
+   "Graduated with 77% overall. Studied machine learning, reinforcement learning and probabilistic reasoning. For ROAD2H, I combined Bayesian networks with logic to reason from clinical data and expert knowledge."
   ],
   "role.bsc": [
    "Ranked second overall and first in major coursework. Awarded the Principal Scholarship."

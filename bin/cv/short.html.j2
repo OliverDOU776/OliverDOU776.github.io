@@ -16,8 +16,8 @@
   <header>
     <h1>{{ ui.name }}</h1>
     <address>
-      {% if phone %}<a href="tel:{{ phone | replace(' ', '') }}">{{ phone }}</a><span>|</span>{% endif %}
-      <a href="mailto:{{ email }}">{{ email }}</a><span>|</span><a href="{{ url }}/">{{ host }}</a>
+      {% if phone %}Tel: <a href="tel:{{ phone | replace(' ', '') }}">{{ phone }}</a><span>|</span>{% endif %}
+      Email: <a href="mailto:{{ email }}">{{ email }}</a><span>|</span>Personal page: <a href="{{ url }}/">{{ host }}</a>
     </address>
   </header>
   {% endif %}
@@ -37,6 +37,10 @@
 ({{ 'ACM Transactions on Social Computing' if long_name and p.kind == 'journal' else p.venue }} {{ p.year }}{% if p.accepted %}, accepted{% endif %})
 {%- endmacro %}
 
+{% macro study_ref(key, name) -%}
+<i>{{ name }}</i> <span class="status">{{ venue(papers[key]) }}</span>
+{%- endmacro %}
+
 {% macro research(key, title, role) %}
   {% set p = papers[key] %}
   <div class="entry study" data-paper="{{ key }}">
@@ -53,15 +57,24 @@
   <h2>Education</h2>
   {% call entry('University of Oxford &amp; Imperial College London', '2024–Present', '— PhD candidate') %}
     <ul>
-      <li><b>Doctoral research.</b> Combine differential equations with neural networks to model glucose responses to meals. Use conformal inference to quantify uncertainty in sparse readings and decide when a wearable device needs to run a larger model.</li>
-      {% if not industry %}
-      <li>Developed an algorithm to bound the number of glucose readings in a target range when sensor drift has a fixed total variation budget. Across <b>211 glucose traces</b>, the bounds matched three reference algorithms in all 6,804 test cases. On one 96-reading trace, accounting for drift over time narrowed the possible count from 33–96 to 63–92.</li>
+      <li>Designed a <b>GLP-1-inspired controller</b> for a wearable device that stimulates the vagus nerve through the ear. It forecasts glucose two hours ahead from six hours of readings and uses cardiac feedback to decide when to recommend stimulation.</li>
+      {% if industry %}
+      <li>In an offline replay of recorded signals, the controller proposed stimulation in <b>82%</b> of time windows with a high predicted risk of hyperglycaemia. A fixed post-meal schedule selected <b>31%</b> of the same windows.</li>
+      <li>Developed an event-triggered policy that runs a larger predictor only when needed. In tests on three datasets, {{ study_ref('wang2026aegis','Aegis-ES') }} reduced <b>estimated daily energy use by 66%</b> at comparable 30-minute forecast error.</li>
+      {% else %}
+      <li>In historical replay, the controller selected <b>82%</b> of windows at high predicted risk of hyperglycaemia, versus <b>31%</b> for a fixed schedule. Proposed a crossover study comparing active and sham stimulation after matched meals.</li>
+      <li>Derived exact bounds on the number of glucose readings in a target range under sensor drift. Across <b>211 glucose traces</b>, the bounds matched three reference algorithms in all 6,804 tests.</li>
       {% endif %}
     </ul>
   {% endcall %}
   {% call entry('Imperial College London', '2018–2019', '— MSc in Artificial Intelligence, Distinction (77/100)') %}
     <ul>
-      <li><b>ROAD2H project.</b> Developed a probabilistic argumentation framework that combines clinical data with expert knowledge. Used Bayesian networks to estimate probabilities and logical inference to reason about conflicting evidence.</li>
+      {% if industry %}
+      <li>Studied machine learning, <b>reinforcement learning</b>, probabilistic inference and symbolic reasoning.</li>
+      <li>For <b>ROAD2H</b>, developed a probabilistic argumentation framework that combines Bayesian networks with logical inference to weigh conflicting evidence from clinical data and expert knowledge.</li>
+      {% else %}
+      <li>Studied machine learning, reinforcement learning and probabilistic inference. For ROAD2H, combined Bayesian networks with logical reasoning to assess clinical evidence alongside expert knowledge.</li>
+      {% endif %}
     </ul>
   {% endcall %}
   {% call entry('Hunan University', '2014–2018', '— BSc in Electronic Information Engineering') %}
@@ -78,8 +91,8 @@
   {% call entry('Dell Technologies, Office of the CTO', '2019–Present', '— China and Europe') %}
     <p><i>Current role — Principal Engineering Technologist (AI Research)</i></p>
     <ul>
-      <li>Built multi-agent assistants adopted by Dell sales and service teams. Connected document and image search to function calls, then tested whether each agent could use the evidence and tool results passed to it by earlier agents.</li>
-      <li>Lead technical work on agent security and inference costs for a small team. Check agents’ claims against execution logs and measure how extra context and tool calls affect task completion rates, latency and cost.</li>
+      <li>Built multi-agent assistants adopted by Dell sales and service teams. Worked with product engineers to connect document and image search to tools that agents could use to act on retrieved information.</li>
+      <li>Lead technical work on agent security and inference costs for a small research team. Measure how longer prompts and extra tool calls affect completion rates, latency and cost per task.</li>
       <li>Named inventor on <b>76 granted US patents</b> and 141 additional published US applications. Contributed to EU Horizon research. Global winner in three Dell ISG Hackathon categories (AI, edge computing and multi-cloud systems).</li>
     </ul>
   {% endcall %}
@@ -100,7 +113,7 @@
   {% endcall %}
   {% call entry('Horizon 2020 and Horizon Europe', '2021–2026', '— Collaborative research') %}
     <ul>
-      <li>Served as a <b>co-investigator (Co-I)</b> for Dell on most of the <a href="{{ url }}/initiatives/#eu"><b>11 funded projects</b></a> that began in this period. Worked with academic and industry partners to form consortia, write proposals and carry out research.</li>
+      <li>Served as <b>Co-I for Dell</b>. Contributed to <a href="{{ url }}/initiatives/#eu"><b>11 funded projects</b></a>, working with universities and industry partners to form consortia, write proposals and develop research prototypes.</li>
       <li><a href="{{ eu.CLEVER }}"><b>CLEVER</b></a> (Horizon Europe, grant 101097560, 2023–2025). Developed 3D reconstruction and multimodal animation methods for remote collaboration. Built avatars that could reproduce facial movements from speech, video or text.</li>
       <li><a href="{{ eu.NEARDATA }}"><b>NEARDATA</b></a> (Horizon Europe, grant 101092644, 2023–2025). Combined camera and sensor data for autonomous driving on a small vehicle. Implemented object detection and semantic segmentation for indoor and road navigation.</li>
       <li><a href="{{ eu.AEGIS }}"><b>AEGIS</b></a> (MSCA Doctoral Network, grant 101311399, 2026–2030). The network brings computer science, power systems and control engineering together to study how edge data centres can adapt their energy use to electricity grid conditions.</li>
@@ -112,12 +125,8 @@
 
 {% macro majority() %}
 {% call research('wang2027majority', 'When Majority Vote Hurts', 'First author') %}
-  <li>On 1,131 held-out agent runs scored by all five LLM judges, a judge chosen in advance achieved <b>74.0% balanced accuracy</b> versus <b>64.1%</b> for the majority. The gap was 0.7 percentage points with an open-weight panel.</li>
-  {% if industry %}
-  <li>Proved that votes alone cannot tell us when to trust the majority. Selecting a judge with a small labelled sample improved accuracy on average, though the choice was sensitive to which examples were labelled.</li>
-  {% else %}
+  <li>On 1,131 runs scored by five LLM judges, a single judge chosen in advance detected unauthorised actions with <b>74.0% balanced accuracy</b>, versus <b>64.1%</b> for the majority. The gap was 0.7 percentage points for an open-weight panel.</li>
   <li>Proved that two settings with identical vote distributions can favour opposite choices between a single judge and a majority. With three judges, any fixed selection rule based only on votes can lose at least five percentage points in the worst case.</li>
-  {% endif %}
 {% endcall %}
 {% endmacro %}
 
@@ -150,16 +159,14 @@
 {% macro glucose() %}
 {% call research('wang2026aegis', 'Aegis-ES for wearable glucose monitoring', 'First author') %}
   <li>Developed a policy that uses meal, activity and skin conductance signals to decide when to run a larger prediction model. Used conformal risk control to limit errors when the device skipped a computation.</li>
-  <li>Tested on BIG-IDEAs, CGMacros and OhioT1DM. The system used <b>66% less energy per day</b> than continuous inference with comparable 30-minute mean absolute error (15.2 vs. 15.4 mg/dL). On a microcontroller, latency per window fell by <b>29%</b>.</li>
+  <li>Tested on BIG-IDEAs, CGMacros and OhioT1DM. Estimated daily energy use fell by <b>66%</b> at comparable 30-minute mean absolute error (15.2 vs. 15.4 mg/dL). Microcontroller latency per window fell by <b>29%</b>.</li>
 {% endcall %}
 {% endmacro %}
 
 {% macro reliance() %}
 {% call research('wang2026reliance', 'Calibrated reliance in human–AI decisions', 'First author') %}
   <li>Developed <b>Reliance Calibration Error</b> to test whether displayed confidence predicts the accuracy of people’s final decisions after AI advice. Analysed 28,168 decisions from 881 participants in the HAIID dataset.</li>
-  {% if not industry %}
   <li>Measured a calibration error of 0.018 for the model itself and a reliance calibration error of 0.114 when its confidence was shown directly to users. Compared four ways of displaying confidence, separating observed outcomes from simulated policy effects.</li>
-  {% endif %}
 {% endcall %}
 {% endmacro %}
 
@@ -171,16 +178,31 @@
 
 {% macro industry_page() %}
   {{ employment() }}
-  <section>
+  <section class="themes">
     <h2>Selected Research</h2>
-    {{ majority() }}
-    {{ orchestration() }}
-    {{ prior() }}
-    {{ influence() }}
-    {{ audio() }}
-    {{ reliance() }}
-    {{ glucose() }}
-    {{ style_mamba() }}
+    {% call entry('Training agents to revise a plan during execution') %}
+      <ul>
+        <li>Traced how Dell’s assistants passed search results and tool outputs between agents. A single reward at the end of a task gives little guidance on which earlier decision to change when the task fails.</li>
+        <li>In {{ study_ref('zhang2027evosteer','EvoSteer') }}, we fine-tuned <b>Qwen3.5-9B with LoRA</b> to add, remove or rerun agents mid-task. We developed <b>AnchorTB</b> to assign credit to each decision against a frozen reference policy.</li>
+        <li>Our training run used <b>1.58 billion tokens</b> over 240 updates. With the architecture held fixed, AnchorTB beat GRPO by <b>8.81 percentage points</b> and PPO by 6.57 points on average across six in-distribution benchmarks.</li>
+        <li>Evaluated the system on <b>12 benchmarks</b>, including six held out from training. On a subset of 128 SWE-bench Verified problems, it resolved 42.5% on average over five runs, compared with 41.6% for the strongest baseline.</li>
+        <li>Studied why a model can solve more problems yet keep favouring the same few solutions. In {{ study_ref('wang2027priorlocking','Prior Locking in RLVR') }}, we used the model’s training history to reweight responses. <b>PC-RLVR</b> improved Pass@64 and the diversity of correct solutions at comparable Avg@64 on mathematics benchmarks.</li>
+      </ul>
+    {% endcall %}
+    {% call entry('Verifying agent actions and measuring human reliance') %}
+      <ul>
+        <li>Checked agents’ completion reports against tool execution logs at Dell. An agent can complete a task and still perform an extra action the user never authorised. We tested whether language models could detect those actions on a separate benchmark.</li>
+        <li>In {{ study_ref('wang2027majority','When Majority Vote Hurts') }}, we assessed <b>1,131 runs</b> scored by all five judges. A single judge chosen in advance reached <b>74.0% balanced accuracy</b>, versus <b>64.1%</b> for the majority. The gap fell to 0.7 percentage points with open-weight judges. We proved that votes alone cannot identify the better rule.</li>
+        <li>Developed <b>Reliance Calibration Error</b> to test how well a model’s confidence predicts human accuracy after AI advice. Across 28,168 decisions by 881 participants, the calibration error was 0.018 for the model itself and 0.114 for users shown its confidence (ACM Transactions on Social Computing, 2026).</li>
+      </ul>
+    {% endcall %}
+    {% call entry('Tracing how visual and audio inputs affect decisions') %}
+      <ul>
+        <li>Built search tools for Dell assistants that retrieve images and video clips in response to text queries. In related research, we tested whether a vision–language model could predict how moving one object affects the rest of a scene.</li>
+        <li>We added {{ study_ref('yang2027influencefield','InfluenceField') }} between the visual encoder and language decoder of Qwen3-VL-8B. CausalVQA accuracy rose from <b>54.3% to 67.4%</b>. On NExT-QA, accuracy on causal questions rose by 4.4 points without further training.</li>
+        <li>In {{ study_ref('liao2027audio','Untrusted Audio Adapters') }}, we tested Qwen2.5-Omni, Phi-4-MM and MiniCPM. A blinded study of 300 examples and separate tool-use tests showed that specific spoken cues could change the tools an agent used while leaving routine answer quality intact.</li>
+      </ul>
+    {% endcall %}
   </section>
 {% endmacro %}
 
@@ -276,7 +298,7 @@
   <h2>Technical Skills and Contributions</h2>
   <p><b>Languages and tools.</b> Python, C++, C, MATLAB, Prolog, PyTorch, TensorFlow, Linux and Docker.</p>
   <p><a href="{{ tensor }}"><b>TensorLayer 2.0.</b></a> Updated kernel functions, added unit tests and wrote tutorials for the migration from TensorLayer 1.x.</p>
-  <p><b>Teaching.</b> Taught at Oxford’s Human–AI workshop and gave a lecture on agentic systems in 2025. Wrote the section on computer vision and reinforcement learning in an autonomous driving textbook with colleagues at Fudan University.</p>
+  <p><b>Guest talks and writing.</b> Spoke at Oxford’s Human–AI (HAI) workshop and gave a guest lecture on agentic systems in 2025. Wrote the computer vision and reinforcement learning section of an autonomous driving textbook with Fudan colleagues.</p>
 </section>
 {% endmacro %}
 
@@ -301,10 +323,10 @@
 
 {% macro service() %}
 <section>
-  <h2>Teaching, Academic Service and Knowledge Transfer</h2>
+  <h2>Guest Lectures, Academic Service and Knowledge Transfer</h2>
   <ul>
-    <li><b>University of Oxford.</b> Taught at the Human–AI workshop in July 2025 and gave an industry lecture on agentic systems in November 2025.</li>
-    <li><b>Guest teaching.</b> Designed hands-on AI coursework around a small autonomous vehicle. Gave guest lectures at Tsinghua University, Fudan University and Shanghai Jiao Tong University.</li>
+    <li><b>University of Oxford, guest speaker.</b> Presented at the Human–AI (HAI) workshop in July 2025 and gave a guest lecture on agentic systems in November 2025.</li>
+    <li><b>Guest lectures and course materials.</b> Spoke at Tsinghua University, Fudan University and Shanghai Jiao Tong University. Designed practical AI exercises using a small autonomous vehicle.</li>
     <li><b>Textbooks.</b> Wrote the section on computer vision and reinforcement learning in an autonomous driving textbook with Fudan colleagues. Co-authored a forthcoming book on large language models in agile product development.</li>
     <li><b>Peer review.</b> AAAI Conference on Artificial Intelligence, International Conference on Learning Representations and The Web Conference (WWW).</li>
     <li><b>Industry demonstrations.</b> Co-organised two <a href="{{ demos }}">IEEE ICIP 2021 demonstrations</a> on adapting models to changing data at the edge and using dataset distillation to support model updates in tiered storage systems.</li>

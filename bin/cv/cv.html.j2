@@ -132,7 +132,7 @@
   </section>
 {% endcall %}
 
-{% call sheet(4, 'Research collaborations and teaching', 'funding') %}
+{% call sheet(4, 'Research collaborations and guest talks', 'funding') %}
   <section>
     {{ heading('Funded EU projects') }}
     <p>{{ c['eu.lede'] }}</p>
@@ -153,7 +153,7 @@
     <p class="source">{{ copy.initiatives['eu.note'] }}</p>
   </section>
   <section>
-    {{ heading('Teaching & books') }}
+    {{ heading('Guest talks & books') }}
     <ul>{% for t in ui.teaching %}<li>{{ t }}</li>{% endfor %}</ul>
   </section>
   <section>

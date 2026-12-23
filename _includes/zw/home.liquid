@@ -14,22 +14,13 @@
         {{ U.role_phd }}
       </p>
       <p class="zw-tag">{{ U.tagline }}</p>
-      <p class="zw-links">
+      <p class="zw-links" id="contact">
         <a href="{{ B | append: '/publications/' | relative_url }}">{{ U.link_publications }}</a>
-        <a href="{{ B | append: '/cv/' | relative_url }}">{{ U.cv_full }}</a>
         <a href="https://github.com/{{ site.data.socials.github_username }}">GitHub</a>
         <a href="https://orcid.org/{{ site.data.socials.orcid_id }}">ORCID</a>
-        <a href="#contact">{{ U.link_contact }}</a>
+        {% include zw_email.liquid %}
       </p>
-      <div class="zw-links zw-shortcuts">
-        <span>{{ U.cv_short }}</span>
-        {%- for variant in site.data.cv.downloads -%}
-          {%- if variant.pages == 2 -%}
-            {%- assign label = "cv_" | append: variant.id -%}
-            <a href="{{ '/assets/pdf/' | append: variant.file | relative_url }}" type="application/pdf" hreflang="en">{{ U[label] }}</a>
-          {%- endif -%}
-        {%- endfor -%}
-      </div>
+      {% include zw/cv-links.liquid compact=true %}
     </div>
     <div class="zw-figs">
       {%- assign links = "/publications/|/experience/#patents|/initiatives/#eu|/research/#teaching" | split: "|" -%}
@@ -41,7 +32,7 @@
             <div class="zw-fig-h">{{ t.label }}</div>
             <div class="zw-fig-n">{{ num }}</div>
             <div class="zw-fig-r">{{ rest }}</div>
-            <div class="zw-fig-s">{{ t.sub | replace: "CCF-A", '<span class="zw-nw">CCF-A</span>' | replace: "CCF-B", '<span class="zw-nw">CCF-B</span>' | replace: "CCF-C", '<span class="zw-nw">CCF-C</span>' }}</div>
+            <div class="zw-fig-s">{{ t.sub | replace: "CCF-A", '<span class="zw-nw">CCF-A</span>' | replace: "CCF-B", '<span class="zw-nw">CCF-B</span>' | replace: "CCF-C", '<span class="zw-nw">CCF-C</span>' | replace: "Co-I", '<span class="zw-nw">Co-I</span>' }}</div>
           </a>
         </div>
       {%- endfor -%}
@@ -50,12 +41,9 @@
 
   <div class="zw-flow">
   <section class="zw-sec zw-two">
-    <div class="zw-bio zw-o1" id="contact">
+    <div class="zw-bio zw-o1">
       <h2 class="zw-h2">{{ U.h_about }}</h2>
       {{ c.bio | markdownify }}
-      <p class="zw-contact">
-        <span>{{ U.contact_oxford }} {% include zw_email.liquid user="zijia.wang" host="sbs.ox.ac.uk" %}</span>
-      </p>
     </div>
     <div class="zw-o3">
       <h2 class="zw-h2">{{ U.h_news }}</h2>

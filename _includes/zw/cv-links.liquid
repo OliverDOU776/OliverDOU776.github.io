@@ -1,0 +1,11 @@
+<nav class="{% if include.compact %}zw-links zw-shortcuts{% else %}zw-downloads zw-noprint{% endif %}" aria-label="{{ U.cv_downloads }}">
+  {%- for variant in site.data.cv.downloads -%}
+    {%- assign label = 'cv_' | append: variant.id -%}
+    <a href="{{ '/assets/pdf/' | append: variant.file | relative_url }}" type="application/pdf" hreflang="en">
+      <span>{{ U[label] }}</span>
+      {% unless include.compact -%}
+        <small>PDF <span aria-hidden="true">↓</span></small>
+      {%- endunless %}
+    </a>
+  {%- endfor -%}
+</nav>

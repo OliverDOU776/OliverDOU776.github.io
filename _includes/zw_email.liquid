@@ -1,1 +1,2 @@
-<a class="zw-mail" href="#" data-u="{{ include.user }}" data-h="{{ include.host }}">{{ include.user }} [at] {{ include.host }}</a>
+{%- assign address = site.data.socials.email | split: '@' -%}
+<a class="zw-mail" href="#" data-u="{{ address.first }}" data-h="{{ address.last }}">{{ address.first }} [at] {{ address.last }}</a>
