@@ -100,6 +100,7 @@ h3 > span:first-child {
   min-width: 0;
 }
 h3 > span:last-child {
+  font-weight: normal;
   white-space: nowrap;
 }
 .entry + .entry {
@@ -146,8 +147,7 @@ a.link {
   text-decoration-thickness: 0.4pt;
   text-underline-offset: 1pt;
 }
-b,
-strong {
+.publications .a b {
   font-weight: 700;
 }
 p,
@@ -164,7 +164,6 @@ li {
 }
 .publications li::marker {
   font-size: 9.8pt;
-  font-weight: bold;
 }
 .publications li {
   text-wrap: balance;
@@ -182,7 +181,6 @@ li {
   white-space: nowrap;
 }
 .publications .venue {
-  font-weight: bold;
   white-space: nowrap;
 }
 .publications a {
@@ -206,7 +204,6 @@ sup {
   align-items: baseline;
 }
 .patents .id {
-  font-weight: bold;
   min-width: 72pt;
 }
 .patents .granted {

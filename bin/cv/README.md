@@ -32,7 +32,7 @@ CV_PHONE="$CV_PHONE" python3 bin/cv/build.py _site --application --output ../pri
 unset CV_PHONE
 ```
 
-To include another degree in the application copies, pass `--extra-education /path/to/education.yml` alongside `--application`. Keep the YAML file outside the repository and the built site. Set `school`, `degree`, `dates`, `summary` and `details` as plain text. The full CV uses the summary. Both short CVs use the details, which support `**bold**` emphasis.
+To include another degree in the application copies, pass `--extra-education /path/to/education.yml` alongside `--application`. Keep the YAML file outside the repository and the built site. Set `school`, `degree`, `dates`, `summary` and `details` as plain text. The full CV uses the summary. Both short CVs use the details. Reserve bold type for names and headings. Keep the body text, dates and results in regular weight.
 
 With this option the renderer writes all three application copies. Only the short versions carry the telephone number. Use `--short` to skip the full CV. Public builds reject the extra file.
 

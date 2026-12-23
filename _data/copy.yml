@@ -183,7 +183,7 @@
   "patents.lede": "Named inventor on 76 granted US patents and 141 additional published US applications assigned to Dell or EMC (Google Patents, 4 December 2026).",
   "eu.lede": "I served as a co-investigator (Co-I) for Dell. I worked with academic and industry partners on proposals, consortia and research across 11 funded Horizon projects that began in 2021–2026. SERENA began before I joined Dell.",
   "role.synced": [
-   "Wrote articles in Chinese on [game theory and multi-agent RL](https://cloud.tencent.com/developer/article/1530214), [topic model evaluation](https://cloud.tencent.com/developer/article/1590453), [protein folding](https://cloud.tencent.com/developer/article/1558623) and [applications of word2vec](https://cloud.tencent.com/developer/article/1665924)."
+   "Wrote [*From word2vec to GPT-3*](https://cloud.tencent.com/developer/article/1731421), later featured in Synced’s [ChatGPT reading guide](https://cloud.tencent.com/developer/article/2222718).  \nAlso covered [game theory and multi-agent RL](https://cloud.tencent.com/developer/article/1530214), [topic models](https://cloud.tencent.com/developer/article/1590453), [protein folding](https://cloud.tencent.com/developer/article/1558623) and [word2vec](https://cloud.tencent.com/developer/article/1665924)."
   ],
   "role.msc": [
    "Graduated with 77% overall. Studied machine learning, reinforcement learning and probabilistic reasoning. For ROAD2H, I combined Bayesian networks with logic to reason from clinical data and expert knowledge."

@@ -183,7 +183,7 @@
   "patents.lede": "作为发明人，参与已授权美国专利 76 项，另有 141 项美国专利申请已公开。权属人为戴尔或 EMC，统计依据为 2026 年 12 月 4 日的 Google Patents 记录。",
   "eu.lede": "我担任戴尔团队的共同研究者（Co-I），与高校和企业伙伴共同组建联盟、撰写申请书并开展研究。我参与的 11 个 Horizon 项目于 2021 至 2026 年间启动。另列的 SERENA 项目在我加入戴尔前已启动。",
   "role.synced": [
-   "撰写技术综述，介绍[博弈论与多智能体强化学习](https://cloud.tencent.com/developer/article/1530214)、[主题模型评估](https://cloud.tencent.com/developer/article/1590453)、[蛋白质折叠预测](https://cloud.tencent.com/developer/article/1558623)和 [word2vec 的跨领域应用](https://cloud.tencent.com/developer/article/1665924)。"
+   "撰写[《从word2vec开始，说下GPT庞大的家族系谱》](https://cloud.tencent.com/developer/article/1731421)，从词向量和注意力机制讲到 Transformer 与 GPT-3。机器之心随后在 [ChatGPT 专题](https://cloud.tencent.com/developer/article/2222718)中推荐了这篇文章。  \n其他文章涉及[博弈论与多智能体强化学习](https://cloud.tencent.com/developer/article/1530214)、[主题模型评估](https://cloud.tencent.com/developer/article/1590453)、[蛋白质折叠预测](https://cloud.tencent.com/developer/article/1558623)和 [word2vec 的跨领域应用](https://cloud.tencent.com/developer/article/1665924)。"
   ],
   "role.msc": [
    "均分 77%。系统学习机器学习、强化学习和概率推理。在 ROAD2H 项目中，结合贝叶斯网络与逻辑推理，整合临床数据和专家知识。"
