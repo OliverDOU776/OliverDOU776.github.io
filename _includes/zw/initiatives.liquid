@@ -36,6 +36,9 @@
       {%- assign eus = site.data.eu_projects | sort: "year" -%}<span>{{ U.eu_sum | replace: "%Y1%", eus.first.year | replace: "%Y2%", eus.last.year }}</span>
     </div>
     <p class="zw-lede">{{ ci.eu }}</p>
+    <ul class="zw-list zw-eu-work">
+      {%- for item in C.cv['eu.examples'] -%}<li>{{ item }}</li>{%- endfor -%}
+    </ul>
     <div class="zw-scroll" tabindex="0" role="region" aria-label="{{ U.aria_eu_table }}">
       <table class="zw-mx zw-stackable">
         <thead><tr><th>{{ U.th_project }}</th><th>{{ U.th_programme }}</th><th>{{ U.th_aim }}</th></tr></thead>

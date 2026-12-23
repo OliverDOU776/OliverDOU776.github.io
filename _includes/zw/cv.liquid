@@ -1,39 +1,40 @@
 {%- include zw/ctx.liquid -%}
 {%- assign c = C.cv -%}
 <div class="zw-wrap zw-cv">
+  <nav class="zw-downloads zw-noprint" aria-label="{{ U.cv_downloads }}">
+    {%- for variant in site.data.cv.downloads -%}
+      {%- assign label = 'cv_' | append: variant.id -%}
+      {%- assign description = label | append: '_detail' -%}
+      <a href="{{ '/assets/pdf/' | append: variant.file | relative_url }}" type="application/pdf" hreflang="en">
+        <strong>{{ U[label] }}</strong>
+        <span>{{ U[description] }}</span>
+        <small>{{ U.cv_pdf }} · {{ variant.pages }} {{ U.cv_pages }} <span aria-hidden="true">↓</span></small>
+      </a>
+    {%- endfor -%}
+  </nav>
   <div class="zw-cv-top">
     <div>
-      <p class="zw-cv-name">{{ U.name }}{% if U.name_alt %} <span lang="en">{{ U.name_alt }}</span>{% endif %}</p>
+      <p class="zw-cv-name">{{ U.name }}{% if U.name_alt != "" %} <span lang="en">{{ U.name_alt }}</span>{% endif %}</p>
       <p class="zw-role"><span class="zw-k">{{ U.role_title }}</span><br />{{ U.role_org }}<br />{{ U.role_phd }}</p>
     </div>
     <ul class="zw-cv-contact">
       <li>{% include zw_email.liquid user="zijia.wang" host="sbs.ox.ac.uk" %}</li>
       <li><a href="{{ site.url }}{{ B }}/">{{ site.url | remove: "https://" }}</a></li>
-      <li><a href="https://github.com/{{ site.data.socials.github_username }}">github.com/{{ site.data.socials.github_username }}</a></li>
-      <li><a href="https://orcid.org/{{ site.data.socials.orcid_id }}">ORCID {{ site.data.socials.orcid_id }}</a></li>
-      <li class="zw-noprint"><a class="zw-cv-pdf" href="{{ '/assets/pdf/zijia-wang-cv.pdf' | relative_url }}">{{ U.cv_pdf }}</a></li>
     </ul>
   </div>
 
   <nav class="zw-jump zw-noprint" aria-label="{{ U.aria_on_this_page }}">
-    <a href="#experience">{{ U.cv_experience }}</a><a href="#education">{{ U.cv_education }}</a><a href="#publications">{{ U.cv_publications }}</a><a href="#patents">{{ U.h_patents }}</a><a href="#eu">{{ U.h_eu }}</a><a href="#teaching">{{ U.cv_teaching }}</a>
+    <a href="#education">{{ U.cv_education }}</a><a href="#experience">{{ U.cv_experience }}</a><a href="#contributions">{{ U.cv_areas }}</a><a href="#publications">{{ U.cv_publications }}</a><a href="#eu">{{ U.h_eu }}</a><a href="#teaching">{{ U.cv_teaching }}</a><a href="#patents">{{ U.h_patents }}</a>
   </nav>
 
   <section class="zw-cv-s" id="profile">
     <h2>{{ U.cv_profile }}</h2>
     <div>
       {{ c.summary | markdownify }}
-      <h3>{{ U.cv_areas }}</h3>
-      <ul class="zw-list">
-        {%- for a in c.areas -%}
-          {%- assign p = a | replace: "：", ": " | split: ": " -%}
-          <li><span class="zw-k">{{ p[0] }}</span>{% if zl == "zh-CN" %}：{% else %}: {% endif %}{{ p[1] | markdownify | remove: "<p>" | remove: "</p>" | strip }}</li>
-        {%- endfor -%}
-      </ul>
     </div>
   </section>
 
-  {%- assign kinds = "job,study" | split: "," -%}
+  {%- assign kinds = "study,job" | split: "," -%}
   {%- for k in kinds -%}
   <section class="zw-cv-s" id="{% if k == 'job' %}experience{% else %}education{% endif %}">
     <h2>{% if k == "job" %}{{ U.cv_experience }}{% else %}{{ U.cv_education }}{% endif %}</h2>
@@ -41,7 +42,7 @@
       {%- assign rs = U.roles | where: "kind", k -%}
       {%- for r in rs -%}
         {%- assign rk = "role." | append: r.id -%}
-        <div class="zw-cv-e">
+        <div class="zw-cv-e" data-role="{{ r.id }}">
           <span class="d">{{ r.when }}</span>
           <div>
             <p class="h"><span class="zw-k">{{ r.title }}</span>{{ r.org }}</p>
@@ -54,6 +55,16 @@
     </div>
   </section>
   {%- endfor -%}
+
+  <section class="zw-cv-s" id="contributions">
+    <h2>{{ U.cv_areas }}</h2>
+    <div>
+      {%- for a in c.areas -%}
+        <h3>{{ a[0] }}</h3>
+        <p>{{ a[1] }}</p>
+      {%- endfor -%}
+    </div>
+  </section>
 
   <section class="zw-cv-s" id="publications">
     <h2>{{ U.cv_publications }}</h2>
@@ -70,6 +81,40 @@
       <h3>{{ U.cv_preprint }}</h3>
       <div class="zw-refs p">{% bibliography --group_by none --template cvbib --query @*[pubtype=preprint] %}</div>
     </div>
+  </section>
+
+  <section class="zw-cv-s" id="eu">
+    <h2>{{ U.h_eu }}</h2>
+    <div>
+      <p>{{ c['eu.lede'] }}</p>
+      <ul class="zw-list">
+        {%- for example in c['eu.examples'] -%}<li>{{ example }}</li>{%- endfor -%}
+      </ul>
+      <table class="zw-mx zw-stackable">
+        <thead><tr><th>{{ U.th_project }}</th><th>{{ U.th_period }}</th><th>{{ U.th_programme }}</th><th>{{ U.th_aim }}</th></tr></thead>
+        <tbody>
+          {%- for e in site.data.eu_projects -%}
+            {%- assign s = e.start | append: "-01" -%}{%- assign t = e.end | append: "-01" -%}
+            {%- if zl == "zh-CN" -%}{%- assign eaim = e.aim_zh | default: e.aim -%}{%- assign eprog = e.programme_zh | default: e.programme -%}{%- assign df = "%Y.%m" -%}{%- else -%}{%- assign eaim = e.aim -%}{%- assign eprog = e.programme -%}{%- assign df = "%b %Y" -%}{%- endif -%}
+            <tr><td><a href="{{ e.url }}">{{ e.name }}</a></td><td class="n">{{ s | date: df }} – {{ t | date: df }}</td><td>{{ eprog }}</td><td>{{ eaim }}</td></tr>
+          {%- endfor -%}
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="zw-cv-s" id="teaching">
+    <h2>{{ U.cv_teaching }}</h2>
+    <div><ul class="zw-list">{%- for t in U.teaching -%}<li>{{ t }}</li>{%- endfor -%}</ul></div>
+  </section>
+
+  <section class="zw-cv-s" id="service">
+    <h2>{{ U.h_service }}</h2>
+    <div><ul class="zw-list"><li>{{ U.service_reviewer }}</li></ul></div>
+  </section>
+  <section class="zw-cv-s" id="code">
+    <h2>{{ U.cv_other }}</h2>
+    <div><ul class="zw-list">{%- for item in c.opensource -%}<li>{{ item | markdownify | remove: "<p>" | remove: "</p>" | strip }}</li>{%- endfor -%}</ul></div>
   </section>
 
   <section class="zw-cv-s" id="patents">
@@ -89,36 +134,9 @@
     </div>
   </section>
 
-  <section class="zw-cv-s" id="eu">
-    <h2>{{ U.h_eu }}</h2>
-    <div>
-      <p>{{ c['eu.lede'] }}</p>
-      <table class="zw-mx zw-stackable">
-        <thead><tr><th>{{ U.th_project }}</th><th>{{ U.th_period }}</th><th>{{ U.th_programme }}</th><th>{{ U.th_aim }}</th></tr></thead>
-        <tbody>
-          {%- for e in site.data.eu_projects -%}
-            {%- assign s = e.start | append: "-01" -%}{%- assign t = e.end | append: "-01" -%}
-            {%- if zl == "zh-CN" -%}{%- assign eaim = e.aim_zh | default: e.aim -%}{%- assign eprog = e.programme_zh | default: e.programme -%}{%- assign df = "%Y.%m" -%}{%- else -%}{%- assign eaim = e.aim -%}{%- assign eprog = e.programme -%}{%- assign df = "%b %Y" -%}{%- endif -%}
-            <tr><td><a href="{{ e.url }}">{{ e.name }}</a></td><td class="n">{{ s | date: df }} – {{ t | date: df }}</td><td>{{ eprog }}</td><td>{{ eaim }}</td></tr>
-          {%- endfor -%}
-        </tbody>
-      </table>
-    </div>
-  </section>
-
-  <section class="zw-cv-s" id="teaching">
-    <h2>{{ U.cv_teaching }}</h2>
-    <div><ul class="zw-list">{%- for t in U.teaching -%}<li>{{ t }}</li>{%- endfor -%}</ul></div>
-  </section>
-
   <section class="zw-cv-s" id="awards">
     <h2>{{ U.cv_awards }}</h2>
     <div><ul class="zw-list"><li>{{ C.experience.awards }}</li>{%- for d in c.demos -%}<li>{{ d }}</li>{%- endfor -%}</ul></div>
-  </section>
-
-  <section class="zw-cv-s" id="service">
-    <h2>{{ U.h_service }}</h2>
-    <div><ul class="zw-list"><li>{{ U.service_reviewer }}</li></ul></div>
   </section>
 </div>
 <script src="{{ '/assets/js/zw.js' | relative_url }}" defer></script>

@@ -7,12 +7,12 @@ first_name: Zijia
 middle_name:
 last_name: Wang
 contact_note: >
-  Oxford or Imperial email works best for research collaboration; Dell email for industry topics.
+  Please contact me at my University of Oxford email address.
 description: > # the ">" symbol means to ignore newlines until "footer_text:"
-  Zijia Wang, Principal Engineering Technologist (AI Research) at Dell Technologies and PhD candidate at Oxford and Imperial, researching 3D perception, causal modelling and LLM agent security.
+  Zijia Wang studies LLM evaluation, agent learning and uncertainty in wearable sensing at Dell Technologies, the University of Oxford and Imperial College London.
 footer_text: >
   Built with Jekyll and al-folio.
-keywords: Zijia Wang, AI research, agent security, data-efficient learning, 3D vision, patents, Horizon Europe
+keywords: Zijia Wang, LLM post-training, agent evaluation, reinforcement learning, multimodal AI, wearable sensing, Horizon Europe
 lang: en # the language of your site (for example: en, fr, cn, ru, etc.)
 icon: ◆ # the emoji used as the favicon (alternatively, provide image name in /assets/img/)
 apple_touch_icon: # image name in /assets/img/ (or a rooted path / absolute URL) used for iOS home-screen bookmarks; needs a real 180x180 PNG, since Safari ignores the emoji favicon above. Left empty, iOS falls back to a screenshot of the page.

@@ -1,5 +1,9 @@
 # Structured data for the CV page (_includes/zw/cv.liquid). Papers come from _bibliography/papers.bib, EU projects from eu_projects.yml,
 # roles from ui.yml and prose from copy.yml. Patents: public Google Patents records (export of 2026-12-04), granted (B1/B2) only.
+downloads:
+  - {id: industry, file: zijia-wang-industry.pdf, pages: 2}
+  - {id: academic, file: zijia-wang-academic.pdf, pages: 2}
+  - {id: full, file: zijia-wang-cv.pdf, pages: 5}
 patents:
   - {number: US12754815B2, granted: "2026-10-06", title: "Managing Operation of Data Processing Systems Using Time-Weighted Telemetry Data", inventors: ["Ashok Narayanan Potti", "Tsehsin Jason Liu", "Zijia Wang", "Dale Wang", "Min Gong"]}
   - {number: US12750216B2, granted: "2026-09-29", title: "Secure Searchable Encryption with Semi-Hidden Access Control", inventors: ["Zijia Wang", "Mustafa AlBado", "Srinath Kappgal"]}

@@ -1,0 +1,311 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Zijia Wang | {{ {'industry':'LLM Post-Training and Agent Evaluation','academic':'Academic CV','full':'Curriculum Vitae'}[edition] }}</title>
+  <style>{{ css | safe }}</style>
+</head>
+<body class="{{ edition }}">
+{% set c = copy.cv %}
+{% set is_full = edition == 'full' %}
+{% set is_industry = edition == 'industry' %}
+{% set total = pages[edition] %}
+{% set pom = papers.pom2026empirical %}
+{% macro sheet(number, label, extra='') %}
+<article class="sheet page-{{ number }} {{ extra }}">
+  {% if number == 1 %}
+  <header class="identity">
+    <div>
+      <h1>{{ ui.name }}</h1>
+      <p>{{ label }}</p>
+    </div>
+    <address>
+      <a href="mailto:{{ email }}">{{ email }}</a>
+      <a href="{{ url }}/">{{ host }}</a>
+      {% if phone %}<a href="tel:{{ phone | replace(' ', '') }}">{{ phone }}</a>{% endif %}
+    </address>
+  </header>
+  {% else %}
+  <header class="running"><b>{{ ui.name }}</b><span>{{ label }}</span></header>
+  {% endif %}
+  <main>{{ caller() }}</main>
+  <footer><a href="{{ url }}/">{{ host }}</a><span>{{ number }} / {{ total }}</span></footer>
+</article>
+{% endmacro %}
+
+{% macro heading(title, right='') %}
+<h2>{{ title }}{% if right %}<small>{{ right }}</small>{% endif %}</h2>
+{% endmacro %}
+
+{% macro entry(title, date='', detail='') %}
+<div class="entry">
+  <h3><span>{{ title | safe }}</span><time>{{ date }}</time></h3>
+  {% if detail %}<p>{{ detail | safe }}</p>{% endif %}
+  {% if caller is defined %}{{ caller() }}{% endif %}
+</div>
+{% endmacro %}
+
+{% macro education(detailed=false) %}
+<section class="education">
+  {{ heading('Education') }}
+  {% if detailed %}
+  {% for k in ['phd','msc','bsc'] %}
+    {% set role = roles[k] %}
+    {{ entry(role.title ~ role.org, role.when | replace(' – ', '–') | replace('present','Present'), c['role.' ~ k][0]) }}
+  {% endfor %}
+  {% else %}
+  {{ entry('University of Oxford &amp; Imperial College London', '2024–Present',
+    'PhD candidate · Machine learning for wearable sensing and glucose dynamics' if is_industry else 'PhD candidate · Uncertainty in wearable glucose monitoring and physiological modelling') }}
+  {{ entry('Imperial College London','2018–2019','MSc in Artificial Intelligence · Distinction (77%)') }}
+  {{ entry('Hunan University','2014–2018','BSc in Electronic Information Engineering · Principal Scholarship') }}
+  {% endif %}
+</section>
+{% endmacro %}
+
+{% macro short_industry() %}
+{% call sheet(1, 'LLM post-training & agent evaluation') %}
+  {{ education() }}
+  <section class="research">
+    {{ heading('Selected research', 'AAAI 2027 · 2 first-author and 2 co-first-author papers') }}
+    {% call entry('Auditing feedback from LLM judges','AAAI 2027 · First author') %}
+      <p>Compared LLM verdicts with execution outcomes on held-out tasks. Across 1,131 agent traces scored by all five judges, one judge chosen in advance beat the majority by <b>9.9 percentage points</b> in balanced accuracy (74.0% vs 64.1%). The gap was 0.7 points with an open-weight panel.</p>
+      <p>Proved that votes alone cannot identify the more accurate rule. Small labelled audits improved accuracy on average but sometimes selected a worse judge. <a href="{{ papers.wang2027majority.url }}">Paper</a></p>
+    {% endcall %}
+    {% call entry('Reinforcement learning and agent orchestration','ICLR 2027 · Co-author') %}
+      <p><b>Prior Locking in RLVR.</b> We studied why reinforcement learning with verifiable rewards favours familiar solutions and reweighted responses to encourage a wider range of correct answers.</p>
+      <p><b>EvoSteer.</b> We used <b>LoRA</b> to train a Qwen3.5-9B model to revise multi-agent workflows as tasks unfold. We used a fixed reference policy to assign credit to each action. Tests covered <b>12 datasets</b> spanning reasoning, coding and interactive tasks. <a href="{{ papers.zhang2027evosteer.links.Code }}">Code</a></p>
+    {% endcall %}
+    {% call entry('Counterfactual reasoning in vision–language models','AAAI 2027 · Co-first author') %}
+      <p>Co-developed <a href="{{ papers.yang2027influencefield.url }}">InfluenceField</a> to predict how local changes propagate through a scene. Adding the model to Qwen3-VL-8B raised CausalVQA accuracy from <b>54.3% to 67.4%</b>.</p>
+    {% endcall %}
+  </section>
+  <section>
+    {{ heading('Experience') }}
+    {% call entry('Dell Technologies · Office of the CTO', '2019–Present') %}
+      <p class="job">Current role · Principal Engineering Technologist (AI Research)</p>
+      <ul>
+        <li>Built multimodal search and tool-calling workflows for multi-agent assistants adopted by Dell sales and service teams. Tested how agents pass context between steps and use retrieved evidence.</li>
+        <li>Evaluate how tool calls and context length affect task completion, latency and inference cost.</li>
+        <li>Named inventor on <a href="{{ url }}/cv/#patents">76 granted US patents</a>. Contributed to EU Horizon research projects.</li>
+      </ul>
+    {% endcall %}
+  </section>
+  <section>
+    {{ heading('Engineering & open source') }}
+    <p><b>Python, PyTorch, C++, TensorFlow, Linux, Docker.</b> Updated kernel functions, added unit tests and wrote tutorials for the <a href="https://github.com/tensorlayer/TensorLayer">TensorLayer 2.0</a> migration.</p>
+    <p>{{ copy.experience.awards }}</p>
+  </section>
+{% endcall %}
+{% endmacro %}
+
+{% macro short_academic() %}
+{% call sheet(1, 'Machine learning · Agent evaluation & wearable sensing') %}
+  {{ education() }}
+  <section class="research">
+    {{ heading('Research programme', 'AAAI 2027 · 2 first-author and 2 co-first-author papers') }}
+    <p class="focus">How can we make reliable decisions from imperfect feedback?</p>
+    <p>I study how much labelled evidence we need to trust an AI evaluator and how to communicate uncertainty to people making decisions with AI.</p>
+    <ul>
+      <li><b>Agent evaluation.</b> We proved that votes alone cannot tell us whether to use one judge or a majority. On an independent benchmark, a judge chosen in advance outperformed a five-model majority by 9.9 percentage points in balanced accuracy. The gap was 0.7 points for an open-weight panel.</li>
+      <li><b>Human–AI decisions.</b> We developed <a href="{{ papers.wang2026reliance.links.Code }}">Reliance Calibration Error</a> to test whether the confidence people see reflects the accuracy of their final decisions with AI assistance.</li>
+      <li><b>Doctoral research.</b> I use conformal inference to quantify uncertainty in sparse glucose measurements. I also derive bounds on the number of readings in a given range when sensors drift.</li>
+    </ul>
+  </section>
+  <section>
+    {{ heading('Research appointment & funding') }}
+    {{ entry('Dell Technologies · Office of the CTO', '2019–Present', 'Principal Engineering Technologist (AI Research) · Named inventor on 76 granted US patents.') }}
+    {% call entry('Horizon 2020 and Horizon Europe', 'Co-investigator (Co-I)') %}
+      <p>I contributed to proposals, consortium organisation and research across <a href="{{ url }}/initiatives/#eu">11 funded projects</a> that began in 2021–2026, serving as Co-I for Dell on most of them.</p>
+      <p>My contributions included 3D reconstruction and multimodal avatars for <a href="{{ eu.CLEVER }}">CLEVER</a> and sensor fusion for autonomous driving in <a href="{{ eu.NEARDATA }}">NEARDATA</a>.</p>
+    {% endcall %}
+  </section>
+  <section>
+    {{ heading('Teaching & academic service') }}
+    <p><b>University of Oxford.</b> Taught at the Human–AI workshop (July 2025) and gave an industry lecture on agentic systems (November 2025).</p>
+    <p><b>Course development.</b> Designed practical AI coursework, contributed a textbook section on vision and reinforcement learning for autonomous driving, and gave guest lectures at Tsinghua, Fudan and Shanghai Jiao Tong universities.</p>
+    <p><b>Reviewer</b> · AAAI, ICLR and The Web Conference (WWW).</p>
+  </section>
+{% endcall %}
+{% endmacro %}
+
+{% macro papers_list(items, observations=false) %}
+<ol class="papers">
+{% for p in items %}
+  <li>
+    <div class="citation">
+      {% if p.kind in ['journal','conference','workshop'] %}
+        <span class="venue">{{ p.venue if p.kind != "journal" else 'ACM Transactions on Social Computing' }} {{ p.year }}</span>
+      {% endif %}
+      {% if p.url %}<a class="paperlink" href="{{ p.url }}">{{ p.title }}</a>{% else %}<strong>{{ p.title }}</strong>{% endif %}
+    </div>
+    {% if p.authors %}
+    <div class="byline">
+      {{ p.authors | safe }}
+      {% if not is_full %}
+        {% for label, href in p.links.items() %}
+          {% if label != 'arXiv' or 'DOI' not in p.links %}<a class="resource" href="{{ href }}">{{ label }}</a>{% endif %}
+        {% endfor %}
+      {% endif %}
+    </div>
+    {% endif %}
+    {% if observations and p.key in observations %}<p class="finding">{{ observations[p.key] }}</p>{% endif %}
+    {% if p.kind == 'review' or p.kind == 'preprint' or p.kind == 'workshop' %}<p class="source">{{ p.citation }}</p>{% endif %}
+  </li>
+{% endfor %}
+</ol>
+{% endmacro %}
+
+{% macro publication_page() %}
+{% call sheet(2, 'Research record', 'selected') %}
+  <section>
+    {{ heading('Selected publications', '6 CCF-A · 2 CCF-B · 1 ACM Transactions article') }}
+    <div class="legend">
+      <p>All six AAAI and ICLR 2027 papers are accepted and forthcoming. An asterisk (*) marks equal contributions.</p>
+    </div>
+    {{ papers_list(industry_papers if is_industry else selected) }}
+  </section>
+  <section class="revision">
+    {{ heading('Manuscript in revision') }}
+    <p><strong>{{ pom.title }}</strong></p>
+    <p class="source">{{ pom.citation }}</p>
+  </section>
+  <section class="links">
+    {% if is_industry %}
+      {{ heading('Open-source projects') }}
+      <p><a href="{{ papers.zhang2027evosteer.links.Code }}">EvoSteer</a> · Training and evaluation code for agent orchestration. Tests include held-out samples from SWE-bench Verified and WebShop.</p>
+      <p><a href="{{ papers.wang2026reliance.links.Code }}">Calibrated Reliance</a> · Python package for comparing confidence displays against human–AI team accuracy, with reference outputs and regression tests.</p>
+    {% else %}
+      {{ heading('Open research') }}
+      <p><a href="{{ papers.wang2026reliance.links.Code }}">Human–AI decision making</a> · Python implementation of Reliance Calibration Error and an offline comparison of policies for displaying model confidence.</p>
+      <p><a href="{{ papers.wang2025hybridode.links.Code }}">Glucose dynamics</a> · PyTorch model combining physiological differential equations with a neural network that learns residual glucose dynamics after meals.</p>
+    {% endif %}
+  </section>
+{% endcall %}
+{% endmacro %}
+
+{% macro long_cv() %}
+{% call sheet(1, 'Curriculum vitae · AI research') %}
+  <section>
+    {{ heading('Research profile') }}
+    <p>{{ c.summary }}</p>
+  </section>
+  {{ education(true) }}
+  <section>
+    {{ heading('Experience') }}
+    {% for k in ['principal','senior','engineer','synced'] %}
+      {% set r = roles[k] %}
+      {% call entry(r.title ~ r.org, r.when | replace(' – ', '–') | replace('present','Present')) %}
+        <ul>{% for line in c['role.' ~ k] %}<li>{{ line | replace('*','') }}</li>{% endfor %}</ul>
+      {% endcall %}
+    {% endfor %}
+  </section>
+{% endcall %}
+
+{% call sheet(2, 'Research contributions', 'selected') %}
+  <section>
+    {{ heading('Selected publications','6 CCF-A · 2 CCF-B · 1 ACM Transactions article') }}
+    <div class="legend">
+      <p>AAAI 2027 accepted two first-author and two co-first-author papers. ICLR 2027 accepted two papers I co-authored. All six are forthcoming. An asterisk (*) marks equal contributions.</p>
+    </div>
+    {% set findings = {
+         'wang2027majority':c.areas[0][1],
+         'wang2027etiology':'We found that language models gave too little weight to local disease patterns when explaining likely causes of illness.',
+         'liao2027audio':'We found that an audio adapter could retain useful behaviour on routine examples yet change an agent’s actions under specific inputs.',
+         'yang2027influencefield':c.areas[2][1],
+         'wang2027priorlocking':'We studied why reinforcement learning with verifiable rewards can favour familiar correct answers and developed a correction to increase the range of solutions explored.',
+         'zhang2027evosteer':'We trained a Qwen3.5-9B model with LoRA to adjust agent workflows during execution. We assigned credit to individual actions and evaluated the method on 12 datasets.',
+         'wang2026reliance':c.areas[3][1],
+         'wang2026aegis':'We adapted conformal inference to account for changing event risk when glucose measurements are sparse.',
+         'wang2024stylemamba':'We used a state space model to transfer a visual style described in text while preserving the content of the original image.'
+       } %}
+    {{ papers_list(selected, findings) }}
+  </section>
+{% endcall %}
+
+{% call sheet(3, 'Additional publications and manuscripts', 'additional') %}
+  <section>
+    {{ heading('Additional conference papers') }}
+    {{ papers_list(earlier) }}
+  </section>
+  <section>
+    {{ heading('Workshop papers') }}
+    {{ papers_list(workshops) }}
+  </section>
+  <section>
+    {{ heading('Preprint') }}
+    {{ papers_list(preprints) }}
+  </section>
+  <section>
+    {{ heading('Manuscripts under review or in revision') }}
+    {{ papers_list(review) }}
+  </section>
+{% endcall %}
+
+{% call sheet(4, 'Research collaborations and teaching', 'funding') %}
+  <section>
+    {{ heading('Funded EU projects') }}
+    <p>{{ c['eu.lede'] }}</p>
+    <ul>{% for item in c['eu.examples'] %}<li>{{ item }}</li>{% endfor %}</ul>
+    <table>
+      <thead><tr><th>Project</th><th>Dates</th><th>Programme</th><th>Research focus</th></tr></thead>
+      <tbody>
+        {% for p in projects %}
+        <tr>
+          <td><a href="{{ p.url }}">{{ p.name }}</a></td>
+          <td>{{ p.start | replace('-','.') }}–{{ p.end | replace('-','.') }}</td>
+          <td>{{ p.programme }}</td>
+          <td>{{ p.aim }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+    <p class="source">{{ copy.initiatives['eu.note'] }}</p>
+  </section>
+  <section>
+    {{ heading('Teaching & books') }}
+    <ul>{% for t in ui.teaching %}<li>{{ t }}</li>{% endfor %}</ul>
+  </section>
+  <section>
+    {{ heading('Academic service') }}
+    <p>{{ ui.service_reviewer }}.</p>
+  </section>
+{% endcall %}
+
+{% call sheet(5, 'Patents and engineering', 'patent-page') %}
+  <section>
+    {{ heading('Selected granted US patents') }}
+    <p>{{ c['patents.lede'] }} <a href="https://patents.google.com/?inventor=Zijia+Wang">Google Patents</a></p>
+    <ol class="patents">
+    {% for p in patents %}
+      <li>
+        <h3><span><a href="https://patents.google.com/patent/{{ p.number }}/en">{{ p.number }}</a> {{ p.title }}</span><time>{{ p.granted[:7] }}</time></h3>
+        <div class="a">
+          {% for author in p.inventors -%}
+          {% if author == ui.name %}<b>{{ author }}</b>{% else %}{{ author }}{% endif %}{% if not loop.last %}, {% endif %}
+          {%- endfor %}
+        </div>
+      </li>
+    {% endfor %}
+    </ol>
+  </section>
+  <section>
+    {{ heading('Engineering & open source') }}
+    <p><b>Tools</b> · Python, PyTorch, TensorFlow, C++, Docker and Linux.</p>
+    <ul>{% for item in code_items %}{{ item | safe }}{% endfor %}</ul>
+  </section>
+  <section>
+    {{ heading('Recognition & public demonstrations') }}
+    <p>{{ copy.experience.awards }}</p>
+    <p>{{ c.demos[0] }}</p>
+  </section>
+{% endcall %}
+{% endmacro %}
+
+{% if is_full %}
+  {{ long_cv() }}
+{% else %}
+  {% if is_industry %}{{ short_industry() }}{% else %}{{ short_academic() }}{% endif %}
+  {{ publication_page() }}
+{% endif %}
+</body>
+</html>

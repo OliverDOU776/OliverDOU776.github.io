@@ -1,0 +1,368 @@
+/* A4 with a live text layer. Always check both the browser boxes and the PDFs. */
+@page {
+  size: A4;
+  margin: 0;
+}
+* {
+  box-sizing: border-box;
+}
+:root {
+  --ink: #152435;
+  --text: #26313e;
+  --secondary: #445465;
+  --highlight: #095869;
+  --rule: #c7d2d7;
+  --title: "Lato", Arial, sans-serif;
+}
+body {
+  margin: 0;
+  font:
+    11pt/1.38 "Lato",
+    Arial,
+    sans-serif;
+  font-variant-ligatures: none;
+  color: var(--text);
+  print-color-adjust: exact;
+}
+.academic,
+.full {
+  --title: "Noto Serif Display", "Noto Serif", "Liberation Serif", serif;
+  --highlight: #244774;
+}
+.sheet {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  width: 210mm;
+  height: 296.9mm;
+  padding: 14mm 16mm 9mm;
+  break-after: page;
+  page-break-after: always;
+}
+.sheet:last-child {
+  break-after: auto;
+  page-break-after: auto;
+}
+header,
+footer,
+.entry h3,
+.patents h3,
+h2 {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 8pt;
+}
+header {
+  align-items: center;
+  border-bottom: 1.6pt solid var(--ink);
+  padding-bottom: 9pt;
+  color: var(--ink);
+  margin-bottom: 12pt;
+}
+h1,
+h2,
+h3,
+p,
+ol,
+ul,
+address {
+  margin: 0;
+  padding: 0;
+}
+h1 {
+  font: bold 31pt/1.05 var(--title);
+  letter-spacing: -0.8pt;
+}
+.identity p {
+  font-weight: 600;
+  font-size: 11pt;
+  margin-top: 5pt;
+  color: var(--highlight);
+}
+address {
+  font-style: normal;
+  font-size: 9.5pt;
+  text-align: right;
+  line-height: 1.52;
+}
+address a {
+  display: block;
+}
+a {
+  color: var(--highlight);
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-thickness: 0.45pt;
+  text-underline-offset: 1.5pt;
+}
+address a,
+footer a,
+a.paperlink {
+  text-decoration: none;
+}
+address a,
+footer a {
+  font-weight: 500;
+}
+.running {
+  margin-bottom: 11pt;
+  padding-bottom: 7pt;
+}
+.running b {
+  font: bold 16pt/1.1 var(--title);
+}
+.running span,
+footer {
+  color: var(--secondary);
+  font-size: 9pt;
+}
+.running span {
+  font-weight: 500;
+}
+footer {
+  padding-top: 5pt;
+  border-top: 0.5pt solid var(--rule);
+  margin-top: 9pt;
+}
+footer a {
+  color: inherit;
+}
+main {
+  min-width: 0;
+  min-height: 0;
+}
+h2 {
+  color: var(--highlight);
+  font: bold 15pt/1.16 var(--title);
+  margin-bottom: 6pt;
+}
+h2 small {
+  color: var(--secondary);
+  font:
+    500 9pt/1.3 "Lato",
+    Arial,
+    sans-serif;
+}
+h3,
+b,
+strong {
+  color: var(--ink);
+  font-weight: 650;
+}
+h3 {
+  font-size: 11.2pt;
+  line-height: 1.3;
+}
+time {
+  white-space: nowrap;
+  font-size: 9.8pt;
+  font-weight: 500;
+  color: var(--secondary);
+  font-variant-numeric: tabular-nums;
+}
+p + p,
+li + li {
+  margin-top: 3.5pt;
+}
+.entry + .entry {
+  margin-top: 7.5pt;
+}
+.entry p {
+  margin-top: 2pt;
+}
+.entry .job {
+  color: var(--secondary);
+  font-size: 10pt;
+}
+.education .entry + .entry {
+  margin-top: 5pt;
+}
+.education .entry p {
+  margin-top: 0;
+}
+.focus {
+  font-weight: 650;
+  color: var(--ink);
+  font-size: 11.2pt;
+}
+ul {
+  padding-left: 13pt;
+  margin-top: 4pt;
+}
+li {
+  padding-left: 1pt;
+}
+ul li::marker {
+  color: var(--highlight);
+}
+main section + section {
+  border-top: 0.6pt solid var(--rule);
+  margin-top: 11pt;
+  padding-top: 8pt;
+}
+.legend,
+.source {
+  font-size: 9.7pt;
+  line-height: 1.35;
+  color: var(--secondary);
+}
+.legend {
+  margin-bottom: 10pt;
+}
+.venue {
+  color: var(--highlight);
+  margin-right: 4pt;
+  font-weight: 700;
+  font-size: 10.6pt;
+}
+.papers,
+.patents {
+  list-style: none;
+}
+.papers li,
+.patents li {
+  padding: 0;
+}
+.citation,
+.patents h3 {
+  font-size: 11.2pt;
+  line-height: 1.3;
+}
+.citation strong,
+.paperlink {
+  font-weight: 650;
+  color: var(--ink);
+}
+.papers li + li {
+  margin-top: 9pt;
+}
+.a {
+  font-size: 10.3pt;
+  line-height: 1.32;
+  color: var(--secondary);
+  margin-top: 1.6pt;
+}
+sup {
+  line-height: 0;
+}
+.finding {
+  margin-top: 2pt;
+  font-size: 9.9pt;
+  line-height: 1.3;
+}
+.revision .source {
+  margin-top: 2pt;
+}
+.links {
+  font-size: 9.9pt;
+}
+.full .page-1 {
+  font-size: 10.6pt;
+}
+.full .entry span {
+  font-size: 10.6pt;
+}
+.full .selected .papers li + li {
+  margin-top: 7pt;
+}
+.additional .papers li + li {
+  margin-top: 5pt;
+}
+.additional .citation {
+  font-size: 10.5pt;
+}
+.additional .a,
+.additional .source {
+  font-size: 9.7pt;
+}
+.additional h2 {
+  font-size: 13.5pt;
+}
+.additional main section + section {
+  margin-top: 8pt;
+  padding-top: 7pt;
+}
+table {
+  border-collapse: collapse;
+  margin: 10pt 0 7pt;
+  width: 100%;
+  table-layout: fixed;
+  font-size: 9.1pt;
+  line-height: 1.3;
+}
+td,
+th {
+  padding: 3pt 6pt 3pt 0;
+  vertical-align: top;
+  text-align: left;
+  border-bottom: 0.5pt solid var(--rule);
+}
+th {
+  color: var(--ink);
+}
+th:nth-child(1) {
+  width: 15%;
+}
+th:nth-child(2) {
+  width: 18%;
+}
+th:nth-child(3) {
+  width: 27%;
+}
+td:nth-child(2) {
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.patents {
+  margin-top: 10pt;
+}
+.patents li + li {
+  margin-top: 8pt;
+}
+.patents h3 a {
+  font-size: 9.3pt;
+  margin-right: 4pt;
+}
+.patents h3 {
+  font-size: 10.3pt;
+}
+.patent-page section p {
+  font-size: 10pt;
+}
+
+.full .selected .citation {
+  font-size: 10.8pt;
+}
+.full .selected .a {
+  font-size: 9.8pt;
+}
+.full .funding {
+  font-size: 10.3pt;
+}
+:not(.full) > .selected .papers li + li {
+  margin-top: 11pt;
+}
+.a,
+.citation,
+.patents h3 > span,
+p,
+li {
+  text-wrap: pretty;
+}
+.byline {
+  margin-top: 1.6pt;
+  font-size: 9.6pt;
+  line-height: 1.32;
+  text-wrap: pretty;
+}
+.byline .a {
+  display: inline;
+}
+a.resource {
+  font-size: 9.1pt;
+  margin-left: 5pt;
+  white-space: nowrap;
+}
+.patent-page ul {
+  font-size: 10pt;
+}

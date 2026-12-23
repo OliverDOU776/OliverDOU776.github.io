@@ -100,6 +100,13 @@ html[data-theme="dark"] .zw-photo { filter: brightness(0.94); box-shadow: 0 0 0 
 .zw-role { font-size: 17px; color: var(--zw-soft); margin: 0 0 14px; max-width: 58ch; text-wrap: balance; }
 .zw-tag { font-size: 22px; line-height: 1.3; margin: 0 0 16px; max-width: 30ch; text-wrap: balance; }
 .zw-links { display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 15px; }
+.zw-shortcuts { align-items: baseline; margin-top: 15px; }
+.zw-shortcuts span { font-size: 14px; color: var(--zw-mute); }
+.zw-shortcuts a { font-weight: 600; text-decoration: underline; }
+@media (max-width: 480px) {
+  .zw-shortcuts { gap: 4px 16px; }
+  .zw-shortcuts span { flex-basis: 100%; }
+}
 .zw-figs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); border-top: 2px solid var(--zw-ink); }
 html[data-theme="dark"] .zw-figs, html[data-theme="dark"] .zw-hero-l, html[data-theme="dark"] .zw-card { border-top-color: color-mix(in srgb, var(--zw-ink) 60%, var(--zw-bg)); }
 .zw-fig { padding: 14px 16px 14px 0; border-bottom: 1px solid var(--zw-line); }
@@ -133,6 +140,8 @@ html[data-theme="dark"] .zw-figs, html[data-theme="dark"] .zw-hero-l, html[data-
 .zw-dot { position: absolute; top: 4px; width: 22px; height: 22px; margin-left: -11px; border-radius: 50%; background: var(--zw-bg); border: 2px solid var(--zw-ink); font-size: 12px; line-height: 18px; text-align: center; font-weight: 700; font-variant-numeric: tabular-nums; }
 .zw-eu { position: absolute; top: 10px; width: 10px; height: 10px; margin-left: -5px; border-radius: 50%; background: var(--zw-accent); }
 .zw-axis { display: grid; grid-template-columns: 280px minmax(0, 1fr); gap: 16px; margin-top: 4px; }
+/* Leave room for the rightmost publication marker on narrow screens. */
+.zw-track, .zw-years { margin-right: 12px; }
 .zw-years { position: relative; height: 20px; font-size: 13px; color: var(--zw-mute); }
 .zw-years span { position: absolute; transform: translateX(-50%); font-variant-numeric: tabular-nums; }
 .zw-tl-note { font-size: 13px; color: var(--zw-mute); margin-top: 10px; }
@@ -171,6 +180,7 @@ table.zw-mx a:hover { color: var(--zw-accent); }
 
 /* ---- EU summary ---- */
 .zw-eu-sum { display: grid; grid-template-columns: auto 1fr; column-gap: 14px; align-items: baseline; margin: 4px 0 14px; }
+.zw-eu-work { max-width: 75ch; margin-bottom: 20px; }
 .zw-eu-sum b { font-family: var(--zw-display); font-weight: 800; font-size: 46px; color: var(--zw-accent); line-height: 1; }
 
 /* ---- programme entries ---- */
@@ -201,8 +211,9 @@ html[data-theme="dark"] .zw-stack .s3 { color: #ececef; }
 /* ---- publication list ---- */
 .publications h2.bibliography, .publications h2.year { text-align: left !important; color: var(--zw-ink) !important; font-family: var(--zw-display); font-weight: 800; font-size: 24px; border: 0 !important; margin-top: 28px; }
 .publications ol.bibliography li { padding-block: 14px; margin: 0; border-bottom: 1px solid var(--zw-line); }
-.publications ol.bibliography li .row { margin-top: 0; }
-.publications ol.bibliography li .abbr abbr.badge { background: transparent !important; border: 0; width: auto !important; padding: 0; text-align: left; font: 800 17px/1.2 var(--zw-display); color: var(--zw-ink) !important; }
+.publications ol.bibliography li .row { margin-top: 0; margin-inline: 0; }
+.publications ol.bibliography li .row > :is(.abbr, .col-sm-8) { padding-inline: 0; }
+.publications ol.bibliography li .abbr abbr.badge { white-space: normal; max-width: 100%; background: transparent !important; border: 0; width: auto !important; padding: 0; text-align: left; font: 800 17px/1.2 var(--zw-display); color: var(--zw-ink) !important; }
 .publications ol.bibliography li .abbr abbr.badge :is(a, div) { color: var(--zw-ink) !important; text-decoration: none; }
 .publications ol.bibliography li .abbr abbr.badge[style*="6b7280"], .publications ol.bibliography li .abbr abbr.badge[style*="6b7280"] :is(a, div) { color: var(--zw-mute) !important; font-weight: 700; }
 .publications ol.bibliography li .title { font-weight: 600; }
@@ -212,8 +223,8 @@ html[data-theme="dark"] .zw-stack .s3 { color: #ececef; }
 .publications ol.bibliography li .links a.btn { border: 0 !important; padding: 0 14px 0 0; font-size: 13px; font-weight: 600; text-transform: none; color: var(--zw-soft) !important; text-decoration: underline; box-shadow: none; }
 .publications ol.bibliography li .links a.btn:hover { color: var(--zw-accent) !important; }
 @media (min-width: 576px) {
-  .publications ol.bibliography li .row > .abbr { flex: 0 0 96px; max-width: 96px; }
-  .publications ol.bibliography li .row > .col-sm-8 { flex: 1 1 0; max-width: 72ch; }
+  .publications ol.bibliography li .row > .abbr { padding-right: 12px; flex: 0 0 96px; max-width: 96px; }
+  .publications ol.bibliography li .row > .col-sm-8 { flex: 1 1 0; min-width: 0; max-width: 69ch; }
 }
 .zw-proj { font-size: 13px; color: var(--zw-mute); margin: 2px 0; }
 .zw-proj a { color: var(--zw-soft); }
@@ -298,12 +309,51 @@ html:lang(zh-CN) .zw-name { font-weight: 700; line-height: 1.05; }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; transition: none !important; animation: none !important; } }
 
 /* ---- CV (/cv/, /zh/cv/): heading column + entries ---- */
+.zw-downloads {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+  margin-block: 24px 36px;
+  a {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+    border-block: 1px solid var(--zw-line);
+    border-top: 2px solid var(--zw-ink);
+    padding-block: 14px;
+    color: var(--zw-ink);
+    text-decoration: none;
+  }
+  strong { font-family: var(--zw-display); font-size: 24px; line-height: 1.15; }
+  a > span { color: var(--zw-soft); font-size: 15px; line-height: 1.4; }
+  small { margin-top: auto; padding-top: 8px; font-weight: 600; font-size: 14px; color: var(--zw-accent); }
+  a:hover, a:focus-visible { border-top-color: var(--zw-accent); }
+  a:hover strong, a:focus-visible strong { text-decoration: underline; text-underline-offset: 4px; }
+}
+@media (max-width: 690px) {
+  .zw-downloads {
+    grid-template-columns: 1fr;
+    gap: 0;
+    a { display: grid; grid-template-columns: minmax(0, 1fr) auto; border-bottom: none; gap: 6px; }
+    a + a { border-top: 1px solid var(--zw-line); }
+    a:last-child { border-bottom: 1px solid var(--zw-line); }
+    strong { font-size: 21px; }
+    small { grid-area: 1/2; align-self: center; margin-top: 0; padding: 0; font-size: 13px; }
+    a > span { grid-column: 1 / -1; }
+  }
+}
+@media (max-width: 380px) {
+  .zw-downloads a { display: flex; }
+  .zw-downloads small { align-self: flex-start; }
+}
 .zw-cv-top { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 16px 48px; align-items: end; margin-bottom: 18px; }
-.zw-cv-name { display: none; }
+.zw-cv-name { font-family: var(--zw-display); font-weight: 800; font-size: 32px; line-height: 1.1; margin: 0 0 6px; }
+.zw-cv-name span { font-size: 22px; color: var(--zw-soft); }
 .zw-cv-top .zw-role { margin: 0; }
 .zw-cv-contact { list-style: none; margin: 0; padding: 0; font-size: 15px; }
 .zw-cv-contact li { margin: 2px 0; }
-.zw-cv-pdf { font-weight: 600; }
+.zw-cv #eu .zw-list { margin-bottom: 18px; }
 .zw-cv-s { display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: 8px 32px; border-top: 2px solid var(--zw-ink); padding-top: 16px; margin-top: 44px; scroll-margin-top: 80px; }
 html[data-theme="dark"] .zw-cv-s { border-top-color: color-mix(in srgb, var(--zw-ink) 60%, var(--zw-bg)); }
 .zw-cv-s > h2 { font-size: 24px; font-weight: 800; line-height: 1.1; margin: 0; }
@@ -311,7 +361,7 @@ html[data-theme="dark"] .zw-cv-s { border-top-color: color-mix(in srgb, var(--zw
 .zw-cv-s > div > p { max-width: 76ch; margin: 0 0 12px; }
 .zw-cv-s h3 { font-family: var(--zw-text); font-size: 17px; font-weight: 700; letter-spacing: 0; margin: 26px 0 8px; }
 .zw-cv-s .zw-list { max-width: 80ch; font-size: 16px; }
-.zw-cv-e { display: grid; grid-template-columns: 118px minmax(0, 1fr); gap: 4px 16px; padding: 14px 0; border-bottom: 1px solid var(--zw-line); }
+.zw-cv-e { display: grid; grid-template-columns: 128px minmax(0, 1fr); gap: 4px 16px; padding: 14px 0; border-bottom: 1px solid var(--zw-line); }
 .zw-cv-e:first-child { padding-top: 0; }
 .zw-cv-e:last-child { border-bottom: 0; padding-bottom: 0; }
 .zw-cv-e .d { color: var(--zw-mute); font-size: 15px; line-height: 27px; font-variant-numeric: tabular-nums; white-space: nowrap; }
@@ -340,7 +390,7 @@ html[data-theme="dark"] .zw-cv-s { border-top-color: color-mix(in srgb, var(--zw
   .zw-refs ol.bibliography > li, .zw-cv-pat > li { padding-left: 0; }
   .zw-refs ol.bibliography > li::before, .zw-cv-pat > li::before { position: static; display: block; line-height: 20px; }
 }
-/* The downloadable PDF (assets/pdf/zijia-wang-cv.pdf) is this page printed to A4. */
+/* Browser printing. The downloadable editions share the CV data via bin/cv/. */
 @page { size: A4; margin: 15mm 16mm 16mm; }
 @media print {
   body:has(.zw-cv) :is(.navbar, footer, progress, #back-to-top, .post-header, .zw-noprint) { display: none !important; }

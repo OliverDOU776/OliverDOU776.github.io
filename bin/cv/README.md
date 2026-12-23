@@ -1,0 +1,33 @@
+# CV PDFs
+
+The English and Chinese pages share three English files in `assets/pdf/`. The full CV keeps its existing URL. The industry and academic CVs each have two A4 pages. GitHub Pages serves the committed PDFs, so rebuild them after changing the CV, publications or project data.
+
+## Build the public files
+
+From the site root, use the site's Ruby bundle and Python 3.10 or later with Chromium. Install Lato and Noto Serif Display before rendering. You can set `ZW_CHROME` to an existing Chromium executable instead of downloading the Playwright browser.
+
+```sh
+python3 -m venv ../cv-env
+source ../cv-env/bin/activate
+python3 -m pip install jinja2 lxml playwright pypdf pyyaml
+python3 -m playwright install chromium
+JEKYLL_ENV=production bundle exec jekyll build
+python3 bin/cv/build.py _site
+```
+
+The renderer reads the English homepage selection and formatted citations from `_site/cv/index.html`. It also reads the shared roles, projects, patents and contact information from the Jekyll data. Update the audience-specific descriptions and ordering in `cv.html.j2` and `build.py`. Keep download filenames and page counts in `_data/cv.yml`.
+
+The renderer checks the selection, extracted paper titles, page counts, content bounds and PDF contact links before replacing the files. Inspect the rendered PDFs for line breaks, type and spacing. Add `--debug ../cv-proofs` to save HTML and PDF proofs outside the repository. Run Jekyll again to preview the updated copies in `_site`.
+
+## Make private application copies
+
+Public builds ignore `CV_PHONE`. For the two short versions with a telephone contact, set that variable privately and use a separate folder outside the repository and the generated website. In Bash you can enter the number without saving it in the command history.
+
+```bash
+read -rs -p "Telephone number " CV_PHONE
+printf '\n'
+CV_PHONE="$CV_PHONE" python3 bin/cv/build.py _site --application --output ../private-applications
+unset CV_PHONE
+```
+
+Keep private files and any private proofs out of version control. The renderer uses the same filenames in both destinations.

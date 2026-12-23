@@ -16,11 +16,20 @@
       <p class="zw-tag">{{ U.tagline }}</p>
       <p class="zw-links">
         <a href="{{ B | append: '/publications/' | relative_url }}">{{ U.link_publications }}</a>
-        <a href="{{ B | append: '/cv/' | relative_url }}">{{ U.link_cv }}</a>
+        <a href="{{ B | append: '/cv/' | relative_url }}">{{ U.cv_full }}</a>
         <a href="https://github.com/{{ site.data.socials.github_username }}">GitHub</a>
         <a href="https://orcid.org/{{ site.data.socials.orcid_id }}">ORCID</a>
         <a href="#contact">{{ U.link_contact }}</a>
       </p>
+      <div class="zw-links zw-shortcuts">
+        <span>{{ U.cv_short }}</span>
+        {%- for variant in site.data.cv.downloads -%}
+          {%- if variant.pages == 2 -%}
+            {%- assign label = "cv_" | append: variant.id -%}
+            <a href="{{ '/assets/pdf/' | append: variant.file | relative_url }}" type="application/pdf" hreflang="en">{{ U[label] }}</a>
+          {%- endif -%}
+        {%- endfor -%}
+      </div>
     </div>
     <div class="zw-figs">
       {%- assign links = "/publications/|/experience/#patents|/initiatives/#eu|/research/#teaching" | split: "|" -%}
@@ -46,8 +55,6 @@
       {{ c.bio | markdownify }}
       <p class="zw-contact">
         <span>{{ U.contact_oxford }} {% include zw_email.liquid user="zijia.wang" host="sbs.ox.ac.uk" %}</span>
-        <span>{{ U.contact_imperial }} {% include zw_email.liquid user="zijia.wang18" host="ic.ac.uk" %}</span>
-        <span>{{ U.contact_dell }} {% include zw_email.liquid user="zijia.wang" host="dell.com" %}</span>
       </p>
     </div>
     <div class="zw-o3">
@@ -62,7 +69,6 @@
           {%- endif -%}
           <li><time class="d" datetime="{{ n.date | date: '%Y-%m' }}">{{ nlabel }}</time><span>{{ ntext | markdownify | remove: "<p>" | remove: "</p>" | strip }}</span></li>
         {%- endfor -%}
-        <li><span class="d">{{ U.news_service_label }}</span><span>{{ U.news_service }}</span></li>
       </ul>
     </div>
   </section>
@@ -142,12 +148,10 @@
 
   <section class="zw-sec" aria-labelledby="feat-h">
     <h2 id="feat-h">{{ c['featured.title'] }}</h2>
-    <p class="zw-lede">{{ c['featured.lede'] }}</p>
-    {%- assign flinks = "agent-security,threed,genai" | split: "," -%}
     <div class="zw-grid">
       {%- for f in c.featured -%}
         <article class="zw-card zw-feat">
-          <h3><a href="{{ B | append: '/initiatives/' | relative_url }}#{{ flinks[forloop.index0] }}">{{ f.title }}</a></h3>
+          <h3>{{ f.title }}</h3>
           {{ f.body | markdownify }}
           <div class="zw-ev"><span class="zw-label">{{ U.evidence }}</span>{{ f.evidence | markdownify | remove: "<p>" | remove: "</p>" }}</div>
         </article>

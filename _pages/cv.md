@@ -5,6 +5,6 @@ title: CV
 nav: true
 nav_order: 5
 alt: /zh/cv/
-description: "Experience, education, complete publication list, selected patents, funded EU projects, teaching and service."
+description: "Full career and research record, with two-page versions for industry and academia."
 ---
 {% include zw/cv.liquid %}

@@ -1,7 +1,7 @@
 ---
 ---
 {%- comment -%} Compact citation for the CV page (_includes/zw/cv.liquid): every author, own name in bold, * = equal contribution. {%- endcomment -%}
-<div class="zw-cite">
+<div class="zw-cite" data-key="{{ entry.key }}" data-venue="{{ entry.abbr }}" data-year="{{ entry.year }}" data-kind="{{ entry.pubtype }}">
   <div class="t">{{ entry.title }}</div>
   {%- if entry.author_array.size > 0 %}
   <div class="a">
