@@ -60,11 +60,11 @@ def context(build):
     cv = read_data("cv")
     page = html.fromstring((build / "cv/index.html").read_text(encoding="utf-8"))
     papers = bibliography(page)
-    # The industry résumé introduces the same articles in its own words.
+    # Both short editions use the feature, original post and guide in that order.
     (synced,) = page.xpath('//*[@data-role="synced"]//li')
     synced.tag = "span"
     articles = [(content(a), a.get("href")) for a in synced.xpath(".//a[@href]")]
-    if len(articles) < 2:
+    if len(articles) < 3 or not articles[1][1].startswith("https://mp.weixin.qq.com/"):
         raise ValueError("Rebuild the site with the linked Synced articles before rendering PDFs.")
     ui = read_data("ui")["en"]
     site = yaml.safe_load((ROOT / "_config.yml").read_text(encoding="utf-8"))
@@ -87,6 +87,7 @@ def context(build):
         raise ValueError(
             f"Expected 9 selected papers, found {sorted(chosen)}. Review the two-page layouts."
         )
+    selected = [p for k, p in papers.items() if k in chosen]
     projects = read_data("eu_projects")
     files = {edition["id"]: edition["file"] for edition in cv["downloads"]}
     if set(files) != {"academic", "industry", "full"} or len(set(files.values())) != 3:
@@ -109,7 +110,8 @@ def context(build):
         "eu": {p["name"]: p["url"] for p in projects},
         "patents": cv["patents"],
         "papers": papers,
-        "selected": [p for k, p in papers.items() if k in chosen],
+        "selected": selected,
+        "paper_numbers": {p["key"]: i for i, p in enumerate(selected, start=1)},
         "earlier": [p for k, p in papers.items() if k not in chosen and p["kind"] == "conference"],
         "review": [p for p in papers.values() if p["kind"] == "review"],
         "workshops": [p for p in papers.values() if p["kind"] == "workshop"],
@@ -137,8 +139,10 @@ def check_document(pdf, data, edition, phone):
         raise ValueError(f"{edition} has an unexpected telephone contact.")
     if not all(url in uris for _, url in data["synced_articles"]):
         raise ValueError(f"{edition} is missing a Synced article link.")
-    if edition == "industry" and any("arxiv.org/" in uri.lower() for uri in uris):
-        raise ValueError("Remove arXiv links from the industry résumé.")
+    if edition != "full" and any("arxiv.org/" in uri.lower() for uri in uris):
+        raise ValueError(f"Remove arXiv links from the {edition} CV.")
+    if edition != "industry" and any(p["url"] not in uris for p in data["projects"]):
+        raise ValueError(f"Check the Horizon project links in the {edition} CV.")
     extra = data["extra_education"]
     if extra and text.count(extra["school"]) != 1:
         raise ValueError(f"Check the additional education entry in {edition}.")

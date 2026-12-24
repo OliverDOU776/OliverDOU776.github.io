@@ -1,208 +1,214 @@
 # Site copy. Keep the English and Chinese versions in sync.
 {
  "home": {
-  "bio": "When I joined Dell in 2019, I searched service logs for signs of failure. These days I’m just as interested in tasks marked “successful”. An AI assistant can finish the job you gave it and still take an action you never authorised.\n\nAfter working on perception for autonomous driving and on multimodal search, I helped build the AI assistants that Dell’s sales and service teams use. I now lead the technical work of a small team studying agent security and inference costs. With collaborators, I study [how agents revise their plans](#zhang2027evosteer) and [how to judge their work](#wang2027majority). In one test of whether judges could spot unauthorised actions, a single model chosen in advance beat a five-model majority by 9.9 percentage points in balanced accuracy.\n\nMy PhD at Oxford and Imperial asks when a wearable device should stimulate the vagus nerve through the ear. I use glucose forecasts and cardiac signals to guide that decision. Blood glucose can fall on its own after a meal. If it falls just after stimulation, how can we tell whether the device helped?",
+  "bio": "I built an agent at Dell that can shop for a laptop on a buyer’s budget. It compares live offers from several merchants and places an order in a sandbox. In one test, we made a price in cents appear as dollars. The system stopped the order. If we had scored the agent on completed purchases alone, we would have penalised the right decision.\n\nI joined Dell in 2019 and worked on storage diagnostics, autonomous driving and multimodal search before building agents for enterprise customers. I now lead technical research on [Agent Security](/initiatives/#agent-security) and [LLM Tokenomics](/initiatives/#tokenomics). My collaborators and I study [how agents learn from outcomes](#zhang2027evosteer) and [when automated judges get those outcomes wrong](#wang2027majority).\n\nMy PhD at Oxford and Imperial focuses on human–AI collaboration in healthcare. I study when a wearable should recommend vagus nerve stimulation after a meal. Blood glucose can fall on its own. To study what stimulation changes, I built a [physiological world model](/initiatives/#wearable) that accounts for meals, insulin and GLP-1 medication. I use it to compare what might happen to the same virtual patient if we stimulate now, wait or skip stimulation.",
   "tiles": [
    {
     "label": "Research",
     "head": "6 CCF-A papers",
-    "sub": "4 AAAI and 2 ICLR acceptances for 2027. Also 2 CCF-B papers (ECAI and ISCAS) and 1 ACM Transactions article."
+    "sub": "4 AAAI and 2 ICLR papers accepted for 2027. Also 2 CCF-B papers and 1 ACM Transactions article."
    },
    {
-    "label": "Invention",
+    "label": "Inventions",
     "head": "76 granted US patents",
-    "sub": "Named inventor on 141 additional published US applications, including work on multimodal AI."
+    "sub": "Named inventor on 141 additional published US applications in AI and computing."
    },
    {
-    "label": "Funding & Initiatives",
-    "head": "12 EU projects with Dell",
-    "sub": "Served as Co-I for Dell. Worked with universities and industry partners on Horizon 2020 and Horizon Europe."
+    "label": "Research funding",
+    "head": "11 EU Horizon projects",
+    "sub": "Co-investigator (Co-I) for Dell on Horizon 2020 and Horizon Europe projects."
    },
    {
     "label": "Guest lectures",
-    "head": "2 talks at Oxford",
-    "sub": "Guest speaker at the Human–AI workshop and guest lecturer on agentic systems."
+    "head": "5 universities",
+    "sub": "Oxford, Imperial College London, Fudan, Tsinghua and Shanghai Jiao Tong."
    }
   ],
   "featured": [
    {
+    "title": "Which actions earned the reward?",
+    "body": "In EvoSteer we trained a model to coordinate agents and studied how to reward individual decisions. On 128 SWE-bench Verified tasks, switching from GRPO to AnchorTB raised the average share of issues resolved from 32.7% to 42.5%.",
+    "evidence": "[EvoSteer](#zhang2027evosteer) · ICLR 2027, accepted · [Code](https://github.com/beita6969/evosteer)"
+   },
+   {
     "title": "When do more judges help?",
-    "body": "We tested whether a panel of language models could reliably score an agent’s actions. On a held-out benchmark, a single judge chosen in advance beat a five-model majority by 9.9 percentage points in balanced accuracy. The gap was 0.7 points for an open-weight panel.",
-    "evidence": "[When Majority Vote Hurts](https://arxiv.org/abs/2612.11523) · AAAI 2027"
+    "body": "We asked language models to spot unauthorised actions in 1,131 agent runs. One judge chosen in advance beat a five-model majority by 9.9 percentage points in balanced accuracy. With an open-weight panel, the gap was only 0.7 points.",
+    "evidence": "[When Majority Vote Hurts](#wang2027majority) · AAAI 2027, accepted"
    },
    {
-    "title": "What if the scene changes?",
-    "body": "We trained a multimodal model to predict how a change in one part of a scene affects the rest. On CausalVQA, adding InfluenceField to Qwen3-VL-8B raised overall accuracy from 54.3% to 67.4%.",
-    "evidence": "[InfluenceField](https://arxiv.org/abs/2609.07874) · AAAI 2027"
-   },
-   {
-    "title": "Which agent action mattered?",
-    "body": "A final reward gives little guidance about which step to change. In EvoSteer, we trained a 9B model with LoRA to revise multi-agent workflows as they ran. We used a fixed reference policy to assign credit to each action.",
-    "evidence": "[EvoSteer](https://arxiv.org/abs/2609.38661) · ICLR 2027 · [Code](https://github.com/beita6969/evosteer)"
+    "title": "Whose confidence matters?",
+    "body": "How well does the confidence shown by an AI model predict a person’s final decision? Across 28,168 decisions, the same score predicted the model’s own accuracy much better than it predicted the accuracy of the people who saw its advice.",
+    "evidence": "[Calibrated Reliance](#wang2026reliance) · ACM Transactions on Social Computing, 2026"
    }
   ],
-  "timeline.title": "From edge AI to agent evaluation",
-  "timeline.note": "Bars show when I worked on each topic. Numbered circles mark papers by year of publication or acceptance. Red dots mark EU project starts. SERENA began in 2017, before I joined Dell.",
+  "timeline.title": "From edge AI to autonomous agents",
+  "timeline.note": "Bars show when I worked on each topic. Circles count papers by publication or acceptance year. Red dots mark the start of my Horizon projects.",
   "featured.title": "Three research questions",
-  "pubs.lede": "I am first author on two AAAI 2027 papers, co-first author on two more, and a co-author on two ICLR 2027 papers. An asterisk marks equal contributions. See all Publications."
+  "pubs.lede": "I am first author on two papers accepted at AAAI 2027, co-first author on two more, and a co-author on two papers accepted at ICLR 2027. An asterisk marks equal contributions. See all Publications."
  },
  "research": {
-  "intro": "I study how AI systems learn from imperfect feedback. A label can be wrong, a sensor can drift and a group of language models can agree on the same mistake. My work asks how to detect these errors and what additional evidence would change a decision.",
+  "intro": "A patch passes its tests. Which step fixed the bug? Blood glucose falls after a meal. Would it have fallen without intervention? I study what we can learn about the effects of an action from the feedback we observe.",
   "ground": {
-   "question": "What can a model learn from a small set of noisy labels?",
-   "body": "I use physics-inspired priors, including potential-energy minimisation and oil-and-water feature separation, for noisy-label learning, self-training and dataset distillation (NeurIPS 2022 workshop, ACCV 2022 workshop, ICIP 2023). The same emphasis on compact structure supports point-cloud representation and state-space visual synthesis (ICIP 2023, ECAI 2024)."
+   "question": "What can a vehicle learn from imperfect road labels?",
+   "body": "A perception model can reinforce its own mistakes when it labels new images for training. I studied uncertainty-aware self-training for road segmentation and ways to distil large image collections into smaller training sets. My other work includes reconstructing surfaces from sparse 3D scans and using a compact state space model to control image style with text."
   },
   "model": {
-   "question": "How can a model predict the effect of a change to a scene or a physiological signal?",
-   "body": "In *InfluenceField* (AAAI 2027), we train a multimodal model to trace the effects of local changes across a scene. In my PhD work, I combine differential equations and neural networks to model glucose dynamics. *Aegis-ES* (ISCAS 2026) adapts conformal inference to sparse glucose measurements."
+   "question": "What would happen if we made a different choice?",
+   "body": "My PhD in human–AI collaboration in healthcare uses a physiological world model to simulate glucose responses to meals, GLP-1 medication, insulin and nerve stimulation. I use virtual patients to compare when different reinforcement learning policies recommend stimulation. In a separate vision study, [*InfluenceField*](#yang2027influencefield) (AAAI 2027, accepted), we predict how a local change affects the rest of a scene."
   },
   "govern": {
-   "question": "Which signals tell us that an agent completed a task reliably?",
-   "body": "I test how model choice affects the verdict of an LLM panel, when audio adapters fail despite good validation scores, and how people use confidence estimates. My ICLR collaborations study the diversity of correct solutions under reinforcement learning and how to assign credit to the actions of tool-using agents."
+   "question": "Can an agent complete its task and still fail the user?",
+   "body": "A server agent can diagnose a fault correctly and still apply a fix without permission. I study how to detect such errors in an agent’s actions. In [*When Majority Vote Hurts*](#wang2027majority) (AAAI 2027, accepted), we showed why agreement among judges alone cannot establish whose verdict is more accurate. I also study how people use confidence scores when deciding whether to accept AI advice."
   },
   "ai4s": {
    "question": "Which conclusions still hold when measurements are sparse or drift over time?",
    "body": "With colleagues at Oxford and Imperial, I study how to rank materials for chemical separation from finite measurement tables. In glucose monitoring we bound the number of readings in a given range when sensors drift. The three manuscripts are under review. Each project page includes code and data."
   },
-  "band": "The same problem arises in post-training. A reward can tell us that a solution worked while revealing little about which steps mattered or which alternatives a model missed.",
+  "band": "In LLM post-training, a final reward tells us little about which step mattered. In [EvoSteer](#zhang2027evosteer) we studied how to assign credit across agents. In [Prior Locking in RLVR](#wang2027priorlocking) we studied why reinforcement learning with verifiable rewards can improve accuracy while narrowing the range of solutions a model explores. Both papers were accepted at ICLR 2027.",
   "next": [
-   "How many labelled examples do we need to choose between a single judge and a panel for a new task?",
-   "Which tests detect changes in tool use after an agent loads a third-party adapter?",
-   "When does an extra reasoning step improve accuracy enough to justify its latency and energy cost?"
+   "When should an agent ask for renewed permission after the terms of a transaction change?",
+   "How much does another round of reasoning improve the chance of a verified fix once we count the tokens spent on failures?",
+   "How can we distinguish a response to nerve stimulation from the natural decline in blood glucose after a meal?"
   ],
-  "description": "Learning from imperfect feedback in perception, scientific measurement and AI agents.",
+  "description": "Agent evaluation, LLM post-training, human–AI collaboration in healthcare and data-efficient perception.",
   "next.title": "Current open questions",
   "papers.lede": "Papers are grouped by research question. An asterisk marks equal contributions.",
   "ai4s.title": "AI for Science",
   "ai4s.meta": "Chemistry & biology data"
  },
  "initiatives": {
-  "intro": "At Dell, I work on two decisions that affect whether an AI agent is useful in practice. Can we trust the actions it takes, and when is another step worth the cost? I also work with European universities and industry partners on edge computing and secure systems.",
+  "intro": "At Dell’s Office of the CTO, I study what happens when a language model can spend money, change a server or submit code. Each task gives us a way to test whether an agent acted within its authority and whether the result justified the computation.",
   "agentsec": {
-   "what_we_are_building": "We investigate where LLM agents fail under adversarial inputs, untrusted third-party adapters and automated evaluation panels. Our work develops auditing protocols, supply-chain verification tests and human-aware confidence communication for agent workflows intended for deployment.",
-   "outputs": "Three AAAI 2027 papers (*When Majority Vote Hurts*, *Local Epidemiology, Global Priors*, and *Untrusted Audio Adapters*), one ACM Transactions on Social Computing paper (2026), granted US patents (*Secure Searchable Encryption with Semi-Hidden Access Control* and *Computing Systems and Methods for Multi-Modal Authentication and Learning*) and a published application (*Privacy-Preserving Predictive Modeling System and Method*).",
-   "why_it_matters": "An agent can produce a convincing answer even when a tool call failed. We evaluate the actions it took as well as the text it returned."
+   "what_we_are_building": "Can an agent delegate a task without giving another agent more authority than the user granted?",
+   "outputs": "I built a purchasing agent that compares live offers and orders a laptop in a checkout sandbox. A separate prototype for Dell iDRAC lets agents diagnose server faults and coordinate repairs.",
+   "why_it_matters": "In a checkout test, the system stopped an order when a price in cents was misread as dollars. In the server lab, we tested whether the system could block agent impersonation and unauthorised software changes.",
+   "application": "Agentic commerce and server management"
   },
   "tokenomics": {
-   "what_we_are_building": "We study how the number of steps, retrieved context and tool calls affect the cost, latency and energy use of a language model workflow.",
-   "outputs": "Evaluations of token use across multi-step tasks, including how much extra context a model needs to answer a question.",
-   "why_it_matters": "A short answer can require many intermediate calls. Measuring the whole task helps identify where an extra step is worth the cost."
+   "what_we_are_building": "When does another model call improve the chance of solving a problem enough to justify the extra tokens?",
+   "outputs": "I built a testbed where coding agents work on real GitHub issues. An independent evaluator checks the proposed patch. We can follow a task from the first model call to a verified fix or a failed attempt.",
+   "why_it_matters": "We count tokens spent on all attempts, including failed ones, and divide by the number of verified fixes. This lets us compare agents that solve the same issues but take different numbers of retries.",
+   "application": "Coding agent evaluation"
   },
-  "eu": "I served as a co-investigator (Co-I) for Dell. I worked with academic and industry partners on proposals, consortia and research across 11 funded Horizon projects that began in 2021–2026. SERENA began before I joined Dell.",
-  "description": "Dell research initiatives, 12 funded EU Horizon projects, and the programmes behind my papers and patents.",
+  "eu": "I served as Dell’s co-investigator on Horizon 2020 and Horizon Europe projects. My contributions included forming consortia, writing proposals and developing prototypes with university and industry partners.",
+  "description": "My research at Dell and 11 EU Horizon projects as co-investigator.",
   "glance.title": "At a glance",
-  "current.lede": "At Dell’s Office of the CTO, I work on Agent Security and Tokenomics.",
-  "eu.note": "The links open European Commission records for each project. Dell participates through EMC Information Systems International Unlimited Company.",
-  "programmes.lede": "Five earlier and ongoing programmes behind the papers and patents, showing how constraints in one domain informed the next."
+  "current.lede": "I lead technical research on Agent Security and LLM Tokenomics. Our test environments cover purchasing, software engineering and infrastructure management.",
+  "eu.note": "Project names link to CORDIS. Dell participates through EMC Information Systems International Unlimited Company.",
+  "programmes.lede": "My research has moved from detecting faults and interpreting images to building systems that act on the information they retrieve. The projects below are grouped by when I worked on them."
  },
  "programme": {
   "edge": {
-   "what_we_were_building": "We built AIOps and edge AI methods for storage and service operations, covering cross-domain log triage, multi-source knowledge graphs and edge model updates. The goal was to extract operational signals from noisy, distributed telemetry under tight device and latency budgets.",
-   "outputs": "Granted US patents (*Knowledge Graph Management Based on Multi-Source Data*, *Method, Device, and Program Product for Processing Sample Data in Internet of Things Environment*, and *Managing Operation of Data Processing Systems Using Time-Weighted Telemetry Data*) and a published application (*LogGenie: Transformer-Based AIOps Solution for Cross-Domain Log Anomaly Detection*).",
-   "result": "Delivered AIOps and edge-AI proofs of concept for storage and service operations, anchored by three granted US patents.",
-   "led_to": "How can a vision model learn from incomplete or noisy labels?"
+   "what_we_were_building": "Two service cases can describe the same fault in different words. Likewise, storage systems can log the same failure in different formats.",
+   "outputs": "I developed models for cross-domain log anomaly detection and co-invented a [case retrieval method](https://patents.google.com/patent/US11928141B1/en) that estimates whether two incidents are likely to need the same fix.",
+   "result": "For Dell Isilon, I worked on routing bug reports and identifying useful log entries and support articles for engineers.",
+   "led_to": "How can a model learn when the labels it sees are unreliable?"
   },
   "adas": {
-   "what_we_were_building": "We built autonomous-driving perception proofs of concept targeting noisy labels, scarce annotations and compact training sets. Using physics-inspired priors such as potential-energy minimisation and oil-and-water separation, we developed methods for noisy-label learning, uncertainty-aware self-training and dataset distillation.",
-   "outputs": "Two NeurIPS 2022 workshop papers (ML4AD), one ACCV 2022 workshop paper, one ICIP 2023 paper, a co-authored textbook on autonomous driving, and granted US patents (*Label Inheritance for Soft Label Generation in Information Processing System* and *Defense against Adversarial Example Input to Machine Learning Models*).",
-   "result": "Produced a connected line of data-efficiency papers, granted patents and a co-authored textbook on autonomous driving.",
-   "led_to": "Can a compact representation preserve the geometry needed to reconstruct a 3D scene?"
+   "what_we_were_building": "When labelled road images are scarce, training a model on its own predictions can compound early mistakes.",
+   "outputs": "I studied uncertainty-aware self-training for road segmentation and dataset distillation. The work led to papers at the NeurIPS and ACCV workshops in 2022 and at ICIP 2023, and a [patent on learning from soft labels](https://patents.google.com/patent/US12548309B2/en).",
+   "result": "I demonstrated a self-driving vehicle that combines camera and other sensor data to detect obstacles and identify drivable space at the China International Import Expo in 2020 and 2021.",
+   "led_to": "How much of a 3D scene can we recover from a sparse set of observations?"
   },
   "3d": {
-   "what_we_were_building": "We reconstructed scenes from sparse point clouds and built avatars whose expressions could be driven by speech, text or video. The challenge was to preserve fine geometry as the viewpoint or input changed.",
-   "outputs": "One ACCV 2022 workshop paper, two ICIP 2023 papers, one ICIP 2022 paper. A granted US patent (*Artificial Intelligence-Driven Avatar-Based Personalized Learning Techniques*) and published applications (*Generating Three-Dimensional Images Using Transformer-Based and Diffusion-Based Artificial Intelligence Techniques* and *Machine Learning-Based Generation of Outputs in Augmented Reality Environments*). Public demos at CIIE 2022/2023 and Dell Technologies Forum China.",
-   "result": "The work moved from point-cloud papers into public demonstrations and 3D-generation patent filings.",
-   "led_to": "How can an assistant retrieve visual evidence as well as text?"
+   "what_we_were_building": "A 3D avatar has to preserve a person’s identity as their expression, head position and viewing angle change.",
+   "outputs": "I worked on point-cloud reconstruction and facial animation driven by speech, video or text. Related work appeared at ICIP and the ACCV workshops and in a [published patent application on avatar generation](https://patents.google.com/patent/US20230237723A1/en).",
+   "result": "We demonstrated personalised avatars for remote collaboration at the China International Import Expo in 2022 and 2023 and at Dell Technologies Forum China.",
+   "led_to": "Can a natural-language query find a particular action in a long video?"
   },
   "genai": {
-   "what_we_were_building": "We built retrieval systems that could find evidence in both text and images. We then connected retrieval to tools, so an assistant could look up context, choose a function and pass its result to another agent.",
-   "outputs": "*StyleMamba* (ECAI 2024), *InfluenceField* (AAAI 2027), granted US patents (*Method and System for a Text-Vision Retrieval Framework*, *Interactive User Assistance System with Rich Multimodal Content Experience*, and *Data Asset Reutilization Engine for Enhancing LLM Agent-Based Data Systems*) and a published application (*Edge-Based Video Content Search with Multimodal Content Understanding*).",
-   "result": "Multi-agent LLM assistants from this programme were adopted by Dell sales and service teams.",
-   "led_to": "How can we check that a tool-using agent completed the task, and what did it cost?"
+   "what_we_were_building": "An engineer’s question may refer to a diagram in a manual, a step in a video or a live system reading. Each source calls for a different kind of retrieval or tool use.",
+   "outputs": "I developed [text–vision retrieval](https://patents.google.com/patent/US12475163B2/en) and temporal grounding for maintenance videos. I also built a retrieval-augmented generation prototype for Dell Unity and demonstrated LLM function calling for PowerStore and multi-cloud operations.",
+   "result": "Dell sales and service teams adopted our multi-agent assistants to match infrastructure to customer requirements and diagnose faults.",
+   "led_to": "How do we know whether an agent had permission to take the next step?"
   },
   "wearable": {
-   "what_we_were_building": "Conducted alongside my PhD at Oxford and Imperial, this programme covers wearable glucose sensing, camera-based vital signs and wearable-data privacy. We develop hybrid mechanistic–neural models and hazard-adaptive conformal methods for reliable, event-sparse physiological monitoring.",
-   "outputs": "*Aegis-ES* (ISCAS 2026), a hybrid ODE–neural model of GLP-1 glucose dynamics (preprint), and the published US application *Physical and Virtual Object Attention Tracking for a User Device Comprising Multiple Sensors*.",
-   "result": "Developed with Imperial College London, the work pairs sensing methods with open code, including the hybrid ODE implementation published on GitHub.",
-   "led_to": "Which conclusions about a glucose trace survive sensor drift?"
+   "what_we_were_building": "After a meal, blood glucose can fall without intervention. A forecast alone cannot tell us how much an intervention would change the outcome.",
+   "outputs": "I built a physiological world model of glucose dynamics that accounts for meals, GLP-1 medication, insulin and nerve stimulation. In [Aegis-ES](/research/#wang2026aegis) (ISCAS 2026), I studied when a wearable could use a smaller prediction model to save energy.",
+   "result": "In my PhD at Oxford and Imperial, I use virtual patients to compare reinforcement learning policies. I also replay recorded glucose and cardiac signals to study when a wearable should recommend stimulation.",
+   "led_to": "Which comparisons would distinguish an effect of stimulation from the natural course of a meal response?"
   }
  },
  "experience": {
-  "intro": "I joined Dell’s Office of the CTO in 2019. My work in China and Europe moved from edge computing and computer vision to retrieval, tool use and the evaluation of AI agents. I began my PhD in 2024 and became a Principal Engineering Technologist in 2025.",
+  "intro": "I joined Dell’s Office of the CTO in 2019. My first projects used logs and images to diagnose problems. Today I build agents that can act on a diagnosis. I study how to verify that a repair worked and that the user authorised it.",
   "patents": "I am a named inventor on 76 granted US patents and 141 further published US applications. They span edge computing, computer vision, multimodal retrieval and agent systems.",
   "collab": [
-   "Built prototypes with product teams, including multi-agent assistants adopted by Dell sales and service teams.",
-   "Worked with engineers to turn research prototypes into invention disclosures and public demonstrations.",
-   "Advised on emerging AI technologies and evaluated them for product teams."
+   "Built a purchasing agent that compares live offers and places a sandbox order within the buyer’s budget. Tested what happens when a checkout quote differs from the advertised price.",
+   "Developed multi-agent assistants adopted by Dell sales and service teams. Prototyped retrieval-augmented generation for Unity and demonstrated natural-language management of PowerStore.",
+   "Built a prototype for server diagnosis and repair through iDRAC. In lab tests it rejected attempts to impersonate a trusted agent or deploy unauthorised software."
   ],
-  "awards": "Dell ISG Hackathon — global winner in three categories (AI, Edge, Multi-cloud).",
-  "description": "Research roles, education, granted US patents and industry collaborations.",
+  "awards": "At the China International Import Expo, I demonstrated autonomous driving in 2020 and 2021 and personalised 3D avatars for remote collaboration in 2022 and 2023.",
+  "description": "Research appointments, education and industry collaborations.",
   "patents.note": "Counts are based on Google Patents records for Dell and EMC as of 4 December 2026. The project pages distinguish granted patents from published applications."
  },
  "cv": {
-  "summary": "I study how to train and evaluate AI agents when even the feedback can be wrong. My work spans the signals used in reinforcement learning, the actions agents take with tools and the decisions people make with AI assistance.",
+  "summary": "I study how AI systems learn when to act. My research at Dell spans LLM post-training, agent evaluation and the cost of solving real tasks. At Oxford and Imperial, I study when a wearable should recommend vagus nerve stimulation after a meal.",
   "role.principal": [
-   "Evaluate tool-using agents by comparing their actions with their reported outcomes. Test how model choice, voting rules and third-party adapters affect the reliability of an evaluation.",
-   "Study the cost of completing a task across multiple model and tool calls, including how context length affects latency and energy use.",
-   "Develop research proposals with European universities and industry partners and contribute to joint technical work."
+   "Built an autonomous purchasing agent that compares live offers and places orders within budget in a sandbox. It blocked a test order when a price in cents was misread as dollars.",
+   "Built a testbed for Agent Security and LLM Tokenomics. Measured the token cost per verified code fix on real GitHub issues, counting the tokens spent on failed attempts.",
+   "Prototyped multi-agent diagnosis and repair for Dell iDRAC. Lab tests confirmed the system blocked attempts to impersonate an agent or install unauthorised software."
   ],
   "role.senior": [
-   "Built multimodal retrieval systems for documents and images. Connected retrieval to function calls and tested how agents passed information across a multi-step task. Dell sales and service teams adopted our multi-agent assistants.",
-   "Developed methods for point-cloud reconstruction and avatars driven by speech, video and text. Demonstrated the work at public exhibitions in 2022 and 2023.",
-   "Developed *StyleMamba* for text-guided image stylisation (ECAI 2024). In 2024, began studying how to assess the security and cost of agent workflows."
+   "Developed multimodal retrieval and LLM function calling for assistants adopted by Dell sales and service teams. Users could find a diagram or a specific step in a repair video with a text query.",
+   "Built a retrieval-augmented generation prototype for Dell Unity and demonstrated natural-language control of PowerStore and multi-cloud resources across different management APIs.",
+   "Developed 3D reconstruction and facial animation methods that preserve a speaker’s identity as the avatar responds to speech, video or text."
   ],
   "role.engineer": [
-   "Built knowledge graphs from multiple data sources and prototyped methods to flag anomalies in service logs and update models on edge devices.",
-   "Combined camera and sensor data for autonomous driving. Studied how to train perception models with noisy labels and how to distil large image datasets into compact training sets."
+   "Developed models for Dell Isilon log triage. Co-invented a way to retrieve incidents likely to need the same fix even when customers describe them differently.",
+   "Fused sensor data for autonomous driving and studied how to keep self-training from amplifying errors when labelled road images are scarce."
   ],
   "role.phd": [
-   "I use glucose forecasts and cardiac signals to decide when a wearable device should stimulate the vagus nerve through the ear after meals. I evaluate this GLP-1-inspired controller by replaying recorded signals."
+   "Human–AI Collaboration in Healthcare. I built a physiological world model to simulate glucose responses to meals, GLP-1 medication, insulin and nerve stimulation. I use reinforcement learning to compare stimulation schedules in virtual patients."
   ],
   "areas": [
    [
-    "Evaluating LLM judges",
-    "We proved that votes alone cannot tell us whether a panel or a single judge is more accurate. On an independent set of tasks, one judge chosen in advance beat a five-model majority by 9.9 percentage points in balanced accuracy. The gap was 0.7 points with an open-weight panel."
+    "Agent evaluation and delegated authority",
+    "We showed that votes alone cannot tell us whether a panel or a single judge is more accurate. On 1,131 agent runs, one judge chosen in advance beat a five-model majority by 9.9 percentage points in balanced accuracy."
    ],
    [
-    "Reinforcement learning and agents",
-    "I co-authored work on how reinforcement learning with verifiable rewards (RLVR) can concentrate probability on familiar solutions. In EvoSteer, we estimated the contribution of individual actions and revised agent workflows during execution."
+    "LLM post-training and RLVR",
+    "In EvoSteer, we studied how to assign credit to individual decisions in a multi-agent workflow. In Prior Locking in RLVR, we found that reinforcement learning with verifiable rewards can improve accuracy while reinforcing a model’s preference for familiar solutions. Both papers were accepted at ICLR 2027."
    ],
    [
-    "Multimodal reasoning",
-    "In InfluenceField, we trained a vision–language model to predict the effects of local interventions. Overall accuracy on CausalVQA rose from 54.3% with Qwen3-VL-8B to 67.4% with the added spatial model."
+    "Multimodal world models",
+    "In InfluenceField, we trained a vision–language model to predict how moving one object affects the rest of a scene. Adding the spatial model to Qwen3-VL-8B raised CausalVQA accuracy from 54.3% to 67.4%."
    ],
    [
-    "Human decisions",
-    "We developed Reliance Calibration Error to measure how closely the confidence shown to people tracks the accuracy of their final decisions with AI assistance."
+    "Human–AI collaboration",
+    "Across 28,168 human decisions, we found that an AI model’s confidence predicted its own accuracy better than the accuracy of the people who saw its advice."
+   ],
+   [
+    "Wearable intelligence",
+    "I combine glucose forecasts and cardiac signals to study when an ear-worn device should recommend vagus nerve stimulation. I compare timing policies in simulation and use recorded data to replay the decisions. In Aegis-ES, I studied when a smaller prediction model could save energy without sacrificing forecast accuracy."
    ]
   ],
   "demos": [
-   "Presented research prototypes at the China International Import Expo and Dell Technologies Forum China in 2022 and 2023, and at Dell Technologies World."
+   "Presented research prototypes at Dell Technologies Forum China and Dell Technologies World."
   ],
   "pubs.lede": "The selection includes 6 CCF-A and 2 CCF-B conference papers and 1 ACM Transactions article. AAAI 2027 accepted four papers (two first-author and two co-first-author), and ICLR 2027 accepted two collaborations. An asterisk marks equal contributions. Manuscripts under review or in revision appear separately.",
   "patents.lede": "Named inventor on 76 granted US patents and 141 additional published US applications assigned to Dell or EMC (Google Patents, 4 December 2026).",
-  "eu.lede": "I served as a co-investigator (Co-I) for Dell. I worked with academic and industry partners on proposals, consortia and research across 11 funded Horizon projects that began in 2021–2026. SERENA began before I joined Dell.",
+  "eu.lede": "I served as Dell’s co-investigator (Co-I) on 11 funded Horizon projects. I worked with university and industry partners to form consortia, write proposals and develop prototypes.",
   "role.synced": [
-   "Wrote [*From word2vec to GPT-3*](https://cloud.tencent.com/developer/article/1731421), later featured in Synced’s [ChatGPT reading guide](https://cloud.tencent.com/developer/article/2222718).  \nAlso covered [game theory and multi-agent RL](https://cloud.tencent.com/developer/article/1530214), [topic models](https://cloud.tencent.com/developer/article/1590453), [protein folding](https://cloud.tencent.com/developer/article/1558623) and [word2vec](https://cloud.tencent.com/developer/article/1665924)."
+   "Wrote [*From word2vec to GPT-3*](https://cloud.tencent.com/developer/article/1731421) ([WeChat original](https://mp.weixin.qq.com/s?__biz=MzA3MzI4MjgzMw==&mid=2650798946&idx=1&sn=7ab78e435d1dfe671168e915b42aa98b)), featured in the [ChatGPT guide](https://cloud.tencent.com/developer/article/2222718).  \nAlso covered [game theory and multi-agent RL](https://cloud.tencent.com/developer/article/1530214), [topic models](https://cloud.tencent.com/developer/article/1590453), [protein folding](https://cloud.tencent.com/developer/article/1558623) and [word2vec](https://cloud.tencent.com/developer/article/1665924)."
   ],
   "role.msc": [
-   "Graduated with 77% overall. Studied machine learning, reinforcement learning and probabilistic reasoning. For ROAD2H, I combined Bayesian networks with logic to reason from clinical data and expert knowledge."
+   "Studied machine learning, reinforcement learning and probabilistic inference (77% overall). In ROAD2H, I combined Bayesian networks with logical reasoning to assess conflicting clinical evidence."
   ],
   "opensource": [
-   "Contributed to the [TensorLayer 2.0](https://github.com/tensorlayer/TensorLayer) migration by updating kernel functions, adding unit tests and writing tutorials.",
-   "Released code for [human–AI decision making](https://github.com/OliverDOU776/From-Calibrated-Confidence-to-Calibrated-Reliance) and [hybrid glucose modelling](https://github.com/OliverDOU776/Hybrid-ODE-for-GLP-1-and-Glucose). Co-authored the work behind [EvoSteer](https://github.com/beita6969/evosteer)."
+   "Contributed to the [TensorLayer 2.0](https://github.com/tensorlayer/TensorLayer) migration by updating kernel functions, adding unit tests and writing tutorials."
   ],
   "eu.examples": [
-   "For CLEVER, I worked on 3D reconstruction and avatars driven by speech, video and text for edge computing applications.",
-   "For NEARDATA, I developed sensor fusion and visual perception methods for a small autonomous vehicle."
+   "For CLEVER, I reconstructed 3D avatars for remote collaboration and developed methods to animate their expressions from speech, video or text.",
+   "For NEARDATA, I combined camera and sensor data on a small autonomous vehicle to detect obstacles and identify drivable space.",
+   "For SILVANUS, I developed an explainable recommendation system that tracked emerging trends and showed the evidence behind each recommendation."
   ]
  },
  "publications": {
   "description": "Conference papers, journal articles, workshops and manuscripts in review. An asterisk marks equal contributions.",
   "review.title": "Under review or in revision",
-  "review.lede": "The publication counts exclude these manuscripts. Where available, project pages link to preprints, code and data."
+  "review.lede": "One manuscript is under minor revision at Production and Operations Management. Three others are under review. These manuscripts are counted separately from accepted papers."
  },
  "site": {
-  "description": "Zijia Wang studies LLM evaluation, agent learning and uncertainty in wearable sensing at Dell Technologies, the University of Oxford and Imperial College London."
+  "description": "Zijia Wang researches autonomous agents at Dell Technologies and human–AI collaboration in healthcare at the University of Oxford and Imperial College London."
  }
 }

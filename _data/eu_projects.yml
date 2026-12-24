@@ -1,4 +1,4 @@
-# Funded EU projects with Dell (EMC Information Systems International Unlimited Company) as a CORDIS-listed participant.
+# Funded Horizon projects where Zijia Wang served as Co-I for Dell. CORDIS lists the participating organisation.
 # Participation and start years from CORDIS (checked 2026-12-04).
 - {name: AEGIS, year: 2026, start: "2026-10", end: "2030-09", programme: "Horizon Europe · MSCA Doctoral Network", aim: "Carbon-aware, grid-interactive edge datacentres", url: "https://cordis.europa.eu/project/id/101311399", programme_zh: "Horizon Europe · MSCA Doctoral Network", aim_zh: "碳感知、电网交互式边缘数据中心"}
 - {name: SIXG, year: 2026, start: "2026-06", end: "2029-05", programme: "Horizon Europe · SNS JU", aim: "Serverless computing for real-time 6G services", url: "https://cordis.europa.eu/project/id/101291424", programme_zh: "Horizon Europe · SNS JU", aim_zh: "面向实时 6G 服务的无服务器计算"}
@@ -11,4 +11,3 @@
 - {name: TERRAMETA, year: 2023, start: "2023-01", end: "2026-06", programme: "Horizon Europe · SNS JU", aim: "Terahertz reconfigurable surfaces for 6G", url: "https://cordis.europa.eu/project/id/101097101", programme_zh: "Horizon Europe · SNS JU", aim_zh: "面向 6G 的太赫兹可重构超表面"}
 - {name: GLACIATION, year: 2022, start: "2022-10", end: "2025-09", programme: "Horizon Europe", aim: "Energy-efficient, privacy-preserving data operations", url: "https://cordis.europa.eu/project/id/101070141", programme_zh: "Horizon Europe", aim_zh: "高能效、隐私保护的数据运维"}
 - {name: SILVANUS, year: 2021, start: "2021-10", end: "2025-03", programme: "Horizon 2020", aim: "Climate-resilient forest management and wildfire response", url: "https://cordis.europa.eu/project/id/101037247", programme_zh: "Horizon 2020", aim_zh: "气候韧性森林管理与野火应对"}
-- {name: SERENA, year: 2017, start: "2017-10", end: "2021-03", programme: "Horizon 2020 · Factories of the Future", aim: "Plug-and-play platform for remote predictive maintenance", url: "https://cordis.europa.eu/project/id/767561", programme_zh: "Horizon 2020 · Factories of the Future", aim_zh: "面向远程预测性维护的即插即用平台"}

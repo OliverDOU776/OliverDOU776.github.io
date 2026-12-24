@@ -8,7 +8,6 @@
 <body class="{{ edition }}{% if extra_education %} extended{% endif %}">
 {% set industry = edition == 'industry' %}
 {% set pom = papers.pom2026empirical %}
-{% set demos = 'https://www.2021.ieeeicip.org/www.2021.ieeeicip.org/IndustryDemoProgram.html' %}
 {% set tensor = 'https://github.com/tensorlayer/TensorLayer' %}
 {% macro sheet(number) %}
 <article class="sheet">
@@ -41,21 +40,10 @@
 <i>{{ name }}</i> <span class="status">{{ venue(papers[key]) }}</span>
 {%- endmacro %}
 
-{% macro research(key, title, role) %}
-  {% set p = papers[key] %}
-  <div class="entry study" data-paper="{{ key }}">
-    <h3>
-      <span>{{ title }} <span class="status">{{ venue(p) }}</span></span>
-      <span class="by">{{ role }}</span>
-    </h3>
-    <ul>{{ caller() }}</ul>
-  </div>
-{% endmacro %}
-
 {% macro education() %}
 <section>
   <h2>Education</h2>
-  {% set phd = '— PhD candidate, Human–AI Collaboration in Healthcare' if industry else '— PhD candidate' %}
+  {% set phd = '— PhD candidate, Human–AI Collaboration in Healthcare' %}
   {% call entry('University of Oxford &amp; Imperial College London', '2024–Present', phd) %}
     <ul>
       {% if industry %}
@@ -63,9 +51,9 @@
       <li>Built a physiological world model that simulates how blood glucose responds to meals, GLP-1 drugs, insulin and nerve stimulation. Used it to train reinforcement learning agents and compare treatment strategies in virtual patients.</li>
       <li>Developed {{ study_ref('wang2026aegis','Aegis-ES') }} for adaptive on-device inference. It learns when a wearable can use a smaller model, reducing estimated energy use with little change in forecast accuracy.</li>
       {% else %}
-      <li>Designed a GLP-1-inspired controller for a wearable device that stimulates the vagus nerve through the ear. It forecasts glucose two hours ahead from six hours of readings and uses cardiac feedback to decide when to recommend stimulation.</li>
-      <li>In historical replay, the controller selected 82% of windows at high predicted risk of hyperglycaemia, versus 31% for a fixed schedule. Proposed a crossover study comparing active and sham stimulation after matched meals.</li>
-      <li>Derived exact bounds on the number of glucose readings in a target range under sensor drift. Across 211 glucose traces, the bounds matched three reference algorithms in all 6,804 tests.</li>
+      <li>Designed a controller for an ear-worn device that stimulates the vagus nerve. It combines a two-hour blood glucose forecast with cardiac signals to recommend when to start stimulation after a meal.</li>
+      <li>Built a physiological world model that simulates glucose responses to meals, GLP-1 medication, insulin and nerve stimulation. Trained reinforcement learning agents to compare stimulation schedules in virtual patients.</li>
+      <li>Evaluated timing decisions by replaying recorded signals. Proposed a crossover study comparing active and sham stimulation after matched meals to separate the effect of stimulation from the natural decline in blood glucose.</li>
       {% endif %}
     </ul>
   {% endcall %}
@@ -99,14 +87,14 @@
       <li>Built an autonomous purchasing agent. Given a natural-language request and a budget, it compares live offers from multiple merchants, checks product specifications and stock, and places an order in a checkout sandbox.</li>
       <li>Developed multi-agent assistants that combine multimodal retrieval with LLM function calling. Dell’s sales and service teams use them to match infrastructure to customer requirements and diagnose faults across product lines.</li>
       <li>Lead research on Agent Security and LLM Tokenomics, testing whether agents respect user permissions across handoffs and measuring the token cost per independently verified code fix, including failed attempts.</li>
-      <li>Named inventor on 76 granted US patents. Served as Dell’s co-investigator (Co-I) on <a href="{{ url }}/initiatives/#eu">11 funded EU Horizon projects</a>.<br>
+      <li>Named inventor on 76 granted US patents. Served as Dell’s co-investigator (Co-I) on <a href="{{ url }}/initiatives/#eu">{{ projects | length }} funded EU Horizon projects</a>.<br>
         Published or accepted work includes 6 CCF-A conference papers, 2 CCF-B conference papers and 1 ACM Transactions article.</li>
     </ul>
   {% endcall %}
   {% call entry('Synced', roles.synced.when, '— AI analyst, part-time') %}
-    {% set feature, guide = synced_articles[:2] %}
-    <p>Wrote <a href="{{ feature[1] }}"><i>{{ feature[0] }}</i></a> in 2020 (<a href="https://mp.weixin.qq.com/s?__biz=MzA3MzI4MjgzMw==&amp;mid=2650798946&amp;idx=1&amp;sn=7ab78e435d1dfe671168e915b42aa98b">WeChat original</a>). Synced’s editors later highlighted it in their <a href="{{ guide[1] }}">89-article ChatGPT guide</a>.<br>
-      Also covered {% for label, href in synced_articles[2:] %}{{ (' and ' if loop.last else ', ') if not loop.first }}<a href="{{ href }}">{{ label }}</a>{% endfor %}.</p>
+    {% set feature, original, guide = synced_articles[:3] %}
+    <p>Wrote <a href="{{ feature[1] }}"><i>{{ feature[0] }}</i></a> in 2020 (<a href="{{ original[1] }}">WeChat original</a>). Synced’s editors later highlighted it in their <a href="{{ guide[1] }}">89-article ChatGPT guide</a>.<br>
+      Also covered {% for label, href in synced_articles[3:] %}{{ (' and ' if loop.last else ', ') if not loop.first }}<a href="{{ href }}">{{ label }}</a>{% endfor %}.</p>
   {% endcall %}
 </section>
 {% endmacro %}
@@ -117,72 +105,21 @@
   {% call entry('Dell Technologies, Office of the CTO', '2019–Present', '— China and Europe') %}
     <p><i>Current role — Principal Engineering Technologist (AI Research)</i></p>
     <ul>
-      <li>Lead technical work on agent security and inference costs for a small team. Built text and image search systems and multi-agent assistants adopted by Dell sales and service teams. Named inventor on 76 granted US patents.</li>
+      <li>Lead research on Agent Security and LLM Tokenomics. Study how agents can delegate tasks within the limits set by a user and when the gains from further reasoning justify the extra tokens.</li>
+      <li>Built multimodal assistants that let Dell sales and service teams find product diagrams and individual steps in repair videos using natural language. Named inventor on 76 granted US patents.</li>
     </ul>
   {% endcall %}
-  {% call entry('Horizon 2020 and Horizon Europe', '2021–2026', '— Collaborative research') %}
+  {% call entry('Horizon 2020 and Horizon Europe', '2021–Present', '— Co-investigator (Co-I) for Dell') %}
     <ul>
-      <li>Served as Co-I for Dell. Contributed to <a href="{{ url }}/initiatives/#eu">11 funded projects</a>, working with universities and industry partners to form consortia, write proposals and develop research prototypes.</li>
-      <li><a href="{{ eu.CLEVER }}">CLEVER</a> (Horizon Europe, grant 101097560, 2023–2025). Developed 3D reconstruction and multimodal animation methods for remote collaboration. Built avatars that could reproduce facial movements from speech, video or text.</li>
-      <li><a href="{{ eu.NEARDATA }}">NEARDATA</a> (Horizon Europe, grant 101092644, 2023–2025). Combined camera and sensor data for autonomous driving on a small vehicle. Implemented object detection and semantic segmentation for indoor and road navigation.</li>
-      <li><a href="{{ eu.AEGIS }}">AEGIS</a> (MSCA Doctoral Network, grant 101311399, 2026–2030). The network brings computer science, power systems and control engineering together to study how edge data centres can adapt their energy use to electricity grid conditions.</li>
-      <li>Other funded collaborations cover supply-chain security (<a href="{{ eu.RESCALE }}">RESCALE</a>), data management (<a href="{{ eu.INTEND }}">INTEND</a> and <a href="{{ eu.GLACIATION }}">GLACIATION</a>), edge computing (<a href="{{ eu.CloudSkin }}">CloudSkin</a> and <a href="{{ eu.SMARTEDGE }}">SMARTEDGE</a>), 6G systems (<a href="{{ eu.SIXG }}">SIXG</a> and <a href="{{ eu.TERRAMETA }}">TERRAMETA</a>) and wildfire response (<a href="{{ eu.SILVANUS }}">SILVANUS</a>).</li>
+      <li>Helped form consortia, co-wrote proposals and built prototypes with academic partners across <a href="{{ url }}/initiatives/#eu">{{ projects | length }} funded Horizon projects</a>.</li>
+      <li><a href="{{ eu.CLEVER }}">CLEVER</a> (Horizon Europe, grant 101097560, 2023–2025). Developed 3D reconstruction and facial animation methods that preserve a speaker’s identity as speech, text or video drives an avatar’s expressions.</li>
+      <li><a href="{{ eu.NEARDATA }}">NEARDATA</a> (Horizon Europe, grant 101092644, 2023–2025). Combined camera and sensor data on a small autonomous vehicle to detect obstacles and segment drivable space for indoor and road navigation.</li>
+      <li><a href="{{ eu.SILVANUS }}">SILVANUS</a> (Horizon 2020, grant 101037247, 2021–2025). Developed an explainable recommendation system that identified emerging trends in time-varying data and traced each recommendation back to the evidence supporting it.</li>
+      <li><a href="{{ eu.AEGIS }}">AEGIS</a> (MSCA Doctoral Network, grant 101311399, 2026–2030). The network brings together researchers in computing, power systems and control to study how edge data centres can respond to changing grid conditions.</li>
+      <li>Further collaborations in supply-chain security (<a href="{{ eu.RESCALE }}">RESCALE</a>), data management (<a href="{{ eu.INTEND }}">INTEND</a> and <a href="{{ eu.GLACIATION }}">GLACIATION</a>), edge computing (<a href="{{ eu.CloudSkin }}">CloudSkin</a> and <a href="{{ eu.SMARTEDGE }}">SMARTEDGE</a>) and 6G (<a href="{{ eu.SIXG }}">SIXG</a> and <a href="{{ eu.TERRAMETA }}">TERRAMETA</a>).</li>
     </ul>
   {% endcall %}
 </section>
-{% endmacro %}
-
-{% macro majority() %}
-{% call research('wang2027majority', 'When Majority Vote Hurts', 'First author') %}
-  <li>On 1,131 runs scored by five LLM judges, a single judge chosen in advance detected unauthorised actions with 74.0% balanced accuracy, versus 64.1% for the majority. The gap was 0.7 percentage points for an open-weight panel.</li>
-  <li>Proved that two settings with identical vote distributions can favour opposite choices between a single judge and a majority. With three judges, any fixed selection rule based only on votes can lose at least five percentage points in the worst case.</li>
-{% endcall %}
-{% endmacro %}
-
-{% macro orchestration() %}
-{% call research('zhang2027evosteer', 'EvoSteer for multi-agent orchestration', 'Co-author') %}
-  <li>Fine-tuned Qwen3.5-9B with LoRA to coordinate tool-using agents. Used a fixed reference policy to assign credit to each decision, allowing the controller to add, rerun or remove agents as it observed the results of earlier steps.</li>
-  <li>Tested on 12 datasets spanning reasoning, coding and interactive tasks. On a subset of 128 SWE-bench Verified problems, EvoSteer resolved 42.5% of issues on average over five runs. The best baseline resolved 41.6%.</li>
-{% endcall %}
-{% endmacro %}
-
-{% macro prior() %}
-{% call research('wang2027priorlocking', 'Prior Locking in RLVR', 'Co-author') %}
-  <li>Showed why reinforcement learning with verifiable rewards can raise overall accuracy during post-training while preserving a model’s initial preference for familiar reasoning paths over other correct solutions.</li>
-  <li>Developed PC-RLVR to reweight responses using the model’s training history. On mathematics benchmarks, the method improved Pass@64 and produced more distinct correct solutions at comparable Avg@64.</li>
-{% endcall %}
-{% endmacro %}
-
-{% macro influence() %}
-{% call research('yang2027influencefield', 'InfluenceField for causal video reasoning', 'Co-first author') %}
-  <li>Inserted a spatial model between the vision encoder and language decoder to predict how a local change propagates through a scene. CausalVQA accuracy rose from 54.3% to 67.4% on Qwen3-VL-8B. On NExT-QA, accuracy rose by 4.4 percentage points on causal questions without additional training.</li>
-{% endcall %}
-{% endmacro %}
-
-{% macro audio() %}
-{% call research('liao2027audio', 'Untrusted Audio Adapters', 'Co-first author') %}
-  <li>Tested audio adapters on Qwen2.5-Omni, Phi-4-MM and MiniCPM. A blinded study of 300 examples and separate tool-use tests showed that adapters could preserve routine answer quality yet alter an agent’s actions under specific spoken cues.</li>
-{% endcall %}
-{% endmacro %}
-
-{% macro glucose() %}
-{% call research('wang2026aegis', 'Aegis-ES for wearable glucose monitoring', 'First author') %}
-  <li>Developed a policy that uses meal, activity and skin conductance signals to decide when to run a larger prediction model. Used conformal risk control to limit errors when the device skipped a computation.</li>
-  <li>Tested on BIG-IDEAs, CGMacros and OhioT1DM. Estimated daily energy use fell by 66% at comparable 30-minute mean absolute error (15.2 vs. 15.4 mg/dL). Microcontroller latency per window fell by 29%.</li>
-{% endcall %}
-{% endmacro %}
-
-{% macro reliance() %}
-{% call research('wang2026reliance', 'Calibrated reliance in human–AI decisions', 'First author') %}
-  <li>Developed Reliance Calibration Error to test whether displayed confidence predicts the accuracy of people’s final decisions after AI advice. Analysed 28,168 decisions from 881 participants in the HAIID dataset.</li>
-  <li>Measured a calibration error of 0.018 for the model itself and a reliance calibration error of 0.114 when its confidence was shown directly to users. Compared four ways of displaying confidence, separating observed outcomes from simulated policy effects.</li>
-{% endcall %}
-{% endmacro %}
-
-{% macro style_mamba() %}
-{% call research('wang2024stylemamba', 'StyleMamba for text-guided image stylisation', 'First author') %}
-  <li>Designed a conditional state space model that aligns image features with a text prompt. The 17M-parameter model took two seconds per inference in our comparison, versus four seconds for the 28M-parameter CLIPstyler baseline.</li>
-{% endcall %}
 {% endmacro %}
 
 {% macro industry_page() %}
@@ -216,18 +153,36 @@
   </section>
 {% endmacro %}
 
+{% macro refs() -%}
+[{% for key in varargs %}{{ ', ' if not loop.first }}{{ paper_numbers[key] }}{% endfor %}]
+{%- endmacro %}
+
 {% macro academic_page() %}
   {{ funding() }}
-  <section>
+  <section class="themes">
     <h2>Selected Research</h2>
-    {{ majority() }}
-    {{ reliance() }}
-    {{ glucose() }}
-    {% call research('wang2027etiology', 'Local Epidemiology, Global Priors', 'First author') %}
-      <li>Studied how language models explain the likely causes of disease across locations. Found that their explanations gave too little weight to local disease patterns, even when the location was available in the question.</li>
+    <p class="note">First or co-first author on four papers accepted at AAAI 2027. Co-author on two papers accepted at ICLR 2027.</p>
+    {% call entry('Agent Evaluation and Delegated Authority', 'First author ' ~ refs('wang2027majority') ~ ' · Co-first author ' ~ refs('liao2027audio'), '', 'by') %}
+      <ul>
+        <li>Built an autonomous purchasing agent at Dell that compares live offers and orders a laptop in a sandbox. When a test quote in cents was read as dollars, the system stopped the order. A completion metric alone would penalise this decision.</li>
+        <li>With three judges, votes alone cannot tell us whether to trust one judge or the majority. In {{ study_ref('wang2027majority','When Majority Vote Hurts') }}, we proved that any fixed rule based on votes can lose at least five percentage points in the worst case.</li>
+        <li>Tested whether LLM judges could detect unauthorised actions in 1,131 agent runs. A judge chosen in advance beat a five-model majority by 9.9 percentage points in balanced accuracy. The gap was 0.7 points for an open-weight panel.</li>
+        <li>In {{ study_ref('liao2027audio','Untrusted Audio Adapters') }}, we showed across three audio language models that an adapter could redirect tool calls on a spoken cue while preserving routine answer quality.</li>
+      </ul>
     {% endcall %}
-    {{ influence() }}
-    {{ audio() }}
+    {% call entry('Human–AI Collaboration and Clinical Reasoning', 'First author ' ~ refs('wang2027etiology','wang2026reliance'), '', 'by') %}
+      <ul>
+        <li>Introduced Reliance Calibration Error to test whether AI confidence predicts the accuracy of a person’s final decision. Across 28,168 decisions by 881 participants, calibration error was 0.018 for the AI alone and 0.114 for people shown its confidence (ACM Transactions on Social Computing, 2026).</li>
+        <li>In {{ study_ref('wang2027etiology','Local Epidemiology, Global Priors') }}, we found that language models gave too little weight to local disease patterns when explaining the likely causes of illness, even when the question specified the location.</li>
+      </ul>
+    {% endcall %}
+    {% call entry('Adaptive Inference and Uncertainty in Wearable Sensing', 'First author ' ~ refs('wang2026aegis'), '', 'by') %}
+      <ul>
+        <li>Developed {{ study_ref('wang2026aegis','Aegis-ES') }} to decide when a wearable needs a larger glucose prediction model. Used conformal risk control to limit the error introduced by skipping a computation.</li>
+        <li>Evaluated Aegis-ES on BIG-IDEAs, CGMacros and OhioT1DM. Estimated daily energy use fell by 66% at comparable 30-minute mean absolute error (15.2 vs. 15.4 mg/dL). Microcontroller latency per window fell by 29%.</li>
+        <li>Derived exact bounds on the number of glucose readings within a target range under sensor drift. On 211 glucose traces, these bounds matched three reference algorithms in all 6,804 comparisons.</li>
+      </ul>
+    {% endcall %}
   </section>
 {% endmacro %}
 
@@ -275,7 +230,7 @@
         <span class="title">{% for word in p.title.split() %}{{ ' ' if not loop.first }}{% if '-' in word %}<span class="compound">{{ word }}</span>{% else %}{{ word }}{% endif %}{% endfor %}.</span>
         <span class="venue">{{ venue(p, long_name=true) }}</span>
         {%- for label, href in p.links.items() %}
-          {%- if label != 'arXiv' or (not industry and 'DOI' not in p.links) %} <a class="ref link" href="{{ href }}">{{ label }}</a>{% endif -%}
+          {%- if label != 'arXiv' %} <a class="ref link" href="{{ href }}">{{ label }}</a>{% endif -%}
         {%- endfor %}
       </li>
     {% endfor %}
@@ -320,17 +275,23 @@
 {% macro academic_projects() %}
 <section>
   <h2>Collaborative Research and Industry Projects</h2>
-  {{ orchestration() }}
-  {{ prior() }}
-  {{ style_mamba() }}
-  {% call entry('Learning with noisy and incomplete labels', 'Dell Technologies', '', 'by') %}
+  {% call entry('LLM Post-Training, RLVR and Multi-Agent Coordination', 'Co-author ' ~ refs('wang2027priorlocking','zhang2027evosteer'), '', 'by') %}
     <ul>
-      <li>Studied self-training for visual perception when image annotations are unreliable. Co-invented a method for generating soft labels by tracing training examples back to their predecessors and combining the labels they inherit.</li>
+      <li>Built a testbed at Dell where coding agents work on real GitHub issues. Independent tests verify each patch. We count all attempts, including failures, when measuring the token cost of a successful repair.</li>
+      <li>Co-developed {{ study_ref('zhang2027evosteer','EvoSteer') }}. Trained Qwen3.5-9B with LoRA to coordinate agents and developed AnchorTB to assign credit to individual actions. On 128 <span class="compound">SWE-bench</span> Verified tasks, replacing GRPO with AnchorTB raised the share of issues resolved from 32.7% to 42.5% on average over five runs.</li>
+      <li>In {{ study_ref('wang2027priorlocking','Prior Locking in RLVR') }}, we studied why reinforcement learning with verifiable rewards can improve accuracy while favouring familiar solutions. PC-RLVR increased the diversity of correct solutions and improved Pass@64 on maths benchmarks.</li>
     </ul>
   {% endcall %}
-  {% call entry('Knowledge graphs, multimodal search and tool use', 'Dell Technologies', '', 'by') %}
+  {% call entry('Multimodal World Models and Visual Perception', 'Co-first author ' ~ refs('yang2027influencefield') ~ ' · First author ' ~ refs('wang2024stylemamba'), '', 'by') %}
     <ul>
-      <li>Built knowledge graphs from multiple data sources and connected image and text retrieval to tool calls. Tested how agents used evidence across successive steps and measured how extra context affected completion, latency and inference cost.</li>
+      <li>Co-developed {{ study_ref('yang2027influencefield','InfluenceField') }} to predict how a change in one part of a scene affects the rest. Adding the spatial model to Qwen3-VL-8B raised CausalVQA accuracy from 54.3% to 67.4%.</li>
+      <li>Designed {{ study_ref('wang2024stylemamba','StyleMamba') }} for text-guided image stylisation. Our 17M-parameter state space model took two seconds per image in our tests, compared with four seconds for the 28M-parameter CLIPstyler baseline.</li>
+    </ul>
+  {% endcall %}
+  {% call entry('Secure Tool Use and Infrastructure Diagnostics', 'Dell Technologies', '', 'by') %}
+    <ul>
+      <li>Prototyped multi-agent diagnosis and repair for iDRAC-managed servers. In lab tests the system blocked attempts to impersonate a trusted agent or install unauthorised software.</li>
+      <li>Built a retrieval-augmented generation prototype for Dell Unity. Co-invented a <a href="https://patents.google.com/patent/US11928141B1/en">case retrieval method</a> that predicts whether two incidents need the same fix even when users describe them differently.</li>
     </ul>
   {% endcall %}
 </section>
@@ -340,14 +301,14 @@
 <section>
   <h2>Guest Lectures, Academic Service and Knowledge Transfer</h2>
   <ul>
-    <li><i>University of Oxford, guest speaker.</i> Presented at the Human–AI (HAI) workshop in July 2025 and gave a guest lecture on agentic systems in November 2025.</li>
-    <li><i>Guest lectures and course materials.</i> Spoke at Tsinghua University, Fudan University and Shanghai Jiao Tong University. Designed practical AI exercises using a small autonomous vehicle.</li>
-    <li><i>Textbooks.</i> Wrote the section on computer vision and reinforcement learning in an autonomous driving textbook with Fudan colleagues. Co-authored a forthcoming book on large language models in agile product development.</li>
-    <li><i>Synced, part-time AI analyst ({{ roles.synced.when }}).</i> {{ synced | safe }}</li>
+    <li><i>Guest lectures.</i> Gave invited lectures on agentic systems at the University of Oxford and deep learning in healthcare at Imperial College London. Also gave guest lectures at Fudan University, Tsinghua University and Shanghai Jiao Tong University.</li>
+    <li><i>Workshop presentation.</i> Spoke at the University of Oxford’s Human–AI (HAI) workshop in July 2025.</li>
+    <li><i>Course materials and books.</i> Designed perception exercises using a small autonomous vehicle. Wrote the computer vision and reinforcement learning section of an autonomous driving textbook with Fudan colleagues. Co-authored a forthcoming book on LLMs in agile product development.</li>
     <li><i>Peer review.</i> AAAI Conference on Artificial Intelligence, International Conference on Learning Representations and The Web Conference (WWW).</li>
-    <li><i>Industry demonstrations.</i> Co-organised two <a href="{{ demos }}">IEEE ICIP 2021 demonstrations</a> on adapting models to changing data at the edge and using dataset distillation to support model updates in tiered storage systems.</li>
-    <li><i>Technology transfer.</i> Co-invented systems for <a href="https://patents.google.com/patent/US12650993B2/en">reusing data in LLM applications</a>, <a href="https://patents.google.com/patent/US12475163B2/en">text–vision retrieval</a> and <a href="https://patents.google.com/patent/US12548309B2/en">generating soft labels from prior examples</a>. Demonstrated research prototypes at Dell Technologies World and the China International Import Expo.</li>
-    <li><i>Open source.</i> Contributed to <a href="{{ tensor }}">TensorLayer 2.0</a> by updating kernel functions, implementing unit tests and writing technical tutorials.</li>
+    <li><i>Synced ({{ roles.synced.when }}).</i> {{ synced | safe }}</li>
+    <li><i>Public demonstrations.</i> Presented autonomous driving systems at the China International Import Expo in 2020 and 2021 and personalised 3D avatars for remote collaboration in 2022 and 2023.</li>
+    <li><i>Technology transfer.</i> Co-invented systems for <a href="https://patents.google.com/patent/US12650993B2/en">reusing data in LLM applications</a>, <a href="https://patents.google.com/patent/US12475163B2/en">text–vision retrieval</a> and <a href="https://patents.google.com/patent/US12548309B2/en">learning from soft labels</a>.</li>
+    <li><i>Open source.</i> Contributed to <a href="{{ tensor }}">TensorLayer 2.0</a> by updating kernel functions, adding unit tests and writing tutorials.</li>
   </ul>
 </section>
 {% endmacro %}

@@ -5,7 +5,7 @@
   <div class="zw-cv-top">
     <div>
       <p class="zw-cv-name">{{ U.name }}{% if U.name_alt != "" %} <span lang="en">{{ U.name_alt }}</span>{% endif %}</p>
-      <p class="zw-role"><span class="zw-k">{{ U.role_title }}</span><br />{{ U.role_org }}<br />{{ U.role_phd }}</p>
+      <p class="zw-role"><span class="zw-k">{{ U.role_title }}</span><br />{{ U.role_org }}<br /><span class="zw-k"><span class="zw-k">{{ U.role_phd }}</span><br />{{ U.phd_org }}</span><br />{{ U.phd_org }}</p>
     </div>
     <ul class="zw-cv-contact">
       <li>{% include zw_email.liquid %}</li>

@@ -1,208 +1,214 @@
 # Site copy. Keep the English and Chinese versions in sync.
 {
  "home": {
-  "bio": "2019 年加入戴尔时，我在运维日志里寻找系统故障的线索。如今，标着“成功”的任务记录也同样吸引我。智能体可能完成了你交代的任务，同时还做了一件你从未授权的事。\n\n我先后做过自动驾驶视觉感知和多模态检索，后来参与开发了戴尔销售和服务团队使用的多智能体助手。现在，我在戴尔负责一个小团队的技术工作，研究智能体安全和推理成本。我也和合作者一起研究智能体如何[在执行中调整计划](#zhang2027evosteer)，以及[如何评判它的行为](#wang2027majority)。在一项识别越权操作的实验中，我们比较了两种评判方式。预先选定一个模型单独评判，平衡准确率比五个模型多数表决高出 9.9 个百分点。\n\n我在牛津大学和帝国理工的博士研究聚焦于可穿戴设备如何调节血糖。我结合血糖预测和心电信号，判断何时通过耳部刺激迷走神经。餐后血糖有时会自行回落。如果它恰好在刺激后下降，怎样判断设备有没有起作用？这是我设计对照研究时想回答的问题。",
+  "bio": "在戴尔，我开发了一个能替人买电脑的智能体。告诉它需求和预算，它会从多家商户的实时报价中挑出合适的机型，在沙盒里下单。一次测试中，我们故意把以美分计的报价读成了美元。系统拦住了订单。如果只按下单成功率打分，这次正确的决定反而会被判错。\n\n2019 年加入戴尔后，我先后做过存储故障诊断、自动驾驶感知和多模态检索，后来开始为企业客户开发智能体。我现在负责[智能体安全](/zh/initiatives/#agent-security)和[大模型 Tokenomics](/zh/initiatives/#tokenomics)的技术研究。我和合作者一起研究怎样让智能体[从最终结果中学会改进每一步](#zhang2027evosteer)，以及[自动评测何时会误判](#wang2027majority)。\n\n我在牛津大学和伦敦帝国理工学院的博士研究聚焦医疗中的人机协作。餐后血糖本就可能自行回落，可穿戴设备该在什么时候建议使用者刺激迷走神经？我建立了[生理世界模型](/zh/initiatives/#wearable)，模拟进食、胰岛素和 GLP-1 类药物对血糖的影响。这样，我可以在同一个虚拟患者身上比较立即刺激、延后刺激和不刺激时的血糖变化。",
   "tiles": [
    {
-    "label": "研究",
+    "label": "代表性研究",
     "head": "6 篇 CCF-A 论文",
-    "sub": "AAAI 2027 接收 4 篇，ICLR 2027 接收 2 篇。另有 2 篇 CCF-B（ECAI、ISCAS）和 1 篇 ACM Transactions 期刊论文。"
+    "sub": "AAAI 2027 接收 4 篇，ICLR 2027 接收 2 篇。另有 2 篇 CCF-B 和 1 篇 ACM Transactions 期刊论文。"
    },
    {
-    "label": "专利发明",
+    "label": "发明专利",
     "head": "76 项已授权美国专利",
-    "sub": "另有 141 项已公开美国专利申请，涵盖多模态 AI 等方向。"
+    "sub": "另有 141 项已公开的美国专利申请，涵盖人工智能与计算系统等领域。"
    },
    {
-    "label": "基金与项目",
-    "head": "12 个戴尔参与的欧盟项目",
-    "sub": "担任戴尔团队的共同研究者（Co-I），与高校和企业合作申请并开展欧盟 Horizon 项目。"
+    "label": "科研资助",
+    "head": "11 个欧盟 Horizon 项目",
+    "sub": "代表戴尔担任共同研究者（Co-I），参与 Horizon 2020 与 Horizon Europe 两期计划。"
    },
    {
-    "label": "学术交流",
-    "head": "2 次受邀分享",
-    "sub": "在牛津大学 Human–AI 研讨会上作专题分享，另在该校作智能体系统讲座。"
+    "label": "受邀讲座",
+    "head": "5 所高校",
+    "sub": "牛津大学、伦敦帝国理工学院、复旦大学、清华大学和上海交通大学。"
    }
   ],
   "featured": [
    {
+    "title": "最后的奖励该归功于哪一步？",
+    "body": "在 EvoSteer 中，我们训练模型协调多个智能体，并研究怎样给每一步决策分配奖励。在 SWE-bench Verified 的 128 个任务上，将 GRPO 换成 AnchorTB 后，平均问题解决率从 32.7% 提升到 42.5%。",
+    "evidence": "[EvoSteer](#zhang2027evosteer) · ICLR 2027 已接收 · [代码](https://github.com/beita6969/evosteer)"
+   },
+   {
     "title": "裁判越多，判断越准吗？",
-    "body": "在一组独立任务中，预先选定的单个模型对智能体表现的判断，比五个模型多数投票的平衡准确率高 9.9 个百分点。换成一组开放权重的模型后，差距只有 0.7 个百分点。",
-    "evidence": "[When Majority Vote Hurts](https://arxiv.org/abs/2612.11523) · AAAI 2027"
+    "body": "我们让大模型从 1,131 次智能体运行记录中识别越权操作。预先选定的单个模型比五个模型多数表决的平衡准确率高出 9.9 个百分点。换成一组开放权重模型后，差距仅有 0.7 个百分点。",
+    "evidence": "[When Majority Vote Hurts](#wang2027majority) · AAAI 2027 已接收"
    },
    {
-    "title": "场景变了，答案会怎样变？",
-    "body": "我们训练多模态模型，让它预测场景中一处变化对其他部分的影响。在 CausalVQA 上，InfluenceField 将基础模型 Qwen3-VL-8B 的整体准确率从 54.3% 提高到 67.4%。",
-    "evidence": "[InfluenceField](https://arxiv.org/abs/2609.07874) · AAAI 2027"
-   },
-   {
-    "title": "究竟哪一步起了作用？",
-    "body": "只看最终得分，很难知道该改哪一步。在 EvoSteer 中，我们用 LoRA 微调了一个 9B 模型，让它在任务执行过程中调整多智能体的协作方式，并用固定的参照策略估计每个动作的贡献。",
-    "evidence": "[EvoSteer](https://arxiv.org/abs/2609.38661) · ICLR 2027 · [代码](https://github.com/beita6969/evosteer)"
+    "title": "模型的信心能预测人的判断吗？",
+    "body": "我们分析了 28,168 次人机协作决策。模型展示的置信度能较准确地预测它自身的正确率，但用同一个数字预测人采纳建议后能否作出正确判断，偏差就大得多。",
+    "evidence": "[Calibrated Reliance](#wang2026reliance) · ACM Transactions on Social Computing，2026"
    }
   ],
-  "timeline.title": "从边缘 AI 到智能体评测",
-  "timeline.note": "色条表示研究时间，数字圆点表示相应年份发表或接收的论文数，红点表示欧盟项目启动时间。SERENA 于 2017 年启动，早于我加入戴尔的时间。",
+  "timeline.title": "从边缘 AI 到自主智能体",
+  "timeline.note": "横条代表我开展研究的时间，圆圈内的数字是该年发表或接收的论文数，红点表示我参与的欧盟 Horizon 项目启动时间。",
   "featured.title": "三个研究问题",
-  "pubs.lede": "近期成果包括 AAAI 2027 的 4 篇第一作者或共同第一作者论文、ICLR 2027 的 2 篇合著论文。星号表示共同第一作者。完整列表见论文页面。"
+  "pubs.lede": "AAAI 2027 接收了我以第一作者和共同第一作者身份参与的论文各两篇，ICLR 2027 接收了两篇合著论文。星号表示同等贡献。完整列表见论文页面。"
  },
  "research": {
-  "intro": "我研究 AI 系统如何从不完全可靠的反馈中学习。图像标注可能出错，传感器会漂移，多个语言模型也会犯同一个错误。我想知道如何发现这些偏差，以及需要补充什么证据，才值得改变判断。",
+  "intro": "补丁通过了测试，究竟是哪一步修好了问题？餐后血糖回落，如果没有干预，结果又会怎样？我研究的是，怎样从观察到的反馈中判断一次行动起了多大作用。",
   "ground": {
-   "question": "当标注既少又不准确时，模型能学到什么？",
-   "body": "我借助受物理启发的先验（包括势能最小化与油水分离特征正则）开展含噪标签学习、自训练与数据集蒸馏研究（NeurIPS 2022 研讨会、ACCV 2022 研讨会、ICIP 2023）。对紧凑结构的同样重视也支撑了点云表征与基于状态空间模型的视觉生成研究（ICIP 2023、ECAI 2024）。"
+   "question": "道路标注有误时，车辆还能学到什么？",
+   "body": "当感知模型为新图像生成训练标签时，早期的错误可能在多轮训练中被反复强化。为此，我研究了考虑预测不确定性的道路分割自训练方法，以及如何把大型图像集蒸馏为更小的训练集。我也研究过如何从稀疏三维点云重建表面，以及如何用紧凑的状态空间模型根据文本调整图像风格。"
   },
   "model": {
-   "question": "场景或生理信号出现变化时，模型如何预测后续影响？",
-   "body": "在 *InfluenceField*（AAAI 2027）中，我们训练多模态模型，追踪局部变化对整个场景的影响。我的博士研究结合微分方程与神经网络，刻画血糖变化。*Aegis-ES*（ISCAS 2026）则把保形推理用于采样稀疏的血糖监测。"
+   "question": "换一种选择，结果会有什么不同？",
+   "body": "我的博士研究聚焦医疗健康中的人机协作。我用生理世界模型模拟进食、GLP-1 类药物、胰岛素和神经刺激对血糖的影响，在虚拟患者上训练强化学习智能体，比较它们建议的刺激时机。在另一项视觉研究 [*InfluenceField*](#yang2027influencefield)（AAAI 2027 已接收）中，我们预测局部变化如何影响场景中的其他物体。"
   },
   "govern": {
-   "question": "哪些信号能说明智能体确实完成了任务？",
-   "body": "我研究裁判模型的选择如何影响投票结果、音频适配器为何能通过常规验证却在特定输入下出错，以及人们如何使用模型给出的置信度。两篇 ICLR 合作论文分别研究强化学习下正确解法的多样性，以及如何评估工具调用型智能体每一步的贡献。"
+   "question": "智能体完成了任务，就一定符合用户的意图吗？",
+   "body": "服务器诊断智能体可能正确定位故障，却在未经许可的情况下直接修改配置。我研究怎样从操作记录中识别这种越权行为。在 [*When Majority Vote Hurts*](#wang2027majority)（AAAI 2027 已接收）中，我们证明，仅凭评委之间的一致程度，无法判断哪种评判方式更准确。我也研究人在采纳 AI 建议时如何理解置信度。"
   },
   "ai4s": {
    "question": "当测量点有限或传感器发生漂移时，哪些结论仍然成立？",
    "body": "我与牛津大学和帝国理工的同事研究如何根据有限的测量数据为吸附分离材料排序。在血糖监测中，我们计算传感器发生漂移时，读数落在指定范围内的次数上下界。三篇手稿都在审稿中，各项目页面提供代码与数据。"
   },
-  "band": "大模型后训练也面临这个问题。奖励可以告诉我们一道题做对了，却未必能说明哪一步最关键，或者还有哪些正确解法被忽略了。",
+  "band": "大模型后训练中的最终奖励很难告诉我们哪一步真正有用。在《[EvoSteer](#zhang2027evosteer)》中，我们研究如何给多个智能体的决策分配奖励。在《[Prior Locking in RLVR](#wang2027priorlocking)》中，我们研究为什么基于可验证奖励的强化学习能提升准确率，却可能限制模型探索不同解法。两篇论文均已被 ICLR 2027 接收。",
   "next": [
-   "面对新任务，至少需要多少人工标注，才能判断用单个裁判还是多数投票更可靠？",
-   "如何检验加载第三方适配器后，智能体使用工具的行为是否改变？",
-   "多推理一步，准确率的提升何时值得额外的延迟和能耗？"
+   "交易条件发生变化时，智能体在什么情况下应该重新征求用户授权？",
+   "把失败尝试消耗的 token 也算进去，多一轮推理能在多大程度上提高代码修复通过独立测试的概率？",
+   "如何区分迷走神经刺激的作用与餐后血糖的自然回落？"
   ],
-  "description": "研究感知、科学测量与智能体如何应对不可靠的反馈。",
+  "description": "智能体评测、大模型后训练、医疗健康领域的人机协作与数据高效学习。",
   "next.title": "当前开放问题",
   "papers.lede": "以下按研究问题列出论文，星号表示共同第一作者。",
   "ai4s.title": "科学智能（AI for Science）",
   "ai4s.meta": "化学与生物学数据"
  },
  "initiatives": {
-  "intro": "在戴尔，我关注两个决定智能体能否真正派上用场的问题。智能体采取的行动是否可信？多执行一步是否值得？我还与欧洲高校及产业伙伴合作，研究边缘计算和系统安全。",
+  "intro": "当大模型可以花钱、修改服务器配置或提交代码时，该怎样判断它做得好不好？在戴尔首席技术官办公室，我研究智能体执行这些任务时有没有越权，以及多花的算力能否带来更好的结果。",
   "agentsec": {
-   "what_we_are_building": "我们研究 LLM 智能体在对抗输入、不可信第三方适配器与自动评测裁判团下的失效机制。相关工作面向拟部署的智能体工作流，开发审计协议、供应链验证测试以及面向人类认知的置信度传达方法。",
-   "outputs": "3 篇被 AAAI 2027 接收的论文（*When Majority Vote Hurts*；*Local Epidemiology, Global Priors*；*Untrusted Audio Adapters*），1 篇 ACM Transactions on Social Computing 论文（2026），已授权美国专利（*Secure Searchable Encryption with Semi-Hidden Access Control*；*Computing Systems and Methods for Multi-Modal Authentication and Learning*）及 1 项已公开的专利申请（*Privacy-Preserving Predictive Modeling System and Method*）。",
-   "why_it_matters": "即使工具调用失败，智能体也可能给出看起来可信的答案。评测时需要同时检查它采取的行动和返回的文字。"
+   "what_we_are_building": "智能体把任务交给另一个智能体时，怎样避免授予超出用户许可范围的权限？",
+   "outputs": "在自主采购原型中，智能体比较多家商户的实时报价，在沙盒里下单购买笔记本电脑。在另一个基于戴尔 iDRAC 的原型中，多个智能体协作诊断和修复服务器故障。",
+   "why_it_matters": "我们在结账测试中故意把美分读成美元，系统成功拦截了异常订单。在服务器实验环境中，我们还测试了系统能否拦截冒用智能体身份和未经授权的软件变更。",
+   "application": "自主采购与服务器管理"
   },
   "tokenomics": {
-   "what_we_are_building": "我们研究推理步数、检索到的上下文和工具调用如何影响完成一项任务所需的成本、时间与能耗。",
-   "outputs": "评估多步任务各阶段的 token 用量，包括模型为回答问题额外读取的上下文。",
-   "why_it_matters": "简短的答案也可能经过多次调用。统计整项任务的开销，才能判断多执行哪一步值得。"
+   "what_we_are_building": "多调用一次模型，能把解决问题的概率提高多少？这次调用值得花多少 token？",
+   "outputs": "我搭建了一个编程智能体评测环境。智能体处理真实的 GitHub 问题，独立评测程序验证它提交的补丁。每个任务都可以从首次调用模型追踪到验证通过或尝试失败。",
+   "why_it_matters": "我们把所有尝试消耗的 token 相加，包括失败和重试的开销，再除以通过独立验证的修复数。即使两个智能体解决了相同的问题，也能比较它们各自付出的代价。",
+   "application": "编程智能体评测"
   },
-  "eu": "我担任戴尔团队的共同研究者（Co-I），与高校和企业伙伴共同组建联盟、撰写申请书并开展研究。我参与的 11 个 Horizon 项目于 2021 至 2026 年间启动。另列的 SERENA 项目在我加入戴尔前已启动。",
-  "description": "戴尔研究方向、12 个获资助欧盟 Horizon 项目，以及论文与专利背后的研究经历。",
+  "eu": "我代表戴尔担任共同研究者（Co-I），与高校和企业伙伴共同组建研究联盟、撰写申请书并开发原型。以下是其中的三项合作。",
+  "description": "我在戴尔的研究和担任共同研究者的 11 个欧盟 Horizon 资助项目。",
   "glance.title": "概览",
-  "current.lede": "戴尔首席技术官办公室当前两项研究计划：Agent Security 与 Tokenomics。",
-  "eu.note": "项目链接指向欧盟委员会的公开记录。戴尔的参与机构为 EMC Information Systems International Unlimited Company。",
-  "programmes.lede": "支撑论文与专利的 5 项早期及在研研究计划，展示一个领域的约束如何启发下一阶段的工作。"
+  "current.lede": "我在戴尔负责智能体安全和大模型 Tokenomics 的技术研究，评测场景包括自主采购、软件工程和基础设施管理。",
+  "eu.note": "点击项目名可查看欧盟委员会 CORDIS 的项目记录。戴尔以 EMC Information Systems International Unlimited Company 的名义参与。",
+  "programmes.lede": "从运维日志里识别故障，到理解图像，再到让智能体依据检索结果执行任务，下面按我参与研究的时间列出五个方向。"
  },
  "programme": {
   "edge": {
-   "what_we_were_building": "我们面向存储与服务运维构建 AIOps 与边缘 AI 方法，涵盖跨领域日志分诊、多源知识图谱与边缘模型更新。目标是在严苛的终端算力与延迟预算下，从含噪分布式遥测数据中提取运维信号。",
-   "outputs": "已授权美国专利（*Knowledge Graph Management Based on Multi-Source Data*；*Method, Device, and Program Product for Processing Sample Data in Internet of Things Environment*；*Managing Operation of Data Processing Systems Using Time-Weighted Telemetry Data*）及 1 项已公开的专利申请（*LogGenie: Transformer-Based AIOps Solution for Cross-Domain Log Anomaly Detection*）。",
-   "result": "交付了面向存储与服务运维的 AIOps 与边缘 AI 概念验证，并形成 3 项已授权美国专利。",
-   "led_to": "标注缺失或错误时，视觉模型如何学习？"
+   "what_we_were_building": "同一种故障，在两个工单里可能有截然不同的描述。不同存储系统记录同类故障的日志格式也可能完全不同。",
+   "outputs": "我研究跨产品的日志异常检测，并参与发明了[工单检索方法](https://patents.google.com/patent/US11928141B1/en)，预测两起故障是否可能适用同一个修复方案。",
+   "result": "在戴尔 Isilon 存储系统上，我研究如何给缺陷报告分派处理团队，并找出对工程师有帮助的日志片段和知识库文章。",
+   "led_to": "如果训练用的标签本身就不可靠，模型还能学到什么？"
   },
   "adas": {
-   "what_we_were_building": "我们围绕含噪标签、稀缺标注与紧凑训练集，构建自动驾驶感知概念验证。借助势能最小化与油水分离等物理启发先验，我们开发了含噪标签学习、不确定性感知自训练与数据集蒸馏方法。",
-   "outputs": "2 篇 NeurIPS 2022 研讨会论文（ML4AD）、1 篇 ACCV 2022 研讨会论文、1 篇 ICIP 2023 论文、1 本合著自动驾驶教材，以及已授权美国专利（*Label Inheritance for Soft Label Generation in Information Processing System*；*Defense against Adversarial Example Input to Machine Learning Models*）。",
-   "result": "形成了一系列衔接紧密的数据高效学习论文、已授权专利及 1 本合著自动驾驶教材。",
-   "led_to": "紧凑的表示能否保留重建三维场景所需的几何信息？"
+   "what_we_were_building": "道路图像的人工标注有限。用模型自己的预测继续训练，可能在多轮迭代中不断放大早期的错误。",
+   "outputs": "我研究了考虑不确定性的道路分割自训练方法和数据集蒸馏。相关成果发表于 2022 年 NeurIPS、ACCV 的研讨会和 ICIP 2023，并获得了[软标签学习相关专利](https://patents.google.com/patent/US12548309B2/en)。",
+   "result": "2020 和 2021 年，我在中国国际进口博览会上演示了能融合摄像头和其他传感器数据、识别障碍物与可行驶区域的自动驾驶车辆。",
+   "led_to": "从稀疏的观测点中，能还原多少三维场景？"
   },
   "3d": {
-   "what_we_were_building": "我们从稀疏点云重建场景，并让语音、文本或视频驱动数字人的表情。核心难点是视角或输入改变后，如何保留几何细节。",
-   "outputs": "1 篇 ACCV 2022 研讨会论文、2 篇 ICIP 2023 论文、1 篇 ICIP 2022 论文；1 项已授权美国专利（*Artificial Intelligence-Driven Avatar-Based Personalized Learning Techniques*）与 2 项已公开的专利申请（*Generating Three-Dimensional Images Using Transformer-Based and Diffusion-Based Artificial Intelligence Techniques*；*Machine Learning-Based Generation of Outputs in Augmented Reality Environments*）；在 CIIE 2022/2023 与戴尔科技峰会（中国）进行公开演示。",
-   "result": "相关研究从点云论文走向公开演示与 3D 生成方向专利申请。",
-   "led_to": "怎样让助手既能检索文本，也能找到相关图像？"
+   "what_we_were_building": "人的表情、头部姿态和观察视角不断变化，怎样让人仍能一眼认出屏幕里的数字人是谁？",
+   "outputs": "我研究了点云重建以及由语音、视频或文本驱动的面部动画。相关成果发表于 ICIP 主会和 ACCV 研讨会，并有一项[数字人生成专利申请](https://patents.google.com/patent/US20230237723A1/en)已公开。",
+   "result": "我们在 2022 和 2023 年的中国国际进口博览会以及戴尔科技峰会（中国）上演示了面向远程协作的个性化数字人。",
+   "led_to": "能否用一句话在长视频里找到某个具体动作？"
   },
   "genai": {
-   "what_we_were_building": "我们先让检索系统能从文本和图像中找到依据，再接入工具，使助手可以查找背景信息、选择合适的函数，并将执行结果交给下一个智能体。",
-   "outputs": "*StyleMamba*（ECAI 2024）、*InfluenceField*（AAAI 2027）、已授权美国专利（*Method and System for a Text-Vision Retrieval Framework*；*Interactive User Assistance System with Rich Multimodal Content Experience*；*Data Asset Reutilization Engine for Enhancing LLM Agent-Based Data Systems*）及 1 项已公开的专利申请（*Edge-Based Video Content Search with Multimodal Content Understanding*）。",
-   "result": "该研究计划产出的多智能体 LLM 助手已获戴尔销售与服务团队采用。",
-   "led_to": "如何检查调用工具的智能体是否完成了任务，代价又是多少？"
+   "what_we_were_building": "工程师提出一个问题，答案可能在手册的示意图中、维修视频的某一步里，也可能需要查询系统的实时状态。",
+   "outputs": "我研究了[图文跨模态检索](https://patents.google.com/patent/US12475163B2/en)和维修视频的时序定位，为戴尔 Unity 开发了检索增强生成原型，并演示了大模型如何通过函数调用管理 PowerStore 和多云资源。",
+   "result": "戴尔销售和服务团队采用了我们开发的多智能体助手，用于根据客户需求匹配基础设施方案和诊断设备故障。",
+   "led_to": "怎样判断智能体下一步要做的事是否得到用户授权？"
   },
   "wearable": {
-   "what_we_were_building": "该研究计划与我在牛津大学及帝国理工的博士研究同步推进，涵盖可穿戴血糖感知、基于摄像头的生命体征监测以及可穿戴数据隐私保护。我们开发融合机理与神经网络的混合模型以及风险自适应保形方法，以实现可靠的事件稀疏生理监测。",
-   "outputs": "*Aegis-ES*（ISCAS 2026）、面向 GLP-1 血糖动力学的混合 ODE—神经网络模型（预印本），以及已公开的美国专利申请 *Physical and Virtual Object Attention Tracking for a User Device Comprising Multiple Sensors*。",
-   "result": "与伦敦帝国理工学院合作完成，相关感知方法配套开放代码，其中混合 ODE 实现已发布于 GitHub。",
-   "led_to": "传感器发生漂移之后，有关血糖曲线的哪些判断仍然可靠？"
+   "what_we_were_building": "餐后血糖即便没有干预也可能自然回落。只预测血糖走势，无法判断干预本身能带来多大变化。",
+   "outputs": "我建立了生理世界模型，模拟进食、GLP-1 类药物、胰岛素和神经刺激对血糖的影响。在 [Aegis-ES](/zh/research/#wang2026aegis)（ISCAS 2026）中，我还研究了可穿戴设备何时可以切换到更小的预测模型以节省电量。",
+   "result": "在牛津大学和帝国理工的博士研究中，我在虚拟患者身上比较不同的强化学习策略，并回放记录的血糖和心脏信号，研究设备何时应该建议使用者进行刺激。",
+   "led_to": "怎样设计对照研究，才能把刺激的作用与自然的餐后血糖变化区分开？"
   }
  },
  "experience": {
-  "intro": "我于 2019 年加入戴尔首席技术官办公室，先后在中国和欧洲工作。研究从边缘计算和计算机视觉，逐渐延伸到检索、工具调用和智能体评测。2024 年开始攻读博士学位，2025 年晋升为 Principal Engineering Technologist。",
+  "intro": "我在 2019 年加入戴尔首席技术官办公室。起初，我研究怎样从日志和图像中发现问题。现在，我开发能根据诊断结果执行操作的智能体，也研究怎样确认操作得到授权、修复确实有效。",
   "patents": "作为发明人，我参与的美国专利中已有 76 项获授权，另有 141 项申请已公开，涉及边缘计算、计算机视觉、多模态检索和智能体系统。",
   "collab": [
-   "与产品团队开发原型，其中多智能体助手获戴尔销售与服务团队采用。",
-   "与工程师合作，将研究原型转化为发明披露与公开演示。",
-   "为产品团队评估新兴 AI 技术并提供建议。"
+   "开发自主采购智能体，比较多家商户的实时报价，在预算内完成沙盒下单，并测试结账金额与商品标价不一致时系统能否及时拦截。",
+   "为戴尔销售和服务团队开发了已投入使用的多智能体助手。我还为 Unity 开发了检索增强生成原型，并演示如何用自然语言管理 PowerStore。",
+   "基于 iDRAC 开发服务器诊断与修复原型，在实验环境中成功拦截了冒用可信智能体身份和部署未经授权软件的尝试。"
   ],
-  "awards": "戴尔 ISG 黑客松（Dell ISG Hackathon）——AI、Edge 与 Multi-cloud 三个赛道全球优胜者。",
-  "description": "研究经历、教育背景、已授权美国专利与产业合作。",
+  "awards": "2020 和 2021 年，我在中国国际进口博览会上演示自动驾驶技术。2022 和 2023 年，我又在进博会上展示了面向远程协作的三维数字人。",
+  "description": "职业经历、博士研究与产业合作。",
   "patents.note": "数量根据 2026 年 12 月 4 日 Google Patents 中戴尔与 EMC 的公开记录统计。项目页面分别标明已授权专利与已公开申请。"
  },
  "cv": {
-  "summary": "我研究如何在反馈本身也会出错时训练和评测智能体。研究涵盖强化学习使用的奖励信号、智能体调用工具时采取的行动，以及人们借助 AI 做出的决策。",
+  "summary": "我研究 AI 何时可以替人作出决定。在戴尔，我研究智能体安全、大模型后训练以及每项通过验证的任务所消耗的资源。我的博士研究聚焦可穿戴设备何时应该建议使用者进行神经刺激。",
   "role.principal": [
-   "对照智能体实际执行的操作与它报告的结果，评估工具调用是否可靠。研究裁判模型的选择、投票规则和第三方适配器如何影响评测。",
-   "分析完成一项任务所需的多轮模型和工具调用，研究上下文长度对延迟、能耗及推理成本的影响。",
-   "与欧洲高校和产业伙伴共同撰写科研申请书，参与联合研究。"
+   "开发自主采购智能体，比较多家商户的实时报价，在沙盒里按预算下单。在一次模拟测试中，报价单位从美分误读成了美元，系统拦截了异常订单。",
+   "研究智能体安全和大模型 Tokenomics。搭建编程智能体评测环境，独立验证针对真实 GitHub 问题的补丁，将失败尝试消耗的 token 计入每次有效修复的成本。",
+   "基于戴尔 iDRAC 开发多智能体服务器诊断和修复原型。在实验环境中，系统拦截了冒用智能体身份和安装未经授权软件的尝试。"
   ],
   "role.senior": [
-   "构建文档与图像的多模态检索系统，将检索接入函数调用，并测试多个智能体在任务中如何传递信息。团队开发的多智能体助手获戴尔销售和服务团队采用。",
-   "研究点云重建以及由语音、视频和文本驱动的数字人，于 2022 和 2023 年公开展示相关成果。",
-   "开发文本引导图像风格迁移模型 *StyleMamba*（ECAI 2024）。2024 年起研究智能体工作流的安全性与推理成本。"
+   "为戴尔销售和服务团队使用的多智能体助手开发多模态检索和函数调用功能。用户可以用一句话找到手册里的示意图或维修视频中的具体步骤。",
+   "为戴尔 Unity 开发检索增强生成原型，并演示如何用自然语言跨不同管理接口操作 PowerStore 和多云资源。",
+   "开发三维重建及面部动画方法。用语音、视频或文本驱动表情变化时，数字人仍能保持说话者的面部特征。"
   ],
   "role.engineer": [
-   "利用多源数据构建知识图谱，开发检测服务日志异常和更新边缘设备模型的原型。",
-   "面向自动驾驶融合相机与其他传感器的数据，研究含噪标注下的感知模型训练，以及如何把大型图像数据集蒸馏为小型训练集。"
+   "为戴尔 Isilon 开发日志分类模型，参与发明工单检索方法，在用户描述不同的情况下识别可能适用相同修复方案的故障。",
+   "在小型自动驾驶车辆上融合传感器数据，识别障碍物与可行驶区域。研究标注有限时，自训练如何避免放大道路分割模型的早期错误。"
   ],
   "role.phd": [
-   "结合血糖预测与心电信号，为可穿戴设备选择餐后经耳刺激迷走神经的时机。设计受 GLP-1 调节机制启发的控制策略，用历史记录回放评估决策效果。"
+   "研究方向为医疗健康领域的人机协作。我建立了生理世界模型，模拟进食、GLP-1 类药物、胰岛素和神经刺激对血糖的影响，并用强化学习在虚拟患者身上比较不同的刺激时机。"
   ],
   "areas": [
    [
-    "大模型裁判",
-    "我们证明，仅凭投票结果，无法判断多数票和单个裁判哪个更准。在独立任务上，预先选定的单个裁判比五个模型多数投票的平衡准确率高 9.9 个百分点。换成一组开放权重的模型，差距为 0.7 个百分点。"
+    "智能体评测与授权边界",
+    "我们证明，仅凭投票结果无法判断单个评委与评委团哪方更准确。在 1,131 次智能体运行记录中，预先选定的单个模型比五个模型多数表决的平衡准确率高出 9.9 个百分点。"
    ],
    [
-    "强化学习与智能体",
-    "在合作研究中，我们分析了为何可验证奖励强化学习（RLVR）会将概率集中到模型原本熟悉的解法上。在 EvoSteer 中，我们估计各步行动的贡献，让智能体在执行过程中调整协作方式。"
+    "大模型后训练与 RLVR",
+    "在《EvoSteer》中，我们研究如何衡量多智能体协作中每一步的贡献。在《Prior Locking in RLVR》中，我们发现基于可验证奖励的强化学习能提高准确率，同时可能强化模型对已有解法的偏好。两篇论文均已被 ICLR 2027 接收。"
    ],
    [
-    "多模态推理",
-    "在 InfluenceField 中，我们训练视觉语言模型预测局部干预的影响。加入空间模型后，Qwen3-VL-8B 在 CausalVQA 上的整体准确率从 54.3% 提高到 67.4%。"
+    "多模态世界模型",
+    "在《InfluenceField》中，我们训练视觉语言模型预测移动一个物体对场景其余部分的影响。加入空间模型后，Qwen3-VL-8B 在 CausalVQA 上的准确率从 54.3% 提高到 67.4%。"
    ],
    [
-    "人机决策",
-    "我们提出依赖校准误差（Reliance Calibration Error），衡量模型展示的置信度与人借助 AI 做出最终决策的准确率是否一致。"
+    "人机协作决策",
+    "我提出依赖校准误差，衡量人看到的模型置信度能否预测人最终判断的准确率。在 28,168 次决策中，模型的置信度对自身正确率的预测更准确，对人最终选择的预测偏差更大。"
+   ],
+   [
+    "可穿戴智能",
+    "我结合血糖预测与心脏信号，研究耳戴设备何时应建议使用者刺激迷走神经。我在模拟环境中比较不同策略，并用历史数据回放决策过程。在 Aegis-ES 中，我研究何时可以切换到更小的预测模型，在维持预测精度的同时节省电量。"
    ]
   ],
   "demos": [
-   "在 2022、2023 年中国国际进口博览会和戴尔科技峰会（中国）以及 Dell Technologies World 上公开展示研究原型。"
+   "在戴尔科技峰会（中国）和 Dell Technologies World 公开演示研究原型。"
   ],
-  "pubs.lede": "AAAI 2027 接收 4 篇（第一作者 2 篇、共同第一作者 2 篇），ICLR 2027 接收 2 篇合著论文。代表作包括 6 篇 CCF-A、2 篇 CCF-B 会议论文和 1 篇 ACM Transactions 期刊论文。星号表示共同第一作者。在审和修回稿单列。",
+  "pubs.lede": "AAAI 2027 接收 4 篇（第一作者 2 篇、共同第一作者 2 篇），ICLR 2027 接收 2 篇合著论文。代表作包括 6 篇 CCF-A、2 篇 CCF-B 会议论文和 1 篇 ACM Transactions 期刊论文。星号表示同等贡献。在审和修回稿单列。",
   "patents.lede": "作为发明人，参与已授权美国专利 76 项，另有 141 项美国专利申请已公开。权属人为戴尔或 EMC，统计依据为 2026 年 12 月 4 日的 Google Patents 记录。",
-  "eu.lede": "我担任戴尔团队的共同研究者（Co-I），与高校和企业伙伴共同组建联盟、撰写申请书并开展研究。我参与的 11 个 Horizon 项目于 2021 至 2026 年间启动。另列的 SERENA 项目在我加入戴尔前已启动。",
+  "eu.lede": "我代表戴尔担任 11 个欧盟 Horizon 资助项目的共同研究者（Co-I），与高校和企业伙伴共同组建研究联盟、撰写申请书并开发原型。",
   "role.synced": [
-   "撰写[《从word2vec开始，说下GPT庞大的家族系谱》](https://cloud.tencent.com/developer/article/1731421)，从词向量和注意力机制讲到 Transformer 与 GPT-3。机器之心随后在 [ChatGPT 专题](https://cloud.tencent.com/developer/article/2222718)中推荐了这篇文章。  \n其他文章涉及[博弈论与多智能体强化学习](https://cloud.tencent.com/developer/article/1530214)、[主题模型评估](https://cloud.tencent.com/developer/article/1590453)、[蛋白质折叠预测](https://cloud.tencent.com/developer/article/1558623)和 [word2vec 的跨领域应用](https://cloud.tencent.com/developer/article/1665924)。"
+   "撰写[《从word2vec开始，说下GPT庞大的家族系谱》](https://cloud.tencent.com/developer/article/1731421)（[微信原文](https://mp.weixin.qq.com/s?__biz=MzA3MzI4MjgzMw==&mid=2650798946&idx=1&sn=7ab78e435d1dfe671168e915b42aa98b)），从词向量和注意力机制讲到 Transformer 与 GPT-3。机器之心在 [ChatGPT 专题](https://cloud.tencent.com/developer/article/2222718)中推荐了这篇文章。  \n其他文章涉及[博弈论与多智能体强化学习](https://cloud.tencent.com/developer/article/1530214)、[主题模型评估](https://cloud.tencent.com/developer/article/1590453)、[蛋白质折叠预测](https://cloud.tencent.com/developer/article/1558623)和 [word2vec 的跨领域应用](https://cloud.tencent.com/developer/article/1665924)。"
   ],
   "role.msc": [
    "均分 77%。系统学习机器学习、强化学习和概率推理。在 ROAD2H 项目中，结合贝叶斯网络与逻辑推理，整合临床数据和专家知识。"
   ],
   "opensource": [
-   "参与 [TensorLayer 2.0](https://github.com/tensorlayer/TensorLayer) 迁移，更新内核函数，补充单元测试并编写教程。",
-   "公开了[人机协作决策](https://github.com/OliverDOU776/From-Calibrated-Confidence-to-Calibrated-Reliance)和[血糖动力学混合建模](https://github.com/OliverDOU776/Hybrid-ODE-for-GLP-1-and-Glucose)的代码，并参与 [EvoSteer](https://github.com/beita6969/evosteer) 合作研究。"
+   "参与 [TensorLayer 2.0](https://github.com/tensorlayer/TensorLayer) 迁移，更新内核函数，补充单元测试并编写教程。"
   ],
   "eu.examples": [
-   "CLEVER 项目中，研究面向边缘计算的三维重建及语音、视频与文本驱动的数字人。",
-   "NEARDATA 项目中，开发小型自动驾驶车辆的传感器融合与视觉感知方法。"
+   "在 CLEVER 项目中，我为远程协作开发了三维数字人重建及面部动画方法，让数字人的表情随语音、视频或文字变化。",
+   "在 NEARDATA 项目中，我在小型自动驾驶车辆上融合摄像头与其他传感器数据，识别障碍物和可行驶区域。",
+   "在 SILVANUS 项目中，我开发了可解释推荐系统，分析随时间变化的数据，识别新趋势，并向读者说明每项建议的依据。"
   ]
  },
  "publications": {
   "description": "会议论文、期刊文章、研讨会论文与在审手稿。星号表示共同第一作者。",
   "review.title": "在审与修回稿",
-  "review.lede": "以下在审和修回的手稿单独列出，不计入论文统计。可通过相应的项目主页查看已公开的预印本、代码和数据。"
+  "review.lede": "《Production and Operations Management》的一篇稿件已进入小修阶段（Minor revision）。另有三篇在审稿件。上述稿件均未计入已发表或接收的论文。"
  },
  "site": {
-  "description": "王子嘉在戴尔、牛津大学与帝国理工从事大语言模型评测、智能体学习与可穿戴感知研究。"
+  "description": "王子嘉在戴尔科技集团研究自主智能体，在牛津大学和伦敦帝国理工学院开展医疗人机协作博士研究。"
  }
 }

@@ -215,6 +215,3 @@ sup {
   font-size: 9.5pt;
   letter-spacing: -0.025pt;
 }
-.academic .sheet:first-of-type .study + .study {
-  margin-top: 5pt;
-}

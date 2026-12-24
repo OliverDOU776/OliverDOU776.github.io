@@ -5,8 +5,8 @@
 
 - id: agent-security
   kind: initiative
-  title: Agent Security & AI Reliability
-  title_zh: "Agent Security 与 AI 可靠性"
+  title: Agent Security
+  title_zh: "智能体安全"
   from: 2024
   to:
   theme: govern
@@ -20,8 +20,8 @@
 
 - id: tokenomics
   kind: initiative
-  title: Tokenomics
-  title_zh: "Tokenomics"
+  title: LLM Tokenomics
+  title_zh: "大模型 Tokenomics"
   from: 2024
   to:
   theme: govern
@@ -77,7 +77,7 @@
 
 - id: genai
   kind: programme
-  title: Enterprise GenAI & Multimodal
+  title: Multimodal enterprise AI
   title_zh: "企业级生成式 AI 与多模态"
   from: 2023
   to: 2024
@@ -93,8 +93,8 @@
 
 - id: wearable
   kind: programme
-  title: Wearable AI
-  title_zh: "可穿戴 AI"
+  title: Wearable AI in healthcare
+  title_zh: "医疗可穿戴 AI"
   from: 2024
   to:
   theme: model
@@ -114,5 +114,18 @@
   theme: model
   papers: [wang2026isocert, wang2026windowtopk, wang2026localwindows]
   marks: []   # under review: no timeline dots
+  patents: []
+  outcomes: []
+
+- id: post-training
+  kind: research
+  title: LLM post-training & RLVR
+  title_zh: 大模型后训练与 RLVR
+  link: /research/#post-training
+  from: 2026
+  to:
+  theme: govern
+  papers: [wang2027priorlocking, zhang2027evosteer]
+  marks: [{at: 2026.9, n: 2}]
   patents: []
   outcomes: []

@@ -11,7 +11,7 @@
       <p class="zw-role">
         <span class="zw-k">{{ U.role_title }}</span><br />
         {{ U.role_org }}<br />
-        {{ U.role_phd }}
+        <span class="zw-k">{{ U.role_phd }}</span><br />{{ U.phd_org }}
       </p>
       <p class="zw-tag">{{ U.tagline }}</p>
       <p class="zw-links" id="contact">
@@ -81,7 +81,7 @@
         <span><span class="k-eu"></span>{{ U.key_eu }}</span>
       </div>
     </div>
-    {%- assign order = "edge,adas,threed,genai,wearable,agent-security,tokenomics" | split: "," -%}
+    {%- assign order = "edge,adas,threed,genai,wearable,agent-security,tokenomics,post-training" | split: "," -%}
     {%- for pid in order -%}
       {%- assign p = site.data.programmes | where: "id", pid | first -%}
       {%- if zl == "zh-CN" -%}{%- assign ptitle = p.title_zh | default: p.title -%}{%- else -%}{%- assign ptitle = p.title -%}{%- endif -%}
@@ -92,7 +92,9 @@
       {%- assign np = 0 -%}{%- for m in p.marks -%}{%- assign np = np | plus: m.n -%}{%- endfor -%}
       <div class="zw-row">
         <div class="zw-row-l">
-          <a href="{{ B | append: '/initiatives/' | relative_url }}#{{ p.id }}">{{ ptitle }}</a>
+          {%- assign target = '/initiatives/#' | append: p.id -%}
+          {%- assign target = p.link | default: target -%}
+          <a href="{{ B | append: target | relative_url }}">{{ ptitle }}</a>
           {%- if p.to -%}{%- assign pto = p.to -%}{%- else -%}{%- assign pto = U.present -%}{%- endif -%}
           {%- if np == 1 -%}{%- assign pw = U.paper_one -%}{%- else -%}{%- assign pw = U.paper_many -%}{%- endif -%}
           {%- assign tkey = "theme_" | append: p.theme -%}
@@ -112,7 +114,7 @@
         <a href="{{ B | append: '/initiatives/' | relative_url }}#eu">{{ U.h_eu }} <span class="zw-sub">({{ site.data.eu_projects | size }})</span></a>
       </div>
       <div class="zw-track" aria-hidden="true">
-        {%- assign sorted = site.data.eu_projects | where_exp: "e", "e.year >= 2019" | sort: "year" -%}
+        {%- assign sorted = site.data.eu_projects | sort: "year" -%}
         {%- assign prev = 0 -%}{%- assign k = 0 -%}
         {%- for e in sorted -%}
           {%- if e.year == prev -%}{%- assign k = k | plus: 1 -%}{%- else -%}{%- assign k = 0 -%}{%- endif -%}

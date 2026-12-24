@@ -19,7 +19,9 @@ Use `python3 bin/cv/build.py _site --short` to update just the two short CVs. Th
 
 The renderer reads the English homepage selection and formatted citations from `_site/cv/index.html`. It also reads the shared roles, projects, patents and contact information from the Jekyll data. The industry publication order is in `build.py`. Keep download filenames and page counts in `_data/cv.yml`.
 
-The renderer checks the selection, extracted paper titles, page counts, content bounds and PDF contact links before replacing the files. Inspect the rendered PDFs for line breaks, type and spacing. Add `--debug ../cv-proofs` to save HTML and PDF proofs outside the repository. Run Jekyll again to preview the updated copies in `_site`.
+The academic CV numbers authorship references from its selected publication list. Both short CVs omit arXiv links. The academic and full CVs link each Horizon project to CORDIS.
+
+The renderer checks the selection, extracted paper titles, page counts, content bounds and PDF links before replacing the files. Inspect the rendered PDFs for line breaks, type and spacing. Add `--debug ../cv-proofs` to save HTML and PDF proofs outside the repository. Run Jekyll again to preview the updated copies in `_site`.
 
 ## Make private application copies
 

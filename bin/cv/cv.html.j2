@@ -62,9 +62,10 @@
   <li>
     <div class="citation">
       {% if p.kind in ['journal','conference','workshop'] %}
-        <span class="venue">{{ p.venue if p.kind != "journal" else 'ACM Transactions on Social Computing' }} {{ p.year }}</span>
+        <span class="venue">{{ p.venue if p.kind != "journal" else 'ACM Transactions on Social Computing' }} {{ p.year }}{% if p.accepted %}, accepted{% endif %}</span>
       {% endif %}
-      {% if p.url %}<a class="paperlink" href="{{ p.url }}">{{ p.title }}</a>{% else %}<strong>{{ p.title }}</strong>{% endif %}
+      {% set target = (p.links.get('DOI') or url ~ '/publications/#' ~ p.key) if observations else p.url %}
+      {% if target %}<a class="paperlink" href="{{ target }}">{{ p.title }}</a>{% else %}<strong>{{ p.title }}</strong>{% endif %}
     </div>
     {% if p.authors %}
     <div class="byline">
@@ -81,7 +82,7 @@
 {% macro long_cv() %}
 {% call sheet(1, 'Curriculum vitae · AI research') %}
   <section>
-    {{ heading('Research profile') }}
+    {{ heading('Research profile', '76 granted US patents · Co-I on ' ~ (projects | length) ~ ' EU Horizon projects') }}
     <p>{{ c.summary }}</p>
   </section>
   {{ education() }}
@@ -106,18 +107,18 @@
   <section>
     {{ heading('Selected publications','6 CCF-A · 2 CCF-B · 1 ACM Transactions article') }}
     <div class="legend">
-      <p>AAAI 2027 accepted two first-author and two co-first-author papers. ICLR 2027 accepted two papers I co-authored. All six are forthcoming. An asterisk (*) marks equal contributions.</p>
+      <p>First or co-first author on four papers accepted at AAAI 2027. Co-author on two papers accepted at ICLR 2027. An asterisk (*) marks equal contributions.</p>
     </div>
     {% set findings = {
          'wang2027majority':c.areas[0][1],
-         'wang2027etiology':'We found that language models gave too little weight to local disease patterns when explaining likely causes of illness.',
-         'liao2027audio':'We found that an audio adapter could retain useful behaviour on routine examples yet change an agent’s actions under specific inputs.',
+         'wang2027etiology':'Language models underused local disease patterns even when a question specified the location.',
+         'liao2027audio':'Tests on three audio language models showed that an adapter could preserve routine answer quality yet redirect an agent’s tool calls in response to a specific spoken cue.',
          'yang2027influencefield':c.areas[2][1],
-         'wang2027priorlocking':'We studied why reinforcement learning with verifiable rewards can favour familiar correct answers and developed a correction to increase the range of solutions explored.',
-         'zhang2027evosteer':'We trained a Qwen3.5-9B model with LoRA to adjust agent workflows during execution. We assigned credit to individual actions and evaluated the method on 12 datasets.',
+         'wang2027priorlocking':'We studied why reinforcement learning with verifiable rewards favours familiar solutions. PC-RLVR improved mathematical reasoning coverage by accounting for the model’s training history.',
+         'zhang2027evosteer':'We trained Qwen3.5-9B to coordinate agents. Across 128 SWE-bench Verified tasks, switching from GRPO to AnchorTB raised the share of issues resolved from 32.7% to 42.5% on average over five runs.',
          'wang2026reliance':c.areas[3][1],
-         'wang2026aegis':'We adapted conformal inference to account for changing event risk when glucose measurements are sparse.',
-         'wang2024stylemamba':'We used a state space model to transfer a visual style described in text while preserving the content of the original image.'
+         'wang2026aegis':'Our adaptive policy selected when to run a larger glucose predictor. Estimated daily energy use fell by 66% at comparable 30-minute forecast error across three datasets.',
+         'wang2024stylemamba':'I designed a 17M-parameter state space model for text-guided stylisation. It took two seconds per image in our tests, compared with four for the 28M-parameter CLIPstyler baseline.'
        } %}
     {{ papers_list(selected, findings) }}
   </section>
@@ -137,14 +138,18 @@
     {{ papers_list(preprints) }}
   </section>
   <section>
-    {{ heading('Manuscripts under review or in revision') }}
-    {{ papers_list(review) }}
+    {{ heading('Manuscript under minor revision') }}
+    {{ papers_list(review | selectattr('venue', 'equalto', 'Minor revision')) }}
+  </section>
+  <section>
+    {{ heading('Manuscripts under review') }}
+    {{ papers_list(review | rejectattr('venue', 'equalto', 'Minor revision')) }}
   </section>
 {% endcall %}
 
-{% call sheet(4, 'Research collaborations and guest talks', 'funding') %}
+{% call sheet(4, 'Horizon funding and guest lectures', 'funding') %}
   <section>
-    {{ heading('Funded EU projects') }}
+    {{ heading('EU research funding', 'Horizon 2020 and Horizon Europe') }}
     <p>{{ c['eu.lede'] }}</p>
     <ul>{% for item in c['eu.examples'] %}<li>{{ item }}</li>{% endfor %}</ul>
     <table>
@@ -163,7 +168,7 @@
     <p class="source">{{ copy.initiatives['eu.note'] }}</p>
   </section>
   <section>
-    {{ heading('Guest talks & books') }}
+    {{ heading('Guest lectures, workshops & books') }}
     <ul>{% for t in ui.teaching %}<li>{{ t }}</li>{% endfor %}</ul>
   </section>
   <section>
@@ -191,13 +196,18 @@
   </section>
   <section>
     {{ heading('Engineering & open source') }}
-    <p><i>Tools</i> · Python, PyTorch, TensorFlow, C++, Docker and Linux.</p>
-    <ul>{% for item in code_items %}{{ item | safe }}{% endfor %}</ul>
+    <p>Python, PyTorch, TensorFlow, C++, C, MATLAB, Prolog, Docker and Linux.</p>
+    <ul>
+      <li>Co-invented a <a href="https://patents.google.com/patent/US11928141B1/en">case retrieval method</a> that identifies faults likely to require the same repair.</li>
+      {% for item in code_items %}{{ item | safe }}{% endfor %}
+    </ul>
   </section>
   <section>
-    {{ heading('Recognition & public demonstrations') }}
-    <p>{{ copy.experience.awards }}</p>
-    <p>{{ c.demos[0] }}</p>
+    {{ heading('Public demonstrations') }}
+    <ul>
+      <li>{{ copy.experience.awards }}</li>
+      {% for demo in c.demos %}<li>{{ demo }}</li>{% endfor %}
+    </ul>
   </section>
 {% endcall %}
 {% endmacro %}
