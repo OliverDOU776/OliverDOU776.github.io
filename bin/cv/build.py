@@ -60,11 +60,11 @@ def context(build):
     cv = read_data("cv")
     page = html.fromstring((build / "cv/index.html").read_text(encoding="utf-8"))
     papers = bibliography(page)
-    # Reuse the English CV's linked description in every edition.
+    # The industry résumé introduces the same articles in its own words.
     (synced,) = page.xpath('//*[@data-role="synced"]//li')
     synced.tag = "span"
-    article_urls = set(synced.xpath(".//a/@href"))
-    if not article_urls:
+    articles = [(content(a), a.get("href")) for a in synced.xpath(".//a[@href]")]
+    if len(articles) < 2:
         raise ValueError("Rebuild the site with the linked Synced articles before rendering PDFs.")
     ui = read_data("ui")["en"]
     site = yaml.safe_load((ROOT / "_config.yml").read_text(encoding="utf-8"))
@@ -96,7 +96,7 @@ def context(build):
     return {
         "copy": read_data("copy"),
         "synced": html.tostring(synced, encoding="unicode", with_tail=False),
-        "article_urls": article_urls,
+        "synced_articles": articles,
         "code_items": [
             html.tostring(el, encoding="unicode", with_tail=False)
             for el in page.xpath('//*[@id="code"]//li')
@@ -135,8 +135,10 @@ def check_document(pdf, data, edition, phone):
     expected = {"tel:" + phone.replace(" ", "")} if phone else set()
     if {u for u in uris if u.startswith("tel:")} != expected or (phone and phone not in text):
         raise ValueError(f"{edition} has an unexpected telephone contact.")
-    if not data["article_urls"].issubset(uris):
+    if not all(url in uris for _, url in data["synced_articles"]):
         raise ValueError(f"{edition} is missing a Synced article link.")
+    if edition == "industry" and any("arxiv.org/" in uri.lower() for uri in uris):
+        raise ValueError("Remove arXiv links from the industry résumé.")
     extra = data["extra_education"]
     if extra and text.count(extra["school"]) != 1:
         raise ValueError(f"Check the additional education entry in {edition}.")

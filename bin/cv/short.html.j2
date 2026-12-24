@@ -55,13 +55,15 @@
 {% macro education() %}
 <section>
   <h2>Education</h2>
-  {% call entry('University of Oxford &amp; Imperial College London', '2024–Present', '— PhD candidate') %}
+  {% set phd = '— PhD candidate, Human–AI Collaboration in Healthcare' if industry else '— PhD candidate' %}
+  {% call entry('University of Oxford &amp; Imperial College London', '2024–Present', phd) %}
     <ul>
-      <li>Designed a GLP-1-inspired controller for a wearable device that stimulates the vagus nerve through the ear. It forecasts glucose two hours ahead from six hours of readings and uses cardiac feedback to decide when to recommend stimulation.</li>
       {% if industry %}
-      <li>In an offline replay of recorded signals, the controller proposed stimulation in 82% of time windows with a high predicted risk of hyperglycaemia. A fixed post-meal schedule selected 31% of the same windows.</li>
-      <li>Developed an event-triggered policy that runs a larger predictor only when needed. In tests on three datasets, {{ study_ref('wang2026aegis','Aegis-ES') }} reduced estimated daily energy use by 66% at comparable 30-minute forecast error.</li>
+      <li>Designed an AI controller for an ear-worn device that stimulates the vagus nerve. It forecasts blood glucose two hours ahead and uses heart signals to recommend when the wearer should start stimulation.</li>
+      <li>Built a physiological world model that simulates how blood glucose responds to meals, GLP-1 drugs, insulin and nerve stimulation. Used it to train reinforcement learning agents and compare treatment strategies in virtual patients.</li>
+      <li>Developed {{ study_ref('wang2026aegis','Aegis-ES') }} for adaptive on-device inference. It learns when a wearable can use a smaller model, reducing estimated energy use with little change in forecast accuracy.</li>
       {% else %}
+      <li>Designed a GLP-1-inspired controller for a wearable device that stimulates the vagus nerve through the ear. It forecasts glucose two hours ahead from six hours of readings and uses cardiac feedback to decide when to recommend stimulation.</li>
       <li>In historical replay, the controller selected 82% of windows at high predicted risk of hyperglycaemia, versus 31% for a fixed schedule. Proposed a crossover study comparing active and sham stimulation after matched meals.</li>
       <li>Derived exact bounds on the number of glucose readings in a target range under sensor drift. Across 211 glucose traces, the bounds matched three reference algorithms in all 6,804 tests.</li>
       {% endif %}
@@ -71,7 +73,7 @@
     <ul>
       {% if industry %}
       <li>Studied machine learning, reinforcement learning, probabilistic inference and symbolic reasoning.</li>
-      <li>For ROAD2H, developed a probabilistic argumentation framework that combines Bayesian networks with logical inference to weigh conflicting evidence from clinical data and expert knowledge.</li>
+      <li>Combined Bayesian networks with logical reasoning in ROAD2H to help clinicians weigh conflicting evidence from patient records and expert guidance.</li>
       {% else %}
       <li>Studied machine learning, reinforcement learning and probabilistic inference. For ROAD2H, combined Bayesian networks with logical reasoning to assess clinical evidence alongside expert knowledge.</li>
       {% endif %}
@@ -94,13 +96,16 @@
   {% call entry('Dell Technologies, Office of the CTO', '2019–Present', '— China and Europe') %}
     <p><i>Current role — Principal Engineering Technologist (AI Research)</i></p>
     <ul>
-      <li>Built multi-agent assistants adopted by Dell sales and service teams. Worked with product engineers to connect document and image search to tools that agents could use to act on retrieved information.</li>
-      <li>Lead technical work on agent security and inference costs for a small research team. Measure how longer prompts and extra tool calls affect completion rates, latency and cost per task.</li>
-      <li>Named inventor on 76 granted US patents and 141 additional published US applications. Contributed to EU Horizon research. Global winner in three Dell ISG Hackathon categories (AI, edge computing and multi-cloud systems).</li>
+      <li>Built multi-agent AI assistants adopted by Dell’s sales and service teams. The assistants support revenue growth by helping sales staff answer customers’ technical questions and follow up on sales opportunities.</li>
+      <li>Helped service engineers troubleshoot recurring issues faster. The assistants retrieve instructions from product manuals and recommend the next step directly in the support conversation.</li>
+      <li>Lead technical research on agent safety and inference costs. My team evaluates which tool calls improve task completion, how much time and compute they add, and whether the user authorised them.</li>
+      <li>Named inventor on 76 granted US patents. Served as a co-investigator for Dell on <a href="{{ url }}/initiatives/#eu">EU Horizon research projects</a>.</li>
     </ul>
   {% endcall %}
   {% call entry('Synced', roles.synced.when, '— AI analyst, part-time') %}
-    <p>{{ synced | safe }}</p>
+    {% set feature, guide = synced_articles[:2] %}
+    <p>Wrote <a href="{{ feature[1] }}"><i>{{ feature[0] }}</i></a> in 2020 (<a href="https://mp.weixin.qq.com/s?__biz=MzA3MzI4MjgzMw==&amp;mid=2650798946&amp;idx=1&amp;sn=7ab78e435d1dfe671168e915b42aa98b">WeChat original</a>). Synced’s editors later highlighted it in their <a href="{{ guide[1] }}">89-article ChatGPT guide</a>.<br>
+      Also covered {% for label, href in synced_articles[2:] %}{{ (' and ' if loop.last else ', ') if not loop.first }}<a href="{{ href }}">{{ label }}</a>{% endfor %}.</p>
   {% endcall %}
 </section>
 {% endmacro %}
@@ -183,27 +188,28 @@
   {{ employment() }}
   <section class="themes">
     <h2>Selected Research</h2>
-    {% call entry('Training agents to revise a plan during execution') %}
+    <p class="note">First or co-first author on four papers accepted at AAAI 2027. Co-author on two papers accepted at ICLR 2027.</p>
+    {% call entry('LLM Post-Training, RLVR and Multi-Agent Coordination') %}
       <ul>
-        <li>Traced how Dell’s assistants passed search results and tool outputs between agents. A single reward at the end of a task gives little guidance on which earlier decision to change when the task fails.</li>
-        <li>In {{ study_ref('zhang2027evosteer','EvoSteer') }}, we fine-tuned Qwen3.5-9B with LoRA to add, remove or rerun agents mid-task. We developed AnchorTB to assign credit to each decision against a frozen reference policy.</li>
-        <li>Our training run used 1.58 billion tokens over 240 updates. With the architecture held fixed, AnchorTB beat GRPO by 8.81 percentage points and PPO by 6.57 points on average across six in-distribution benchmarks.</li>
-        <li>Evaluated the system on 12 benchmarks, including six held out from training. On a subset of 128 SWE-bench Verified problems, it resolved 42.5% on average over five runs, compared with 41.6% for the strongest baseline.</li>
-        <li>Studied why a model can solve more problems yet keep favouring the same few solutions. In {{ study_ref('wang2027priorlocking','Prior Locking in RLVR') }}, we used the model’s training history to reweight responses. PC-RLVR improved Pass@64 and the diversity of correct solutions at comparable Avg@64 on mathematics benchmarks.</li>
+        <li>Traced search results and tool calls across Dell’s multi-agent assistants to identify where a task went wrong. An incorrect answer could come from retrieving the wrong manual or misreading the right one.</li>
+        <li>Co-developed {{ study_ref('zhang2027evosteer','EvoSteer') }} for long-horizon tasks. Fine-tuned Qwen3.5-9B with LoRA to coordinate agents, using intermediate results to decide when to add, rerun or remove an agent. Training used 1.58 billion tokens.</li>
+        <li>Co-designed AnchorTB to assign credit to individual decisions from the final task reward. With the model architecture fixed, AnchorTB outperformed GRPO by 8.8 percentage points on average across six in-distribution benchmarks.</li>
+        <li>Evaluated the system on 12 reasoning, coding and tool-use benchmarks. On 128 tasks from SWE-bench Verified, switching from GRPO to AnchorTB raised the share of GitHub issues resolved from 32.7% to 42.5% on average over five runs.</li>
+        <li>Studied why reinforcement learning with verifiable rewards (RLVR) can improve accuracy while a model keeps repeating familiar solutions. In {{ study_ref('wang2027priorlocking','Prior Locking in RLVR') }}, we used the model’s training history to reweight answers. The model found more distinct correct solutions and solved more maths problems within 64 attempts.</li>
       </ul>
     {% endcall %}
-    {% call entry('Verifying agent actions and measuring human reliance') %}
+    {% call entry('Agent Evaluation, Tool Use and Human–AI Collaboration') %}
       <ul>
-        <li>Checked agents’ completion reports against tool execution logs at Dell. An agent can complete a task and still perform an extra action the user never authorised. We tested whether language models could detect those actions on a separate benchmark.</li>
-        <li>In {{ study_ref('wang2027majority','When Majority Vote Hurts') }}, we assessed 1,131 runs scored by all five judges. A single judge chosen in advance reached 74.0% balanced accuracy, versus 64.1% for the majority. The gap fell to 0.7 percentage points with open-weight judges. We proved that votes alone cannot identify the better rule.</li>
-        <li>Developed Reliance Calibration Error to test how well a model’s confidence predicts human accuracy after AI advice. Across 28,168 decisions by 881 participants, the calibration error was 0.018 for the model itself and 0.114 for users shown its confidence (ACM Transactions on Social Computing, 2026).</li>
+        <li>Compared Dell agents’ completion reports with their tool logs to check whether each action was authorised. An agent can finish the requested task and still make an extra change the user never approved.</li>
+        <li>Tested whether LLM judges could detect unauthorised actions in {{ study_ref('wang2027majority','When Majority Vote Hurts') }}. Across 1,131 agent runs, a single judge chosen in advance beat a five-model majority by 9.9 percentage points in balanced accuracy. The gap narrowed with open-weight judges.</li>
+        <li>Introduced Reliance Calibration Error. Across 28,168 decisions, AI confidence scores predicted the model’s own accuracy much better than the accuracy of people who saw its advice (ACM Transactions on Social Computing, 2026).</li>
       </ul>
     {% endcall %}
-    {% call entry('Tracing how visual and audio inputs affect decisions') %}
+    {% call entry('Multimodal World Models and AI Safety') %}
       <ul>
-        <li>Built search tools for Dell assistants that retrieve images and video clips in response to text queries. In related research, we tested whether a vision–language model could predict how moving one object affects the rest of a scene.</li>
-        <li>We added {{ study_ref('yang2027influencefield','InfluenceField') }} between the visual encoder and language decoder of Qwen3-VL-8B. CausalVQA accuracy rose from 54.3% to 67.4%. On NExT-QA, accuracy on causal questions rose by 4.4 points without further training.</li>
-        <li>In {{ study_ref('liao2027audio','Untrusted Audio Adapters') }}, we tested Qwen2.5-Omni, Phi-4-MM and MiniCPM. A blinded study of 300 examples and separate tool-use tests showed that specific spoken cues could change the tools an agent used while leaving routine answer quality intact.</li>
+        <li>Built multimodal search tools at Dell. Users can describe a problem in words and jump to the relevant step in a repair video or find a matching image in a product manual.</li>
+        <li>Co-developed {{ study_ref('yang2027influencefield','InfluenceField') }} to predict how moving one object affects the rest of a scene. Adding this module to Qwen3-VL-8B raised accuracy on CausalVQA from 54.3% to 67.4%.</li>
+        <li>In {{ study_ref('liao2027audio','Untrusted Audio Adapters') }}, we showed how a modified audio adapter can redirect tool calls on a spoken cue while leaving routine answers largely unchanged. Tested Qwen2.5-Omni, Phi-4-MM and MiniCPM.</li>
       </ul>
     {% endcall %}
   </section>
@@ -227,32 +233,31 @@
 {% macro industrial_projects() %}
 <section>
   <h2>Selected Industry Projects at Dell</h2>
-  {% call entry('Multimodal retrieval for enterprise assistants') %}
+  {% call entry('Conversational AI and handoff to human specialists', 'Dell Technical Support', '', 'by') %}
     <ul>
-      <li>Designed a system that infers search intent from a text query and retrieves matching images using vector similarity. Linked answers to specific clips in instructional videos so users could see the exact procedure described in a response.</li>
-      <li>Co-invented a method that lets LLM agents reuse work from earlier requests. The system searches a vector database for data matching the context of a new query and uses the retrieved results to compose the response.</li>
+      <li>Delivered a chatbot and a test portal to Dell’s support team in China. The chatbot retrieves answers from product documentation. Evaluated whether it could recognise when a customer needed help from a human specialist.</li>
     </ul>
   {% endcall %}
-  {% call entry('Knowledge graphs and operational telemetry') %}
+  {% call entry('Retrieval-augmented generation (RAG) and case triage', 'Dell Unity and Isilon', '', 'by') %}
     <ul>
-      <li>Built knowledge graphs from structured records and unstructured text. Extracted a graph for each source, merged related entities across sources and prototyped methods for detecting unusual patterns in service logs.</li>
-      <li>Co-invented a time-weighted telemetry cache for distributed systems. When a machine’s behaviour changes, the system updates its set of comparable machines and refreshes the telemetry used to detect further changes.</li>
+      <li>Built a RAG prototype for Dell Unity. It searches technical articles and drafts a response to each service request, sparing engineers repeated searches for the same troubleshooting steps.</li>
+      <li>Classified service logs and support articles to help Dell Isilon engineers route bug reports and find related cases.</li>
     </ul>
   {% endcall %}
-  {% call entry('3D reconstruction and speech-driven avatars') %}
+  {% call entry('LLM agents for infrastructure management', 'Dell PowerStore and iDRAC', '', 'by') %}
     <ul>
-      <li>Reconstructed 3D scenes from sparse point clouds. Built avatars that reproduced facial movements from speech, video or text. Demonstrated prototypes at the China International Import Expo and Dell Technologies Forum China in 2022 and 2023.</li>
+      <li>Built an LLM interface that translates natural language into API calls. Demonstrated it with PowerStore and multi-cloud workflows so administrators could check system status and generate reports in one conversation.</li>
+      <li>Prototyped agents that run health checks on Dell servers through iDRAC and propose fixes. Operators can review and approve firmware or configuration changes before the agents apply them.</li>
     </ul>
   {% endcall %}
-  {% call entry('Sensor fusion and perception for autonomous driving') %}
+  {% call entry('3D reconstruction and digital avatars', 'China International Import Expo, 2022 and 2023', '', 'by') %}
     <ul>
-      <li>Combined camera and other sensor streams for object detection and semantic segmentation on a small autonomous vehicle. Tested self-training with noisy annotations. Adapted the vehicle for hands-on teaching in autonomous driving courses.</li>
+      <li>Built a system for remote meetings that reconstructs personalised 3D avatars and animates their faces from speech, video or text. Demonstrated the system at the Expo and Dell Technologies Forum China.</li>
     </ul>
   {% endcall %}
-  {% call entry('Edge model adaptation and dataset distillation','IEEE ICIP 2021 industry demos', '', 'by') %}
+  {% call entry('Autonomous driving and sensor fusion', 'China International Import Expo, 2020 and 2021', '', 'by') %}
     <ul>
-      <li>Co-organised <a href="{{ demos }}">two demonstrations at ICIP</a>. One showed how to adapt lightweight models on edge devices as local data changed while updating larger models in the cloud.</li>
-      <li>The other kept distilled driving images in fast storage for frequent model updates and archived the originals in a separate tier.</li>
+      <li>Demonstrated a self-driving vehicle that combines camera and sensor data to detect obstacles and identify drivable space. Adapted the vehicle for university courses so students could test perception algorithms on real hardware.</li>
     </ul>
   {% endcall %}
 </section>
@@ -269,7 +274,7 @@
         <span class="title">{% for word in p.title.split() %}{{ ' ' if not loop.first }}{% if '-' in word %}<span class="compound">{{ word }}</span>{% else %}{{ word }}{% endif %}{% endfor %}.</span>
         <span class="venue">{{ venue(p, long_name=true) }}</span>
         {%- for label, href in p.links.items() %}
-          {%- if label != 'arXiv' or 'DOI' not in p.links %} <a class="ref link" href="{{ href }}">{{ label }}</a>{% endif -%}
+          {%- if label != 'arXiv' or (not industry and 'DOI' not in p.links) %} <a class="ref link" href="{{ href }}">{{ label }}</a>{% endif -%}
         {%- endfor %}
       </li>
     {% endfor %}
@@ -298,10 +303,16 @@
 
 {% macro technical() %}
 <section>
-  <h2>Technical Skills and Contributions</h2>
+  <h2>Technical Skills and Open Source</h2>
   <p><i>Languages and tools.</i> Python, C++, C, MATLAB, Prolog, PyTorch, TensorFlow, Linux and Docker.</p>
   <p><a href="{{ tensor }}"><i>TensorLayer 2.0.</i></a> Updated kernel functions, added unit tests and wrote tutorials for the migration from TensorLayer 1.x.</p>
-  <p><i>Guest talks and writing.</i> Spoke at Oxford’s Human–AI (HAI) workshop and gave a guest lecture on agentic systems in 2025. Wrote the computer vision and reinforcement learning section of an autonomous driving textbook with Fudan colleagues.</p>
+</section>
+<section>
+  <h2>Guest Lectures and Course Materials</h2>
+  <ul>
+    <li>Gave guest lectures on agentic AI at the University of Oxford and deep learning in healthcare at Imperial College London. Also lectured at Fudan University, Tsinghua University and Shanghai Jiao Tong University.</li>
+    <li>Wrote the computer vision and reinforcement learning section of an autonomous driving textbook with Fudan colleagues.</li>
+  </ul>
 </section>
 {% endmacro %}
 
