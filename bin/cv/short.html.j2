@@ -96,10 +96,11 @@
   {% call entry('Dell Technologies, Office of the CTO', '2019–Present', '— China and Europe') %}
     <p><i>Current role — Principal Engineering Technologist (AI Research)</i></p>
     <ul>
-      <li>Built multi-agent AI assistants adopted by Dell’s sales and service teams. The assistants support revenue growth by helping sales staff answer customers’ technical questions and follow up on sales opportunities.</li>
-      <li>Helped service engineers troubleshoot recurring issues faster. The assistants retrieve instructions from product manuals and recommend the next step directly in the support conversation.</li>
-      <li>Lead technical research on agent safety and inference costs. My team evaluates which tool calls improve task completion, how much time and compute they add, and whether the user authorised them.</li>
-      <li>Named inventor on 76 granted US patents. Served as a co-investigator for Dell on <a href="{{ url }}/initiatives/#eu">EU Horizon research projects</a>.</li>
+      <li>Built an autonomous purchasing agent. Given a natural-language request and a budget, it compares live offers from multiple merchants, checks product specifications and stock, and places an order in a checkout sandbox.</li>
+      <li>Developed multi-agent assistants that combine multimodal retrieval with LLM function calling. Dell’s sales and service teams use them to match infrastructure to customer requirements and diagnose faults across product lines.</li>
+      <li>Lead research on Agent Security and LLM Tokenomics, testing whether agents respect user permissions across handoffs and measuring the token cost per independently verified code fix, including failed attempts.</li>
+      <li>Named inventor on 76 granted US patents. Served as Dell’s co-investigator (Co-I) on <a href="{{ url }}/initiatives/#eu">11 funded EU Horizon projects</a>.<br>
+        Published or accepted work includes 6 CCF-A conference papers, 2 CCF-B conference papers and 1 ACM Transactions article.</li>
     </ul>
   {% endcall %}
   {% call entry('Synced', roles.synced.when, '— AI analyst, part-time') %}
@@ -191,7 +192,7 @@
     <p class="note">First or co-first author on four papers accepted at AAAI 2027. Co-author on two papers accepted at ICLR 2027.</p>
     {% call entry('LLM Post-Training, RLVR and Multi-Agent Coordination') %}
       <ul>
-        <li>Traced search results and tool calls across Dell’s multi-agent assistants to identify where a task went wrong. An incorrect answer could come from retrieving the wrong manual or misreading the right one.</li>
+        <li>Built a testbed at Dell where coding agents tackle real GitHub issues and independent tests verify their patches.</li>
         <li>Co-developed {{ study_ref('zhang2027evosteer','EvoSteer') }} for long-horizon tasks. Fine-tuned Qwen3.5-9B with LoRA to coordinate agents, using intermediate results to decide when to add, rerun or remove an agent. Training used 1.58 billion tokens.</li>
         <li>Co-designed AnchorTB to assign credit to individual decisions from the final task reward. With the model architecture fixed, AnchorTB outperformed GRPO by 8.8 percentage points on average across six in-distribution benchmarks.</li>
         <li>Evaluated the system on 12 reasoning, coding and tool-use benchmarks. On 128 tasks from SWE-bench Verified, switching from GRPO to AnchorTB raised the share of GitHub issues resolved from 32.7% to 42.5% on average over five runs.</li>
@@ -200,14 +201,14 @@
     {% endcall %}
     {% call entry('Agent Evaluation, Tool Use and Human–AI Collaboration') %}
       <ul>
-        <li>Compared Dell agents’ completion reports with their tool logs to check whether each action was authorised. An agent can finish the requested task and still make an extra change the user never approved.</li>
+        <li>Audited execution traces from Dell agents to detect unauthorised actions even when the requested task succeeded. A diagnostic agent, for example, can identify a fault correctly but exceed its authority by applying a fix.</li>
         <li>Tested whether LLM judges could detect unauthorised actions in {{ study_ref('wang2027majority','When Majority Vote Hurts') }}. Across 1,131 agent runs, a single judge chosen in advance beat a five-model majority by 9.9 percentage points in balanced accuracy. The gap narrowed with open-weight judges.</li>
         <li>Introduced Reliance Calibration Error. Across 28,168 decisions, AI confidence scores predicted the model’s own accuracy much better than the accuracy of people who saw its advice (ACM Transactions on Social Computing, 2026).</li>
       </ul>
     {% endcall %}
     {% call entry('Multimodal World Models and AI Safety') %}
       <ul>
-        <li>Built multimodal search tools at Dell. Users can describe a problem in words and jump to the relevant step in a repair video or find a matching image in a product manual.</li>
+        <li>Developed cross-modal retrieval and temporal grounding for Dell’s technical documentation. A natural-language query can locate a matching diagram in a manual or the exact step in a maintenance video.</li>
         <li>Co-developed {{ study_ref('yang2027influencefield','InfluenceField') }} to predict how moving one object affects the rest of a scene. Adding this module to Qwen3-VL-8B raised accuracy on CausalVQA from 54.3% to 67.4%.</li>
         <li>In {{ study_ref('liao2027audio','Untrusted Audio Adapters') }}, we showed how a modified audio adapter can redirect tool calls on a spoken cue while leaving routine answers largely unchanged. Tested Qwen2.5-Omni, Phi-4-MM and MiniCPM.</li>
       </ul>
@@ -233,31 +234,31 @@
 {% macro industrial_projects() %}
 <section>
   <h2>Selected Industry Projects at Dell</h2>
-  {% call entry('Conversational AI and handoff to human specialists', 'Dell Technical Support', '', 'by') %}
+  {% call entry('Agentic commerce and autonomous purchasing', 'Multi-merchant checkout', '', 'by') %}
     <ul>
-      <li>Delivered a chatbot and a test portal to Dell’s support team in China. The chatbot retrieves answers from product documentation. Evaluated whether it could recognise when a customer needed help from a human specialist.</li>
+      <li>Built a sandbox for delegated purchases across merchant APIs. The agent ordered a laptop within budget. In a fault-injection test, the system blocked a second order when a price in cents was misread as dollars.</li>
     </ul>
   {% endcall %}
-  {% call entry('Retrieval-augmented generation (RAG) and case triage', 'Dell Unity and Isilon', '', 'by') %}
+  {% call entry('Secure orchestration of infrastructure agents', 'Dell PowerStore and iDRAC', '', 'by') %}
     <ul>
-      <li>Built a RAG prototype for Dell Unity. It searches technical articles and drafts a response to each service request, sparing engineers repeated searches for the same troubleshooting steps.</li>
-      <li>Classified service logs and support articles to help Dell Isilon engineers route bug reports and find related cases.</li>
+      <li>Demonstrated LLM agents for PowerStore and multi-cloud management. Operators could query system health, generate reports and execute commands in plain English across platforms with different management APIs.</li>
+      <li>Prototyped multi-agent diagnosis and repair for iDRAC-managed servers. In lab tests, the system blocked attempts to impersonate a trusted agent or deploy unauthorised software.</li>
     </ul>
   {% endcall %}
-  {% call entry('LLM agents for infrastructure management', 'Dell PowerStore and iDRAC', '', 'by') %}
+  {% call entry('Cross-domain AIOps and retrieval-augmented generation', 'Dell Unity and Isilon', '', 'by') %}
     <ul>
-      <li>Built an LLM interface that translates natural language into API calls. Demonstrated it with PowerStore and multi-cloud workflows so administrators could check system status and generate reports in one conversation.</li>
-      <li>Prototyped agents that run health checks on Dell servers through iDRAC and propose fixes. Operators can review and approve firmware or configuration changes before the agents apply them.</li>
+      <li>Built a RAG prototype for Dell Unity support. Co-invented a <a href="https://patents.google.com/patent/US11928141B1/en">case retrieval method</a> that predicts whether two incidents need the same fix, even when customers describe the symptoms differently.</li>
+      <li>Developed models to triage Isilon logs and detect anomalies across products with different log formats.</li>
     </ul>
   {% endcall %}
-  {% call entry('3D reconstruction and digital avatars', 'China International Import Expo, 2022 and 2023', '', 'by') %}
+  {% call entry('Multimodal 3D telepresence', 'China International Import Expo, 2022 and 2023', '', 'by') %}
     <ul>
-      <li>Built a system for remote meetings that reconstructs personalised 3D avatars and animates their faces from speech, video or text. Demonstrated the system at the Expo and Dell Technologies Forum China.</li>
+      <li>Built and demonstrated personalised 3D avatars for remote meetings. Preserved each speaker’s facial identity as the avatar reproduced changing expressions and head movements from speech, video or text.</li>
     </ul>
   {% endcall %}
-  {% call entry('Autonomous driving and sensor fusion', 'China International Import Expo, 2020 and 2021', '', 'by') %}
+  {% call entry('Autonomous driving and perception under uncertainty', 'China International Import Expo, 2020 and 2021', '', 'by') %}
     <ul>
-      <li>Demonstrated a self-driving vehicle that combines camera and sensor data to detect obstacles and identify drivable space. Adapted the vehicle for university courses so students could test perception algorithms on real hardware.</li>
+      <li>Demonstrated a self-driving vehicle that fuses sensor data to identify drivable space. Developed uncertainty-aware self-training to limit the spread of labelling errors in road segmentation models.</li>
     </ul>
   {% endcall %}
 </section>
@@ -266,7 +267,7 @@
 {% macro publications() %}
 <section>
   <h2>Selected Publications</h2>
-  <p class="note">6 CCF-A conference papers, 2 CCF-B conference papers and 1 ACM Transactions article. An asterisk (*) denotes equal contribution.</p>
+  <p class="note">{% if not industry %}6 CCF-A conference papers, 2 CCF-B conference papers and 1 ACM Transactions article. {% endif %}An asterisk (*) denotes equal contribution.</p>
   <ol class="publications">
     {% for p in (industry_papers if industry else selected) %}
       <li data-key="{{ p.key }}">
